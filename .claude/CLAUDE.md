@@ -57,7 +57,7 @@ Kleurtokens in `assets/css/tokens.css` verwijzen naar NLDD-primitives in het geg
 
 Workflow: `/check`, `/nieuwe-weekly`, `/nieuwe-presentatie`, `/herzie-onderzoek`
 Review: `/content-review`, `/lezerspanel`, `/a11y-review`, `/seo-check`
-Hulp: `/hugo`
+Hulp: `/hugo`, `/informatiemanagement`
 
 ## Rules
 

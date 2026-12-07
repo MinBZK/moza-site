@@ -35,10 +35,10 @@ niemand meer welke klopt.
 
 | Plek | Wat hoort er | Wie kan erbij |
 |------|--------------|---------------|
-| [Samenwerkruimte](https://www.samenwerkruimten.nl/teamsites/programma%20mijnoverheid%20voor%20ondernemers/) | Programmadocumenten: plan per fase, governance, roadmaps, architectuurstukken. Stukken en verslagen van stuurgroep en regieteam. Rapportages van gebruikersonderzoek. Smoelenboek en contentkalender. | Alleen wie is toegevoegd |
+| [Samenwerkruimte](https://www.samenwerkruimten.nl/teamsites/programma%20mijnoverheid%20voor%20ondernemers/) | Programmadocumenten: plan per fase, governance, roadmaps, architectuurstukken. Stukken en verslagen van stuurgroep en regieteam. Rapportages van gebruikersonderzoek. Smoelenboek en contentkalender. | BZK en het MOZa-team |
 | GitHub ([MinBZK](https://github.com/topics/mijnoverheidzakelijk), topic `mijnoverheidzakelijk`) | Code, issues en planning ([projectborden](https://github.com/orgs/MinBZK/projects/40/)). Technische documentatie over één product in de map `docs/` van de repo van dat product. Besluiten over een product als decision record (PDR) in de repo van dat product. Via moza-site: wat af is en openbaar mag, op [mijnoverheidzakelijk.nl](https://mijnoverheidzakelijk.nl). | Iedereen: onze repo's zijn openbaar |
-| [Docs](https://docs.rijksapp.nl/) | Samen schrijven aan een tekst die nog niet af is. Informatie bundelen rond een onderwerp dat nog loopt. | Nog niet bekend, zie open vragen |
-| [Toon](https://toon.rijks.app/) | HTML-pagina's om te bekijken en te delen: presentaties (export van de site), onepagers, klikbare prototypes. Ook de preview van elke PR op moza-site. | Per site in te stellen. MOZa-sites staan in de groep `moza` met toegang SSO Rijk: iedereen die inlogt met een Rijksaccount, dus niet alleen het team. |
+| [Docs](https://docs.rijksapp.nl/) | Samen schrijven aan een tekst die nog niet af is. Informatie bundelen rond een onderwerp dat nog loopt. | Alleen het interne team |
+| [Toon](https://toon.rijks.app/) | Communicatie met stakeholders: HTML-pagina's om te bekijken en te delen, zoals presentaties (export van de site), onepagers en klikbare prototypes. Ook de preview van elke PR op moza-site. | Per site in te stellen, passend bij met wie je deelt. MOZa-sites staan in de groep `moza`. Toegang SSO Rijk betekent: iedereen die inlogt met een Rijksaccount, dus niet alleen het team. |
 
 Architectuur die over meer producten gaat of over het hele programma, staat
 in de samenwerkruimte. Het technisch ontwerp van één product staat in de repo
@@ -69,7 +69,7 @@ niets nieuws in. Weet je niet welke map past, vraag het dan.
 | Presentatie (pptx) voor de stuurgroep | Samenwerkruimte, `02 - Overleggen - Presentaties - Gesprekken/01 - Stuurgroepen` |
 | Concept van een notitie dat je met collega's schrijft | Docs. Waar hij heen gaat als hij af is, is open vraag 1. |
 | Besluit van het team over hoe het portaal inlogt | GitHub, PDR in de repo van het portaal |
-| HTML-onepager die je wilt delen | Toon. Waar de bron staat, is open vraag 6. |
+| HTML-onepager die je met stakeholders wilt delen | Toon, met de toegang van de site ingesteld op wie hem moet zien. Waar de bron staat, is open vraag 5. |
 | HTML-presentatie voor de site, eerst aan collega's laten zien | Draft-PR op moza-site. De PR krijgt een preview op Toon. |
 | MOZa Weekly | moza-site, met de skill `/nieuwe-weekly` |
 | Code van een prototype en een demo om te bekijken | Code op GitHub, de demo op Toon |
@@ -82,8 +82,9 @@ niets nieuws in. Weet je niet welke map past, vraag het dan.
 - Staat iets al op een andere plek, link er dan naar en kopieer het niet.
 - Kom je dezelfde informatie op twee plekken tegen, meld dat aan de gebruiker.
   Verplaats of verwijder niets zelf.
-- Wil iemand iets delen met een partner buiten het Rijk, zie dan open vragen
-  1 en 5 en vraag het eerst.
+- Wil iemand iets delen met een stakeholder buiten het team, gebruik dan
+  Toon en stel de toegang van de site in op wie het moet zien. Docs is alleen
+  voor het interne team, de samenwerkruimte alleen voor BZK en het MOZa-team.
 - Persoonsgegevens en stukken die niet openbaar zijn, komen niet in moza-site
   of een andere openbare repo. Ook niet in een commit message, issue of PR.
 - Een link naar de samenwerkruimte of Docs werkt alleen voor wie toegang
@@ -96,8 +97,8 @@ niets nieuws in. Weet je niet welke map past, vraag het dan.
 Deze vragen moet het team nog beantwoorden. Komt een vraag op een van deze
 punten uit, zeg dat en vraag de gebruiker wat er moet gebeuren.
 
-1. **Docs:** wie kan erbij, ook partners buiten het Rijk? Blijft een tekst in
-   Docs staan als hij af is, of gaat hij naar de samenwerkruimte?
+1. **Docs:** blijft een tekst in Docs staan als hij af is, of gaat hij naar
+   de samenwerkruimte?
 2. **Besluiten buiten een product:** waar leggen we besluiten over onze
    werkwijze vast? Het systeem voor decision records is nog in opbouw (zie
    `content/handboek/over-moza/governance.md`).
@@ -105,9 +106,7 @@ punten uit, zeg dat en vraag de gebruiker wat er moet gebeuren.
    mappen staat, of laten we het staan?
 4. **Onderzoeksdata met persoonsgegevens:** waar staan ze, wie kan erbij en
    hoe lang bewaren we ze?
-5. **Partners en Toon:** mag een partner zonder Rijksaccount een Toon-site
-   zien, en hoe stellen we dat in?
-6. **Bron van een Toon-site:** staat de bron van een onepager of prototype
+5. **Bron van een Toon-site:** staat de bron van een onepager of prototype
    altijd in een repo, of mag die ook in de samenwerkruimte?
-7. **Preview van een PR op moza-site:** wie kan die zien, alleen met SSO
+6. **Preview van een PR op moza-site:** wie kan die zien, alleen met SSO
    Rijk of iedereen met de link?

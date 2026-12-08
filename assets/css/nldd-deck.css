@@ -133,8 +133,8 @@ strong { font-weight: 700; color: var(--ink); }
   line-height: 1.4;
 }
 
-.lead.een-regel { max-width: none; white-space: nowrap; font-size: 1.7cqw; }
-.footnote.een-regel { max-width: none; white-space: nowrap; font-size: 1.25cqw; }
+.lead.een-regel,
+.footnote.een-regel { max-width: none; white-space: nowrap; }
 
 /* ---------- Twee kaarten naast elkaar ---------- */
 

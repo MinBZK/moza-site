@@ -66,7 +66,7 @@ De basis, in `nldd-deck.css`:
 | `lead`, `lead-hero` | Inleidende zin onder de titel |
 | `title statement` | Drie korte zinnen als `<ul role="list">` met een `<li>` per zin en één `<strong>` als geel accent per zin; de `overline` erboven is dan de `<h2>` |
 | `footnote` | Toelichting met gele streep, max. twee regels |
-| `een-regel` | Op een `lead` of `footnote`: houdt de zin op één regel over de volle breedte van de dia, met een iets kleinere letter (zie Regels) |
+| `een-regel` | Op een `lead` of `footnote`: houdt de zin op één regel over de volle breedte van de dia (zie Regels) |
 | `compare`, `card` | Twee kaarten naast elkaar (bijvoorbeeld nu en straks) |
 | `flow`, `flow-step` | Stappen in een rij met pijlen ertussen; het aantal kolommen volgt het aantal stappen |
 | `flow-return` | Gestippelde pijl onder een `flow`, terug naar een eerdere stap; de SVG staat in de HTML |
@@ -148,7 +148,7 @@ Alleen in presentatiemodus; in leesmodus staat alles er meteen.
 - Geen inline `style` of `<script>` in de content: de CSP blokkeert die. Waar opmaak en beeld wel horen: zie "Waar hoort wat".
 - Elke afbeelding heeft een `alt` die zegt wat er te zien is; decoratief beeld krijgt `alt=""`.
 - Tekst volgens `.claude/rules/taal-en-stijl.md`: B1, korte zinnen. Een dia is geen document.
-- Een `lead` of `footnote` van één of twee korte zinnen staat op één regel. Beide breken standaard af rond 60 tekens, waardoor zo'n zin vaak over twee regels valt terwijl de dia breed genoeg is. Zet er dan `een-regel` op. Past de zin ook zo niet, maak hem korter; laat hem alleen over twee regels lopen als dat niet kan. Kijk na het exporteren op een schermafbeelding of de regel binnen de dia blijft.
+- Past een `lead` of `footnote` over de volle breedte van de dia op één regel, dan staat hij op één regel: zet er `een-regel` op. Beide breken standaard af rond 60 tekens, waardoor zo'n zin anders over twee regels valt terwijl de dia breed genoeg is. De letter blijft even groot. Past de zin niet op één regel, laat de klasse dan weg: dan breekt hij af zoals altijd. Kijk na het exporteren op een schermafbeelding of de regel binnen de dia blijft.
 - Externe links die achter een login zitten (zoals een democonsole) geven in de linkcontrole een 403. Zet ze dan op de negeerlijst in `.htmltest.yml`, met een regel uitleg.
 
 ## Output

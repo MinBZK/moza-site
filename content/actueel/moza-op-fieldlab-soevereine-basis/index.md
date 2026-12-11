@@ -1,15 +1,13 @@
 ---
 title: "MOZa op het Fieldlab Soevereine Basis"
 date: 2026-12-11
-draft: true
+draft: false
 description: "Op het Fieldlab Soevereine Basis bouwden we in drie dagen een werkende keten op het Fundament: van herinnering tot besluit."
 lead_image: fieldlab-team.jpg
 lead_image_alt: "Zes leden van het MOZa-team staan lachend naast een grote rode knop, voor een banner van het Fieldlab Soevereine Basis."
 lead_image_caption: "Het MOZa-team op het Fieldlab Soevereine Basis. Foto: Marieke Verboord"
 summary: "Van 23 tot en met 25 november bouwden we op het Fieldlab Soevereine Basis een werkende keten op het Fundament: van herinnering tot besluit. Drie dagen samen bouwen leverde meer op dan alleen een demo."
 ---
-
-> **CONCEPT** – Deze tekst moet nog worden afgestemd.
 
 Van 23 tot en met 25 november bouwden we op het Fieldlab Soevereine Basis een werkende keten op het Fundament: van herinnering tot besluit. Drie dagen samen bouwen leverde meer op dan alleen een demo.
 

@@ -133,6 +133,9 @@ strong { font-weight: 700; color: var(--ink); }
   line-height: 1.4;
 }
 
+.lead.een-regel,
+.footnote.een-regel { max-width: none; white-space: nowrap; }
+
 /* ---------- Twee kaarten naast elkaar ---------- */
 
 .compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2cqw; align-items: stretch; margin-top: 3cqw; }

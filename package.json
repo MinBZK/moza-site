@@ -25,7 +25,7 @@
     "@nldd/design-system": "^0.24.0",
     "mermaid": "^11",
     "pa11y-ci": "^5.0.0",
-    "puppeteer": "^25"
+    "puppeteer": "^26"
   },
   "overrides": {
     "puppeteer": "$puppeteer"

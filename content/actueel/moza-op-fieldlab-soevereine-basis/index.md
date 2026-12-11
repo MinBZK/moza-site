@@ -13,19 +13,19 @@ summary: "Van 23 tot en met 25 november bouwden we op het Fieldlab Soevereine Ba
 
 Van 23 tot en met 25 november bouwden we op het Fieldlab Soevereine Basis een werkende keten op het Fundament: van herinnering tot besluit. Drie dagen samen bouwen leverde meer op dan alleen een demo.
 
-Bij MijnOverheid Zakelijk (MOZa) werken we aan bouwstenen die zakendoen met de overheid makkelijker maken voor ondernemers, zoals Berichten en Notificeren. Op het fieldlab kwamen onze onderwerpen samen in één keten. En die keten werkte!
+Bij MijnOverheid Zakelijk (MOZa) werken we aan bouwblokken die zakendoen met de overheid makkelijker maken voor ondernemers, zoals Berichten en Notificeren. Op het fieldlab kwamen onze onderwerpen samen in één keten. En die keten werkte!
 
 ## Een soevereine basis
 
-Het [Fieldlab Soevereine Basis](https://digitaledienst.overheid.nl/blog/fieldlab-2026-soevereine-basis/) van Digilab, onderdeel van de Nederlandse Digitale Dienst (NLDD), ging over een soevereine basis voor de digitale overheid. Het doel: minder afhankelijk worden van een beperkt aantal leveranciers. De kern daarvan is Fundament, de proof of concept van de soevereine overheidscloud. Wij wilden weten: wat betekent het als onze diensten daarop draaien?
+Het [Fieldlab Soevereine Basis](https://digitaledienst.overheid.nl/blog/fieldlab-2026-soevereine-basis/) van Digilab, onderdeel van de [Nederlandse Digitale Dienst](https://digitaledienst.overheid.nl/) (NLDD), ging over een soevereine basis voor de digitale overheid. Het doel: minder afhankelijk worden van een beperkt aantal leveranciers. De kern daarvan is [Fundament](https://docs.fundament.projects.digilab.network/), de proof of concept van de soevereine overheidscloud. Wij wilden weten: wat betekent het als onze diensten daarop draaien?
 
-We werkten samen met RINIS, Haven+ en Digilab, het team achter het Fundament. Door die samenwerking konden we snel schakelen. Liepen we ergens tegenaan, dan zat de partij met het antwoord vaak een tafel verder.
+We werkten samen met [RINIS](https://www.rinis.nl/nl/), [Haven+](https://havenplus.commonground.nl/docs/overview) en [Digilab](https://digilab.overheid.nl), het team achter het Fundament. Door die samenwerking konden we snel schakelen. Liepen we ergens tegenaan, dan zat de partij met het antwoord vaak een tafel verder.
 
 ## Drie dagen vol energie
 
 Drie dagen lang zat de zaal vol mensen met één doel: iets bouwen dat werkt. Alle teams werkten aan lange tafels, met erlenmeyers vol M&M's voor de broodnodige extra suiker. Onze ontwikkelaars liepen af en aan, op zoek naar informatie en collega's van andere teams. Zo kwam ons idee snel tot leven.
 
-Was het hard werken? Ja. Was het ook gewoon heel leuk? Zeker! De energie van alle deelnemers werkt aanstekelijk.
+Was het hard werken? Ja. Was het ook gewoon heel leuk? Zeker! De energie van alle deelnemers werkte aanstekelijk.
 
 Voor onze business analist was het de eerste keer op een fieldlab. Midden tussen de ontwikkelaars, in een technische omgeving, was de draai snel gevonden. Het was een snelle les in ontwikkelen en in het overbrengen van techniek aan een bestuurlijk publiek.
 
@@ -40,14 +40,15 @@ We kozen een herkenbaar voorbeeld: een ondernemer die de btw-aangifte nog niet h
 ![Twee teamleden presenteren de demo op het podium. Op de schermen naast hen staat de dia ‘Van besluit tot kennisgeving (melding)’.](fieldlab-demo.jpg)
 *De demo op de laatste dag van het fieldlab. Foto: Marieke Verboord*
 
-Op de laatste dag liet onze product owner deze hele keten live zien aan bestuurders, Kamerlid Barbara Kathmann en staatssecretaris Willemijn Aerdts. Ook de demo zelf deden we anders dan anders. Er was geen gewissel tussen schermen: dia's en live acties op het Fundament zaten in één presentatie.
+Op de laatste dag liet onze product owner deze hele keten live zien aan staatssecretaris Willemijn Aerdts, bestuurders en Kamerlid Barbara Kathmann. Ook de demo zelf deden we anders dan anders. Er was geen gewissel tussen schermen: dia's en live acties op het Fundament zaten in één presentatie.
 
 We bouwden onder andere:
 
 * **Een veilige verbinding:** van de dienstverlener naar de notificatiedienst. Daarvoor gebruikten we Federatieve Service Connectiviteit (FSC) als plug-in op het Fundament. FSC is een standaard om veilig gegevens uit te wisselen tussen overheidsorganisaties.
 * **Het berichtenmagazijn als plug-in op het Fundament:** hier staat het besluit voor de ondernemer klaar.
 * **De notificatiedienst:** die zorgt dat de ondernemer een e-mail krijgt. Dat gebeurt in twee stappen. Het Notificatie Management Component (NMC) neemt het verzoek van de Belastingdienst aan, en NotifyNL verstuurt de e-mail.
-* **Inzage voor de ondernemer:** de ondernemer ziet meteen wat er met de gegevens is gebeurd. Dat staat in het Logboek Dataverwerkingen, dat we in een voorbeeldportaal van MOZa hebben ingebouwd.
+* **Inzage voor de ondernemer:** het besluit is te lezen in verschillende portalen.
+* **Inzage in gegevensverwerking:** de ondernemer ziet meteen wat er met de gegevens is gebeurd. Dat staat in het Logboek Dataverwerkingen, dat we in een voorbeeldportaal van MOZa hebben ingebouwd.
 
 In acht minuten op het podium lieten we de hele keten zien. Er werkte zelfs meer dan we in die tijd konden laten zien, zoals de koppeling met het Logboek Dataverwerkingen. Zoveel bouwden we in drie dagen!
 
@@ -58,13 +59,17 @@ Ons belangrijkste inzicht: het Fundament voelt en werkt als een gewone, moderne 
 De lessen van ons team op een rij:
 
 * **De overstap is klein.** Het Fundament werkt zoals de omgevingen waar onze diensten nu op draaien. Bestaande kennis en hulpmiddelen werken gewoon.
-* **Plug-ins werken.** Een plug-in is een kant-en-klaar onderdeel dat je aanzet op het Fundament. Wij gebruikten Haven+ en FSC als plug-in. Daarnaast stelden we zelf het berichtenmagazijn beschikbaar als plug-in, zodat andere organisaties dat ook konden gebruiken. Liepen we ergens tegenaan, dan kwam dat doordat het platform nog in ontwikkeling is.
+* **Plug-ins werken.** Een plug-in is een kant-en-klaar onderdeel dat je aanzet op het Fundament. Wij gebruikten Haven+ en FSC als plug-in, en maakten zelf het berichtenmagazijn als plug-in. Liepen we ergens tegenaan, dan kwam dat doordat het platform nog in ontwikkeling is. We zijn enthousiast over wat er al staat, en over hoe soepel het bouwen op het Fundament ging.
 * **Geschikt om met AI te bouwen.** We zetten veel onderdelen op met hulp van AI. Het Fundament gebruikt gangbare, open techniek die AI goed kent. Daardoor ging dat snel.
 * **Een demo kan ook anders.** Dia's en live acties zaten samen in één presentatie. Niemand hoefde te wisselen tussen schermen, en het publiek zag direct wat er werkte. Deze manier van demo's geven smaakt naar meer.
 
 {{< quote source="Ontwikkelaar MOZa" >}}
 Ik heb weinig bijzonders gezien, en dat is een compliment.
 {{< /quote >}}
+
+## Wat betekent dit voor een overheidsorganisatie?
+
+Op het fieldlab ontdekten we hoe eenvoudig aansluiten kan worden. Een organisatie zet de plug-in berichtenmagazijn aan op het Fundament en is daarmee aangesloten op het berichtenstelsel. De organisatie heeft dan meteen toegang tot de rest van de keten, zoals de notificatiedienst. Zo ontzorgen we de organisatie op allerlei vlakken, bijvoorbeeld bij de verplichtingen uit de Wet modernisering elektronisch bestuurlijk verkeer (Wmebv). Er is nog genoeg uit te zoeken, maar de basis werkt.
 
 ## Blijf aangehaakt
 

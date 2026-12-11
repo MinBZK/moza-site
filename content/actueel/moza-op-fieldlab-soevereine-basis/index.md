@@ -1,6 +1,6 @@
 ---
 title: "MOZa op het Fieldlab Soevereine Basis"
-date: 2026-12-08
+date: 2026-12-11
 draft: true
 description: "Op het Fieldlab Soevereine Basis bouwden we in drie dagen een werkende keten op het Fundament: van herinnering tot besluit."
 lead_image: fieldlab-team.jpg
@@ -17,7 +17,7 @@ Bij MijnOverheid Zakelijk (MOZa) werken we aan bouwstenen die zakendoen met de o
 
 ## Een soevereine basis
 
-Het [Fieldlab Soevereine Basis](https://fieldlab2026.projects.digilab.network/) van Digilab, onderdeel van de Nederlandse Digitale Dienst (NLDD), ging over een soevereine basis voor de digitale overheid. Het doel: minder afhankelijk worden van een beperkt aantal leveranciers. De kern daarvan is Fundament, de proof of concept van de soevereine overheidscloud. Wij wilden weten: wat betekent het als onze diensten daarop draaien? Meer over het fieldlab lees je in de [blog van de NLDD](https://digitaledienst.overheid.nl/blog/fieldlab-2026-soevereine-basis/).
+Het [Fieldlab Soevereine Basis](https://digitaledienst.overheid.nl/blog/fieldlab-2026-soevereine-basis/) van Digilab, onderdeel van de Nederlandse Digitale Dienst (NLDD), ging over een soevereine basis voor de digitale overheid. Het doel: minder afhankelijk worden van een beperkt aantal leveranciers. De kern daarvan is Fundament, de proof of concept van de soevereine overheidscloud. Wij wilden weten: wat betekent het als onze diensten daarop draaien?
 
 We werkten samen met RINIS, Haven+ en Digilab, het team achter het Fundament. Door die samenwerking konden we snel schakelen. Liepen we ergens tegenaan, dan zat de partij met het antwoord vaak een tafel verder.
 

@@ -17,9 +17,9 @@ Bij MijnOverheid Zakelijk (MOZa) werken we aan bouwstenen die zakendoen met de o
 
 ## Een soevereine basis
 
-Het [fieldlab](https://fieldlab2026.projects.digilab.network/) van Digilab ging over een soevereine basis voor de digitale overheid. Zo worden we minder afhankelijk van grote techbedrijven buiten Europa. De kern daarvan is het Fundament, de nieuwe soevereine overheidscloud. Wij wilden weten: wat betekent het als onze diensten daarop draaien?
+Het [Fieldlab Soevereine Basis](https://fieldlab2026.projects.digilab.network/) van Digilab, onderdeel van de Nederlandse Digitale Dienst (NLDD), ging over een soevereine basis voor de digitale overheid. Het doel: minder afhankelijk worden van een beperkt aantal leveranciers. De kern daarvan is Fundament, de proof of concept van de soevereine overheidscloud. Wij wilden weten: wat betekent het als onze diensten daarop draaien? Meer over het fieldlab lees je in de [blog van de NLDD](https://digitaledienst.overheid.nl/blog/fieldlab-2026-soevereine-basis/).
 
-We werkten samen met RINIS, Haven+, het team van het Fundament en Digilab. Door die samenwerking konden we snel schakelen. Liepen we ergens tegenaan, dan zat de partij met het antwoord vaak een tafel verder.
+We werkten samen met RINIS, Haven+ en Digilab, het team achter het Fundament. Door die samenwerking konden we snel schakelen. Liepen we ergens tegenaan, dan zat de partij met het antwoord vaak een tafel verder.
 
 ## Drie dagen vol energie
 
@@ -40,7 +40,7 @@ We kozen een herkenbaar voorbeeld: een ondernemer die de btw-aangifte nog niet h
 ![Twee teamleden presenteren de demo op het podium. Op de schermen naast hen staat de dia ‘Van besluit tot kennisgeving (melding)’.](fieldlab-demo.jpg)
 *De demo op de laatste dag van het fieldlab. Foto: Marieke Verboord*
 
-Op de laatste dag liet onze product owner deze hele keten live zien aan bestuurders, Kamerleden en staatssecretaris Willemijn Aerdts. Ook de demo zelf deden we anders dan anders. Er was geen gewissel tussen schermen: dia's en live acties op het Fundament zaten in één presentatie.
+Op de laatste dag liet onze product owner deze hele keten live zien aan bestuurders, Kamerlid Barbara Kathmann en staatssecretaris Willemijn Aerdts. Ook de demo zelf deden we anders dan anders. Er was geen gewissel tussen schermen: dia's en live acties op het Fundament zaten in één presentatie.
 
 We bouwden onder andere:
 

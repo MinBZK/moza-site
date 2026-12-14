@@ -38,6 +38,10 @@ article table td.uitlijning-right {
   text-align: right;
 }
 
+article table time {
+  white-space: nowrap;
+}
+
 article table thead th {
   font-weight: 700;
   color: var(--color-text-heading);

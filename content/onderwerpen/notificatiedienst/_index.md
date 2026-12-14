@@ -41,9 +41,9 @@ De notificatiedienst ondersteunt vijf stappen in het verzenden en opvolgen van d
 
 De notificatiedienst sluit aan op de behoeften die binnen MOZa en OBIS zijn opgehaald bij ondernemers, burgers, overheidsorganisaties en medewerkers van die organisaties.
 
-Voor deze stappen legt de notificatiedienst gegevens vast. Dat doen we alleen zolang het proces die gegevens nodig heeft, inclusief de terugmeldingen aan de dienstverlener. Daarna verwijderen we ze zo snel mogelijk (besluit [B20260902_02](/onderwerpen/notificatiedienst/besluiten/#B20260902_02)).
+Voor deze stappen legt de notificatiedienst gegevens vast. Dat doen we alleen zolang het proces die gegevens nodig heeft, inclusief de terugmeldingen aan de dienstverlener. Daarna verwijderen we ze zo snel mogelijk (besluit [2](/onderwerpen/notificatiedienst/besluiten/#besluit-2)).
 
-De notificatiedienst is nu nog geen archief waarin je achteraf kunt nagaan wat er is verstuurd. Dat legt de dienstverlener zelf vast (besluit [B20261028_03](/onderwerpen/notificatiedienst/besluiten/#B20261028_03)).
+De notificatiedienst is nu nog geen archief waarin je achteraf kunt nagaan wat er is verstuurd. Dat legt de dienstverlener zelf vast (besluit [10](/onderwerpen/notificatiedienst/besluiten/#besluit-10)).
 
 ### Hoe werkt de centrale opzet?
 
@@ -98,7 +98,7 @@ Het heeft de voorkeur om zoveel mogelijk gebruik te maken van de [profieldienst]
 
 ### Verzending en terugkoppeling
 
-Geen enkele e-maildienst kan garanderen dat een notificatie daadwerkelijk door de ontvanger is gelezen. Daarom kijken we of de notificatie is afgeleverd bij de mailserver van de ontvanger. Komt er binnen 7 dagen na verzending geen foutmelding, dan geldt de verzending als gelukt (besluit [B20260902_03](/onderwerpen/notificatiedienst/besluiten/#B20260902_03)).
+Geen enkele e-maildienst kan garanderen dat een notificatie daadwerkelijk door de ontvanger is gelezen. Daarom kijken we of de notificatie is afgeleverd bij de mailserver van de ontvanger. Komt er binnen 7 dagen na verzending geen foutmelding, dan geldt de verzending als gelukt (besluit [3](/onderwerpen/notificatiedienst/besluiten/#besluit-3)).
 
 De notificatiedienst koppelt bij elke stap terug wat de status is. De dienstverlener weet daardoor steeds waar de notificatie in het proces staat. Die terugkoppeling bestaat uit twee delen:
 
@@ -106,7 +106,7 @@ De notificatiedienst koppelt bij elke stap terug wat de status is. De dienstverl
 2. **Wat gebeurt er hierna?** Bijvoorbeeld: "notificatie verzonden, we wachten 7 dagen op een eventuele foutmelding". Daarna zijn er drie mogelijkheden:
    * **Geen foutmelding:** de verzending geldt als gelukt.
    * **Tijdelijke foutmelding** (softbounce, 4000-foutcode), bijvoorbeeld omdat de mailbox vol is: "tijdelijke afleverfout, nieuwe poging gepland".
-   * **Blijvende foutmelding** (hardbounce, 5000-foutcode), omdat het adres niet werkt: geen nieuwe poging, maar "notificatie niet afgeleverd, contactherstel gestart" (besluit [B20260902_04](/onderwerpen/notificatiedienst/besluiten/#B20260902_04)).[^hardbounce]
+   * **Blijvende foutmelding** (hardbounce, 5000-foutcode), omdat het adres niet werkt: geen nieuwe poging, maar "notificatie niet afgeleverd, contactherstel gestart" (besluit [4](/onderwerpen/notificatiedienst/besluiten/#besluit-4)).[^hardbounce]
 
 Voorbeelden van statussen die kunnen optreden:
 
@@ -143,7 +143,7 @@ De notificatiedienst heeft in de meeste situaties verder geen rol meer in het **
 
 Het feit dat een notificatie niet kan worden afgeleverd, betekent in veel gevallen ook dat contactherstel nodig is. Ofwel, we starten een proces op waarmee we de ondernemer of burger vragen om hun contactgegevens bij te werken. Het doel daarvan is dat de burger of ondernemer het digitale adres corrigeert, zodat toekomstige notificaties weer aankomen.
 
-Neemt de dienstverlener contactherstel centraal af, dan start de notificatiedienst contactherstel altijd na een hardbounce (besluit [B20260902_04](/onderwerpen/notificatiedienst/besluiten/#B20260902_04)). Neemt de dienstverlener contactherstel niet centraal af, dan krijgt die de foutmelding terug. Op basis van die foutmelding bepaalt de dienstverlener zelf of contactherstel nodig is en hoe die het uitvoert. De dienstverlener bepaalt zelf hoe het contacthersteladres wordt vastgesteld. Dat kan op twee manieren:
+Neemt de dienstverlener contactherstel centraal af, dan start de notificatiedienst contactherstel altijd na een hardbounce (besluit [4](/onderwerpen/notificatiedienst/besluiten/#besluit-4)). Neemt de dienstverlener contactherstel niet centraal af, dan krijgt die de foutmelding terug. Op basis van die foutmelding bepaalt de dienstverlener zelf of contactherstel nodig is en hoe die het uitvoert. De dienstverlener bepaalt zelf hoe het contacthersteladres wordt vastgesteld. Dat kan op twee manieren:
 
 1. **Via de dienstverlener zelf.** Net als bij het starten van de notificatie kan de dienstverlener het contacthersteladres zelf meegeven. Dat kan direct bij het starten van de notificatie, of het adres wordt op dat moment actief bij de dienstverlener opgehaald. Onze voorkeur gaat uit naar het tweede, omdat we dan zo min mogelijk gegevens verwerken.
 2. **Als onderdeel van de notificatiedienst.** Kiest de dienstverlener daarvoor, dan kan de notificatiedienst zelf contactherstel starten en een adres bepalen. Daarvoor moeten er wel voldoende gegevens beschikbaar zijn, bijvoorbeeld een identificerend nummer zoals een KVK-nummer, Rechtspersonen en Samenwerkingsverbanden Informatienummer (RSIN) of BSN.
@@ -166,7 +166,7 @@ Bij het vormgeven van de notificatiedienst hanteren we de volgende uitgangspunte
 * **Functionaliteit is leidend,** de techniek volgt daaruit. We geven de techniek zo vorm dat we deze uitgangspunten zo goed mogelijk waarmaken. Dat doen we stap voor stap.
 * **Zo snel mogelijk meerwaarde bieden** voor zoveel mogelijk dienstverleners.
 * **De aansluitdrempel is zo laag mogelijk** voor alle dienstverleners.
-* **De regiekeuze blijft bij de dienstverlener.** Die bepaalt zelf welke functionaliteiten er gebruikt worden.
+* **De regiekeuze blijft bij de dienstverlener.** Die bepaalt zelf welke stappen die afneemt.
 
 ### Centraal, tenzij ...
 
@@ -228,4 +228,4 @@ De notificatiedienst bouwen we samen met overheidsorganisaties. De dienst heeft 
 * [Besluiten uit de werksessies](/onderwerpen/notificatiedienst/besluiten/)
 * Lees ook over de [profieldienst](/onderwerpen/profielservice/), waar contactgegevens en voorkeuren worden vastgelegd
 
-[^hardbounce]: De wet schrijft iets anders voor. Volgens [artikel 2:11 van de Algemene wet bestuursrecht (Awb)](https://wetten.overheid.nl/BWBR0005537/2026-08-15#Hoofdstuk2_Afdeling2.3_Paragraaf2.3.2_Artikel2:11) wordt een kennisgeving (melding) die niet is bezorgd, opnieuw verzonden. Bij een hardbounce wijken we daarvan af: we doen geen nieuwe poging.
+[^hardbounce]: Dit past bij [artikel 2:11, lid 2, van de Algemene wet bestuursrecht (Awb)](https://wetten.overheid.nl/BWBR0005537/2026-08-15#Hoofdstuk2_Afdeling2.3_Paragraaf2.3.2_Artikel2:11). Lukt het niet om een kennisgeving (melding) te bezorgen, dan moet de overheid die opnieuw versturen of de ontvanger op een andere manier informeren. Bij een hardbounce heeft een nieuwe poging geen zin. Daarom starten we contactherstel.

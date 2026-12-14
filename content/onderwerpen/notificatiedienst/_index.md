@@ -166,7 +166,7 @@ Bij het vormgeven van de notificatiedienst hanteren we de volgende uitgangspunte
 * **Functionaliteit is leidend,** de techniek volgt daaruit. We geven de techniek zo vorm dat we deze uitgangspunten zo goed mogelijk waarmaken. Dat doen we stap voor stap.
 * **Zo snel mogelijk meerwaarde bieden** voor zoveel mogelijk dienstverleners.
 * **De aansluitdrempel is zo laag mogelijk** voor alle dienstverleners.
-* **De regiekeuze blijft bij de dienstverlener.** Die bepaalt zelf welke functionaliteiten er gebruikt worden.
+* **De regiekeuze blijft bij de dienstverlener.** Die bepaalt zelf welke stappen die afneemt.
 
 ### Centraal, tenzij ...
 

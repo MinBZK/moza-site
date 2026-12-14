@@ -228,4 +228,4 @@ De notificatiedienst bouwen we samen met overheidsorganisaties. De dienst heeft 
 * [Besluiten uit de werksessies](/onderwerpen/notificatiedienst/besluiten/)
 * Lees ook over de [profieldienst](/onderwerpen/profielservice/), waar contactgegevens en voorkeuren worden vastgelegd
 
-[^hardbounce]: De wet schrijft iets anders voor. Volgens [artikel 2:11 van de Algemene wet bestuursrecht (Awb)](https://wetten.overheid.nl/BWBR0005537/2026-08-15#Hoofdstuk2_Afdeling2.3_Paragraaf2.3.2_Artikel2:11) wordt een kennisgeving (melding) die niet is bezorgd, opnieuw verzonden. Bij een hardbounce wijken we daarvan af: we doen geen nieuwe poging.
+[^hardbounce]: Dit past bij [artikel 2:11, lid 2, van de Algemene wet bestuursrecht (Awb)](https://wetten.overheid.nl/BWBR0005537/2026-08-15#Hoofdstuk2_Afdeling2.3_Paragraaf2.3.2_Artikel2:11). Lukt het niet om een kennisgeving (melding) te bezorgen, dan moet de overheid die opnieuw versturen of de ontvanger op een andere manier informeren. Bij een hardbounce heeft een nieuwe poging geen zin. Daarom starten we contactherstel.

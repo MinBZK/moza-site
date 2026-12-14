@@ -9,14 +9,9 @@ IgnoreAltEmpty: true
 
 IgnoreURLs:
   - figma.com
-  - norstat.co
   - commonground.nl
   - claude.ai
   - medium.com
-  - styledictionary.com
-  - smashingmagazine.com
-  - code.overheid.nl
-  - realisatieibds.pleio.nl
   - docs.rijksapp.nl
   - fmis.belastingdienst.nl
   # GitHub blokkeert geautomatiseerde requests (403), ook naar publieke pagina's
@@ -39,10 +34,11 @@ IgnoreURLs:
   # De democonsole van het berichtenstelsel zit achter een login en geeft
   # buiten het netwerk 403.
   - democonsole-test-mpfm-w3h.rig.prd1.gn2.quattro.rijksapps.nl
-  # Deze twee sturen een bot een challenge (202) in plaats van de pagina: eur-lex
-  # via AWS WAF, fides.community via een captcha van SiteGround.
+  # eur-lex stuurt een bot een challenge van AWS WAF (202) in plaats van de pagina.
   - eur-lex.europa.eu
-  - fides.community
+  # Geeft vanaf de CI-runner 429 (rate limit), drie builds op main op rij;
+  # lokaal en in de browser laadt de pagina gewoon.
+  - interoperable-europe.ec.europa.eu
   # Pleio geeft een gearchiveerd item op realisatieibds.nl status 404, terwijl
   # de pagina in de browser gewoon laadt, ook zonder inlog.
   - realisatieibds.nl

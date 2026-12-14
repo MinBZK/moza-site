@@ -59,7 +59,7 @@ GENERATOR = "moza-weekly fetch.py v0.2.0"
 NL_TZ = ZoneInfo("Europe/Amsterdam")
 DEFAULT_SERVER = "https://digilab.overheid.nl/chat"
 DEFAULT_TEAM = "mijnoverheid-zakelijk"
-DEFAULT_CHANNELS = "check-in,agenda,sprint-faq,business-wallet,wie-mag-wat,berichtenservice,notificatiedienst,profielservice,mijnomgeving,digitale-assistent,fbs,in-de-kamer,in-de-media,regelrecht/moza,nldd/traject-moza"
+DEFAULT_CHANNELS = "check-in,agenda,sprint-faq,business-wallet,wie-mag-wat,berichtenservice,notificatiedienst,profielservice,mijnomgeving,digitale-assistent,regelhulpen,fbs,in-de-kamer,in-de-media,regelrecht/moza,nldd/traject-moza"
 DEFAULT_DOCS_URL = "https://docs.rijksapp.nl"
 DEFAULT_WALLETBRIEF_URL = "https://mcdrizzle-prod.github.io/Nieuwsbrief/"
 

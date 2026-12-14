@@ -128,8 +128,9 @@
         {{- $content := partial "clean-content" .Plain -}}
         {{- $index = $index | append (dict "title" $pageTitle "url" $pageUrl "content" (printf "%s %s" $content $code) "section" $pageSection) -}}
       {{- else -}}
-        {{- /* Pagina zelf indexeren voor zoeken op titel */ -}}
-        {{- $index = $index | append (dict "title" $pageTitle "url" $pageUrl "content" "" "section" $pageSection) -}}
+        {{- /* Pagina zelf indexeren, met de tekst vóór de eerste kop */ -}}
+        {{- $inleiding := index $sections 0 -}}
+        {{- $index = $index | append (dict "title" $pageTitle "url" $pageUrl "content" (printf "%s %s" (partial "clean-content" $inleiding) (partial "extract-code" $inleiding) | strings.TrimSpace) "section" $pageSection) -}}
         {{- range $i, $sec := $sections -}}
           {{- if gt $i 0 -}}
             {{- $lines := split $sec "\n" -}}

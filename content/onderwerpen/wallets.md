@@ -1,7 +1,7 @@
 ---
 title: "Wallets: inloggen en machtigen"
 card_title: "Wallets"
-description: "Wat wallets betekenen voor inloggen en machtigen door ondernemers, en wat MijnOverheid Zakelijk daarmee beproeft."
+description: "Hoe ondernemers straks met een wallet inloggen en anderen machtigen, en wat we nu al beproeven met de NL Wallet."
 status: "Verkenning"
 weight: 9
 ---
@@ -18,8 +18,8 @@ Een wallet is een app of dienst waarin je betrouwbare gegevens over jezelf of je
 
 Er zijn twee soorten wallets:
 
-* **De persoonlijke wallet (EDI-wallet).** Voor personen, zoals de eigenaar van een onderneming of een medewerker. Hierin staan bijvoorbeeld je persoonsgegevens, je rijbewijs of je diploma. EDI staat voor Europese digitale identiteit. In Nederland ontwikkelt de overheid de [NL Wallet](https://github.com/MinBZK/nl-wallet).
-* **De business wallet (EBW).** Voor ondernemingen en publieke organisaties. Hierin staan gegevens van de onderneming zelf, zoals de inschrijving in het Handelsregister of een vergunning. EBW staat voor European Business Wallet. Een onderneming kan een business wallet afnemen bij een aanbieder.
+- **De persoonlijke wallet (EDI-wallet).** Voor personen, zoals de eigenaar van een onderneming of een medewerker. Hierin staan bijvoorbeeld je persoonsgegevens, je rijbewijs of je diploma. EDI staat voor Europese digitale identiteit. In Nederland ontwikkelt de overheid de [NL Wallet](https://github.com/MinBZK/nl-wallet).
+- **De business wallet (EBW).** Voor ondernemingen en publieke organisaties. Hierin staan gegevens van de onderneming zelf, zoals de inschrijving in het Handelsregister of een vergunning. EBW staat voor European Business Wallet. Een onderneming kan een business wallet afnemen bij een aanbieder.
 
 ### Zo hangt het samen
 
@@ -29,7 +29,7 @@ Een voorbeeld: een onderneming met een eigenaar en een medewerker. De eigenaar m
 
 {{< diagram-wallets >}}
 
-De plaat geeft een eenvoudig beeld. Meer details staan in ons [overzicht van het EBW-landschap](https://roadmap-moza.rijksapp.dev/ebw-landschap.html). Dat is nog een werkversie. Daar zie je welke gegevens er in elke wallet staan, hoe het stap voor stap werkt en welke keuzes een dienstverlener heeft. Ook zie je waarover nog een besluit moet worden genomen, zoals of een eigenaar bij sommige diensten toch een aparte machtiging nodig heeft.
+De plaat geeft een eenvoudig beeld. Meer details staan in onze kennisbank over de wallet, onder [Meer info](#meer-info).
 
 Zo werkt het, van boven naar beneden:
 
@@ -41,7 +41,7 @@ Zo werkt het, van boven naar beneden:
 
 ## Wat we beproeven
 
-We leren door te bouwen. Een eerste beproeving voor [inloggen met een wallet](https://proef.moza.rijksapp.nl/inloggen/zakelijk) staat klaar. Je logt bij MOZa in met een testversie van de NL Wallet op je telefoon. MOZa vraagt twee gegevens: je naam en je bevoegdheid voor de onderneming. Een gebruikersnaam en wachtwoord heb je niet nodig.
+We leren door te bouwen. Een eerste beproeving voor [inloggen met een wallet](https://proef.mijnoverheidzakelijk.nl/inloggen/zakelijk) staat klaar. Je logt bij MOZa in met een testversie van de NL Wallet op je telefoon. MOZa vraagt twee gegevens: je naam en je bevoegdheid voor de onderneming. Een gebruikersnaam en wachtwoord heb je niet nodig.
 
 Een business wallet heb je daarvoor niet nodig: een onderneming kan ook zonder. De bevoegdheid komt in de beproeving van een fictieve KVK.
 
@@ -49,35 +49,41 @@ Wil je het zelf proberen? Druk op de inlogpagina op **Shift+P**. Je krijgt dan s
 
 ## Wat we nog willen weten
 
-* Hoe gebruiken ondernemers eHerkenning en de business wallet straks naast elkaar?
-* Welke rol kan MOZa spelen bij het opzetten van het stelsel van zakelijke wallets?
-* Kan een eenmanszaak zonder business wallet ook een vergunning in de persoonlijke wallet ontvangen?
+- Hoe gebruiken ondernemers eHerkenning en de business wallet straks naast elkaar?
+- Welke rol kan MOZa spelen bij het opzetten van het stelsel van zakelijke wallets?
+- Kan een eenmanszaak zonder business wallet ook een vergunning in de persoonlijke wallet ontvangen?
 
 ## Samenwerking
 
 We werken onder andere samen met:
 
-* het ministerie van Binnenlandse Zaken en Koninkrijksrelaties
-* het ministerie van Economische Zaken
-* KVK
-* DICTU
-* Logius
-* het NL Wallet-team
+- het ministerie van Binnenlandse Zaken en Koninkrijksrelaties
+- het ministerie van Economische Zaken
+- KVK
+- DICTU
+- Logius
+- het NL Wallet-team
 
 We bouwen voort op wat anderen al verkend hebben. Zo volgen we het [WE BUILD-consortium](https://www.webuildconsortium.eu/) en leren we van de resultaten. Daarin beproeven onder andere KVK en de Belastingdienst de business wallet in Europa. Ook hebben we goede contacten met de gemeenten Nijmegen en Rotterdam, die al langer met wallets aan de slag zijn.
+
+## Meer info
+
+> [!NOTE] Kennisbank over de wallet
+> Meer details staan in onze kennisbank over de wallet. Dat is nog een werkversie. Daar zie je welke gegevens in elke wallet staan, hoe het stap voor stap werkt en welke keuzes nog open liggen.
+>
+> {{< knop >}}[Naar de kennisbank over de wallet](https://roadmap-moza.rijksapp.dev/ebw.html){{< /knop >}}
+
+Andere bronnen:
+
+- [Code van de inlogbeproeving](https://github.com/MinBZK/moza-poc/tree/main/server/nl-wallet)
+- [Code van de testomgeving van de NL Wallet voor MOZa](https://github.com/MinBZK/moza-wallet-testomgeving)
+- [Code van de NL Wallet](https://github.com/MinBZK/nl-wallet)
+- [Business wallets bij de Europese Commissie](https://digital-strategy.ec.europa.eu/nl/policies/business-wallets)
+- [WE BUILD-consortium](https://www.webuildconsortium.eu/) (Engels)
+- [Onderzoek naar ID-wallets bij de gemeente Nijmegen](https://www.nijmegen.nl/onderzoek-id-wallets/)
+- [ID-wallets bij gemeenten](https://id-wallets.nl/): voorbeelden en onderzoek uit het sociaal domein
+- [Peter en de Wallet](https://peterendewallet.nl/): voorbeelden van het gebruik van persoonlijke en business wallets in Europa
 
 ## Meedoen
 
 Heb je feedback op deze pagina of op de beproeving? Of wil je meedenken over wallets voor ondernemers? Dat kan altijd: [neem contact met ons op!](/contact/)
-
-## Meer info
-
-* [Ons overzicht van het EBW-landschap](https://roadmap-moza.rijksapp.dev/ebw-landschap.html) (werkversie)
-* [Code van de inlogbeproeving](https://github.com/MinBZK/moza-poc/tree/main/server/nl-wallet)
-* [Code van de testomgeving van de NL Wallet voor MOZa](https://github.com/MinBZK/moza-wallet-testomgeving)
-* [Code van de NL Wallet](https://github.com/MinBZK/nl-wallet)
-* [Business wallets bij de Europese Commissie](https://digital-strategy.ec.europa.eu/nl/policies/business-wallets)
-* [WE BUILD-consortium](https://www.webuildconsortium.eu/) (Engels)
-* [Onderzoek naar ID-wallets bij de gemeente Nijmegen](https://www.nijmegen.nl/onderzoek-id-wallets/)
-* [ID-wallets bij gemeenten](https://id-wallets.nl/): voorbeelden en onderzoek uit het sociaal domein
-* [Peter en de Wallet](https://peterendewallet.nl/): voorbeelden van het gebruik van persoonlijke en business wallets in Europa

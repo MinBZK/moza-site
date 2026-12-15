@@ -1,4 +1,4 @@
-FROM alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a AS builder
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS builder
 
 ARG HUGO_VERSION=0.166.0
 ARG HUGO_SHA256=45228f5a52eb118b0ca168068f01d7df0447314a24056f1d29667ed9fc368308
@@ -40,7 +40,17 @@ RUN npm run og-cards
 RUN rm public/download.json public/og.json
 
 
-FROM nginxinc/nginx-unprivileged:stable-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
+FROM nginxinc/nginx-unprivileged:stable-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6 AS runtime
+
+# De basis pint nginx in /etc/apk/world, dus `apk upgrade` alleen slaat nginx over.
+# /var/lib/nginx is 0750 van uid 101, terwijl ZAD met een willekeurige UID
+# draait: nginx opent bij de start eerst het ingebouwde logpad daarin, voordat
+# nginx.conf geldt.
+USER root
+RUN apk upgrade --no-cache \
+    && apk add --no-cache --upgrade nginx \
+    && if [ -d /var/lib/nginx ]; then chmod 755 /var/lib/nginx; fi
+USER 101
 
 COPY --from=builder /app/public /usr/share/nginx/html
 COPY container/nginx.conf /etc/nginx/nginx.conf

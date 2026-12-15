@@ -20,6 +20,7 @@ Deze regels gelden voor alle content en communicatie.
 
 - Schrijf vanuit wat wij doen en nog niet weten, niet vanuit wat een ander (nog) niet deed. Niet: "een verkenning bij Logius ... die zijn nog steeds niet beantwoord", wel: "een eerdere verkenning binnen MOZa ... daar hebben we nog geen antwoorden op gevonden".
 - Vermijd woorden die als verwijt kunnen klinken, zoals "nog steeds niet", "blijkbaar" en "al langer". Partners lezen mee.
+- Noem geen termijn namens een ander. Niet: "medio december laat een partner weten wat de gevolgen zijn", wel: "de partner werkt uit wat de gevolgen zijn". Ook geen planning uit een gesprek die nergens openbaar staat. Een eigen, al ingeplande activiteit met een datum mag wel, net als de agenda.
 
 ## Naamgeving services
 

@@ -6,7 +6,7 @@ rapport: "https://gebruikersonderzoeken.nl/docs/onderzoek-bekijken/mijn-zaken/lo
 onderwerpen: ["profielservice"]
 ---
 
-**Wat we onderzochten:** Of het prototype van MijnOverheid Zakelijk past bij wat ondernemers nodig hebben en verwachten. Welke functies voor bedrijfsgegevens en contactvoorkeuren vinden ze het meest waardevol? En hoeveel vertrouwen hebben ze in MijnOverheid Zakelijk?
+**Wat we onderzochten:** Past het prototype van MijnOverheid Zakelijk bij wat ondernemers nodig hebben en verwachten? Welke functies voor bedrijfsgegevens en contactvoorkeuren vinden ze het meest waardevol? En hoeveel vertrouwen hebben ze in MijnOverheid Zakelijk?
 
 **Hoe:** Online interviews met 6 ondernemers: zzp'ers en ondernemers met maximaal 10 medewerkers, tussen 43 en 79 jaar. Ze werkten met een klikbaar prototype.
 

@@ -3,6 +3,7 @@ title: "Actualiteiten"
 date: 2026-04-29
 uitgevoerd: "24 en 29 april 2026"
 rapport: "https://gebruikersonderzoeken.nl/docs/onderzoek-bekijken/mijn-zaken/logius-mijnoverheid-actualiteiten/"
+prototype: "https://release-onderzoek-2026-29-april.moza.rijks.app/moza/"
 onderwerpen: ["actualiteitenservice"]
 ---
 

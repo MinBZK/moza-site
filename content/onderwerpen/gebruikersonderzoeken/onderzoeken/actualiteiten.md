@@ -6,7 +6,7 @@ rapport: "https://gebruikersonderzoeken.nl/docs/onderzoek-bekijken/mijn-zaken/lo
 onderwerpen: ["actualiteitenservice"]
 ---
 
-**Wat we onderzochten:** Of ondernemers de actualiteiten in MijnOverheid Zakelijk nuttig en duidelijk vinden. Het gaat om informatie over subsidies, wet- en regelgeving en berichten over de buurt. We keken ook of ze de indeling snappen, en of ze een actualiteit bewaren, delen of als niet relevant markeren.
+**Wat we onderzochten:** Vinden ondernemers de actualiteiten in MijnOverheid Zakelijk nuttig en duidelijk? Het gaat om informatie over subsidies, wet- en regelgeving en berichten over de buurt. Snappen ze de indeling? En gebruiken ze de mogelijkheid om een actualiteit te bewaren, te delen of als niet relevant te markeren?
 
 **Hoe:** Online interviews in 2 rondes met in totaal 6 ondernemers: zzp'ers en ondernemers met 2 tot 5 medewerkers, uit verschillende branches. Elke ronde testte 3 ondernemers een prototype. Wat we in de eerste ronde leerden, verwerkten we in het prototype voor de tweede ronde.
 

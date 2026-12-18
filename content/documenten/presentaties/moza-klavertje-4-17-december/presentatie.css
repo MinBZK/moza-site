@@ -415,6 +415,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: 0.6vh; min
 .tl-w1 { width: 20%; }
 .tl-w2 { width: 40%; }
 .tl-w3 { width: 60%; }
+.tl-w5 { width: 100%; }
 .tl-nu { left: 16.67%; }
 .slide[aria-label="Het platform in lagen"] .title { max-width: none; font-size: 3.6cqw; }
 .cw-d0-3 { --d: 0.3s; }

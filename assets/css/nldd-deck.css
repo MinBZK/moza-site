@@ -325,6 +325,38 @@ body:has(.slide-video:not([hidden])) .progress { visibility: hidden; }
 .blocks h3 { font-size: 2.4cqw; }
 .blocks p { font-size: 1.75cqw; line-height: 1.4; text-wrap: pretty; }
 
+/* ---------- Kaart met een link: de hele kaart is klikbaar ---------- */
+
+.card:has(> .card-head .card-link) {
+  position: relative;
+  transition: background-color .2s ease,border-color .2s ease;
+}
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card:has(> .card-head .card-link):hover {
+  background-color: color-mix(in srgb,currentColor 8%,transparent);
+}
+.card-link:hover,
+.card-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.card-link:focus-visible {
+  outline: none;
+}
+.card:has(> .card-head .card-link:focus-visible) {
+  outline: .2cqw solid var(--accent);
+  outline-offset: .3cqw;
+}
+
 /* ---------- Kaarten in twee kolommen (bijvoorbeeld context) ---------- */
 
 .context { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6cqw 2cqw; margin: 2.4cqw 0 0; padding: 0; list-style: none; }

@@ -33,7 +33,7 @@ groepen:
       - naam: "Profielservice"
         pagina: "/onderwerpen/profielservice/"
         balken:
-          - { type: realisatie, van: "2026-10", tot: "2027-12" }
+          - { type: verkenning, van: "2026-10", tot: "2027-12" }
       - naam: "Plek van de profielservice"
         balken:
           - { type: verkenning, van: "2026-10", tot: "2026-12" }

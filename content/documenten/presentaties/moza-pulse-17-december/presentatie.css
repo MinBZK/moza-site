@@ -79,7 +79,10 @@
 .ag-titel { display: block; font-size: 1.15cqw; font-weight: 700; line-height: 1.2; }
 .ag-tekst { display: block; font-size: 0.95cqw; line-height: 1.3; }
 .ag-demo { border-radius: 0.8cqw; overflow: hidden; background: #fff; }
-.ag-demo > img { display: block; width: 100%; height: auto; }
+/* De hele pagina, scrollbaar zoals in de demo */
+.ag-demo__scroll { aspect-ratio: 972 / 570; overflow-y: auto; }
+.ag-demo__scroll:focus-visible { outline: 0.25cqw solid var(--accent); outline-offset: -0.25cqw; }
+.ag-demo > img, .ag-demo__scroll > img { display: block; width: 100%; height: auto; }
 .ag-demo__bron { margin: 0; padding: 0.4cqw 0.9cqw; border-bottom: 0.12cqw solid #ffb612; background: #fff4db; color: #1a1a1a; font-size: 0.95cqw; }
 .fsc-verdeling { display: grid; gap: 0.8cqw; justify-items: center; margin: 0; padding: 1cqw; }
 .fsc-verdeling img { display: block; max-width: 100%; height: 33cqw; object-fit: contain; }

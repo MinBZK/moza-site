@@ -1,10 +1,10 @@
 ---
-title: "MOZa voor Klavertje 4"
-description: "Waar we aan werken, en onze visie op één platform voor burgers en ondernemers."
+title: "MOZa en Klavertje 4"
+description: "Onze kijk op hoe we MOZa als platform voor burgers en ondernemers kunnen ontwikkelen."
 date: 2026-12-17
 ---
 
-In deze presentatie van 17 december 2026 voor Klavertje 4 zie je waar we nu aan werken en waar we naartoe willen. Daarna volgt onze visie op MijnOverheid: één platform voor burgers en ondernemers, met dezelfde bouwstenen.
+In deze presentatie van 17 december 2026 voor Klavertje 4 zie je waar we nu aan werken en waar we naartoe willen. Daarna volgt onze kijk op hoe we MOZa als platform voor burgers en ondernemers kunnen ontwikkelen.
 
 [Bekijk de presentatie op Toon](https://toon.rijks.app/moza/moza-deck-klavertje-4/ "besloten")
 

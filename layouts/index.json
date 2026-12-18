@@ -1,4 +1,4 @@
-{{- $pages := where .Site.RegularPages "Kind" "page" -}}
+{{- $pages := union (where .Site.RegularPages "Kind" "page") (where .Site.Pages "Kind" "section") -}}
 {{- $index := slice -}}
 
 {{- define "partials/anchor-id" -}}
@@ -50,7 +50,7 @@
     {{- $pageUrl := .RelPermalink -}}
     {{- $pageSection := .Section -}}
 
-    {{- if hasPrefix .RelPermalink "/documenten/presentaties/" -}}
+    {{- if and (eq .Kind "page") (hasPrefix .RelPermalink "/documenten/presentaties/") -}}
       {{- $rawContent := .RawContent -}}
       {{- $parts := split $rawContent "<section" -}}
       {{- /* Reveal.js telt dia's vanaf 0 (#/0), nldd-deck vanaf 1, gelijk aan de teller */ -}}
@@ -94,7 +94,7 @@
           {{- end -}}
         {{- end -}}
       {{- end -}}
-    {{- else if eq .File.Ext "html" -}}
+    {{- else if and .File (eq .File.Ext "html") -}}
       {{- /* HTML-content (rapportages) heeft geen "## "-koppen: knip op de
              h2- en h3-koppen, zodat elk blok apart vindbaar is. */ -}}
       {{- $inhoud := partial "koppen-ids.html" .Content -}}
@@ -128,13 +128,15 @@
         {{- $content := partial "clean-content" .Plain -}}
         {{- $index = $index | append (dict "title" $pageTitle "url" $pageUrl "content" (printf "%s %s" $content $code) "section" $pageSection) -}}
       {{- else -}}
-        {{- /* Pagina zelf indexeren voor zoeken op titel */ -}}
-        {{- $index = $index | append (dict "title" $pageTitle "url" $pageUrl "content" "" "section" $pageSection) -}}
+        {{- /* Pagina zelf indexeren, met de tekst vóór de eerste kop */ -}}
+        {{- $inleiding := index $sections 0 -}}
+        {{- $index = $index | append (dict "title" $pageTitle "url" $pageUrl "content" (printf "%s %s" (partial "clean-content" $inleiding) (partial "extract-code" $inleiding) | strings.TrimSpace) "section" $pageSection) -}}
         {{- range $i, $sec := $sections -}}
           {{- if gt $i 0 -}}
             {{- $lines := split $sec "\n" -}}
             {{- $heading := index $lines 0 -}}
             {{- $heading = replaceRE `\s*{#[^}]+}\s*$` "" $heading -}}
+            {{- $heading = replaceRE `\[([^\]]*)\]\([^)]*\)` "$1" $heading -}}
             {{- $heading = strings.TrimSpace $heading -}}
             {{- $anchor := partial "anchor-id" $heading -}}
             {{- $sectionRaw := delimit (after 1 $lines) "\n" -}}
@@ -148,12 +150,6 @@
         {{- end -}}
       {{- end -}}
     {{- end -}}
-  {{- end -}}
-{{- end -}}
-
-{{- range where .Site.Pages "Kind" "section" -}}
-  {{- if not .Draft -}}
-    {{- $index = $index | append (dict "title" .Title "url" .RelPermalink "content" (partial "clean-content" .Plain) "section" .Section) -}}
   {{- end -}}
 {{- end -}}
 {{ $index | jsonify }}

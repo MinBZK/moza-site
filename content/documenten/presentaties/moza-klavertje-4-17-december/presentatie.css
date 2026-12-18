@@ -357,8 +357,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: 0.6vh; min
 .missie-opdracht .label::before { content: none; }
 .missie-opdracht p { font-size: 1.9cqw; color: var(--ink-85); }
 .missie-opdracht p.kern { margin-bottom: 1.2cqw; font-size: 3cqw; line-height: 1.25; font-weight: 700; color: inherit; }
-.citaat figcaption { margin-top: 1.8cqw; font-size: 1.5cqw; color: var(--ink-72); }
-.citaat figcaption::before { content: "Bron: "; }
 .citaat a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 .bron { margin-top: 2cqw; font-size: 1.5cqw; color: var(--ink-72); }
 .bron a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }

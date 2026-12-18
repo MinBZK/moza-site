@@ -364,59 +364,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: 0.6vh; min
 .context .card-label { margin-bottom: 0.6cqw; }
 .kaartlijst { margin: 1cqw 0 0; padding-left: 1.2em; font-size: 1.6cqw; line-height: 1.4; }
 .kaartlijst li + li { margin-top: 0.6cqw; }
-.voorloper { margin: 1cqw 0 0; font-size: 1.3cqw; color: var(--ink-72); }
-.voorloper a, .fasetabel a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
-.fasetabel-wrap { overflow-x: auto; }
-.fasetabel { width: 100%; margin-top: 0.6cqw; border-collapse: separate; border-spacing: 0; font-size: 1.3cqw; line-height: 1.25; }
-.fasetabel th, .fasetabel td { padding: 0.5cqw 1.2cqw; text-align: left; vertical-align: top; border-bottom: 0.1cqw solid var(--ink-18); }
-.fasetabel thead th { font-size: 1.7cqw; font-weight: 700; border-bottom: 0.15cqw solid var(--accent); }
-.fasetabel .periode { display: block; margin-top: 0.3cqw; font-size: 1cqw; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-72); }
-.fasetabel tbody th { width: 15cqw; font-weight: 700; color: var(--accent); }
-.fasetabel td, .fasetabel thead th:not(:first-child) { width: 25%; }
-.fasetabel .nu { background: var(--ink-10); }
-.nu-naartoe td, .nu-naartoe thead th:not(:first-child) { width: 40%; }
-.nu-naartoe tbody th { width: 20%; }
-.nu-naartoe { font-size: 1.4cqw; }
-.tijdsas { font-size: 1.2cqw; line-height: 1.25; }
-.tijdsas th, .tijdsas td { padding-top: 0.38cqw; padding-bottom: 0.38cqw; }
-.tijdsas thead th { font-size: 1.5cqw; }
-.tijdsas tbody th { width: 30%; }
-.tijdsas td.nu, .tijdsas thead th.nu { width: 28%; }
-.tijdsas td.tl-cel, .tijdsas thead th:last-child { width: 42%; }
-.tijdsas .bereik { display: block; margin-top: 0.15cqw; font-weight: 400; font-size: 1.05cqw; line-height: 1.25; color: var(--ink-85); }
-.tijdsas .rij-vandaag th, .tijdsas .rij-vandaag td { border-top: 0.15cqw solid var(--accent); border-bottom: 0.15cqw solid var(--accent); }
-.tijdsas .rij-vandaag th { border-left: 0.15cqw solid var(--accent); border-radius: 0.6cqw 0 0 0.6cqw; }
-.tijdsas .rij-vandaag td:last-child { border-right: 0.15cqw solid var(--accent); border-radius: 0 0.6cqw 0.6cqw 0; }
-.tl-kw { position: relative; display: block; height: 1.4cqw; margin-top: 0.5cqw; }
-.tl-kw span { position: absolute; top: 0; font-size: 0.95cqw; font-weight: 600; color: var(--ink-72); white-space: nowrap; }
-.tl-cel { vertical-align: middle !important; }
-.tl-lijn { position: relative; display: block; height: 1.6cqw; background: var(--ink-06); border-radius: 0.3cqw; }
-.tl-balk { position: absolute; top: 0; bottom: 0; border-radius: 0.3cqw; }
-.tl-verkenning { background: var(--ink-35); }
-.tl-realisatie { background: var(--accent); }
-.tl-doorbouwen { background: color-mix(in srgb, var(--accent) 45%, transparent); }
-.tl-nu { position: absolute; top: -0.4cqw; bottom: -0.4cqw; width: 0.2cqw; background: var(--ink); }
-.tl-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6cqw; }
-.tl-legenda .tl-balk { position: static; display: inline-block; width: 2cqw; height: 1cqw; }
-.tl-nu-leg { display: inline-block; width: 0.2cqw; height: 1.3cqw; background: var(--ink); margin-left: 0.8cqw; }
-.fasetabel thead th.nu { border-radius: 0.8cqw 0.8cqw 0 0; }
 @media print {
   .slide:last-child { break-after: auto; }
   .stage, .slide, .slide[hidden] { width: 100vw; }
   .slide, .slide[hidden] { height: 56.25vw; }
 }
-.fasetabel .visie-link { display: inline-flex; align-items: center; gap: 0.3cqw; margin-left: 1cqw; font-size: 1.2cqw; font-weight: 400; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
-.visie-link .ic { font-size: 1.4cqw; }
-.tl-x0 { left: 0%; }
-.tl-x1 { left: 20%; }
-.tl-x2 { left: 40%; }
-.tl-x3 { left: 60%; }
-.tl-x4 { left: 80%; }
-.tl-w1 { width: 20%; }
-.tl-w2 { width: 40%; }
-.tl-w3 { width: 60%; }
-.tl-w5 { width: 100%; }
-.tl-nu { left: 16.67%; }
 .slide[aria-label="Het platform in lagen"] .title { max-width: none; font-size: 3.6cqw; }
 .cw-d0-3 { --d: 0.3s; }
 .cw-d1-1 { --d: 1.1s; }

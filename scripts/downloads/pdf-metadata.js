@@ -225,7 +225,8 @@ function readStream(text, object) {
  * PDF/UA 7.2-20: een `LI` mag alleen `Lbl` en `LBody` bevatten. Chromium zet de
  * inhoud direct naast het opsommingsteken en schrijft nooit een `LBody`. Een
  * lijstitem zonder opsommingsteken, zoals een flex- of grid-item, heeft ook
- * geen `Lbl`.
+ * geen `Lbl`. Eén enkel kind, zoals een blokvormige link, schrijft Chromium als
+ * losse verwijzing in plaats van als lijst.
  */
 function buildLijstParts(text, objecten, eersteVrijeNummer) {
   const perNummer = new Map(objecten.map((o) => [o.nummer, o]));
@@ -234,9 +235,9 @@ function buildLijstParts(text, objecten, eersteVrijeNummer) {
 
   for (const object of objecten) {
     if (!/\/S\s*\/LI\b/.test(object.dict)) continue;
-    const kinderen = object.dict.match(/\/K\s*\[([^\]]*)\]/);
+    const kinderen = object.dict.match(/\/K\s*(?:\[([^\]]*)\]|(\d+\s+\d+\s+R))/);
     if (!kinderen) continue;
-    const verwijzingen = [...kinderen[1].matchAll(/(\d+)\s+\d+\s+R/g)].map((m) => Number(m[1]));
+    const verwijzingen = [...(kinderen[1] ?? kinderen[2]).matchAll(/(\d+)\s+\d+\s+R/g)].map((m) => Number(m[1]));
     const label = /\/S\s*\/Lbl\b/.test(perNummer.get(verwijzingen[0])?.dict ?? "")
       ? verwijzingen[0]
       : null;
@@ -268,7 +269,7 @@ function buildLijstParts(text, objecten, eersteVrijeNummer) {
       bytes: Buffer.from(
         `${object.nummer} 0 obj\n` +
           object.dict.replace(
-            /\/K\s*\[[^\]]*\]/,
+            /\/K\s*(?:\[[^\]]*\]|\d+\s+\d+\s+R)/,
             `/K [${label === null ? "" : `${label} 0 R `}${body} 0 R]`
           ) +
           `\nendobj\n`,

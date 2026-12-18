@@ -16,7 +16,7 @@ tagline: "MOZa Pulse · 17 december 2026"
 <section class="slide" aria-roledescription="dia" aria-label="Van besluit tot kennisgeving (melding)" hidden>
   <ol class="route" aria-label="Route van het bericht"><li><a href="#/6">Attendering</a></li><li><a href="#/9">Aangifte</a></li><li><a href="#/10">Besluit</a></li><li><a href="#/11">Kennisgeving (melding)</a></li><li><a href="#/12">Besluit lezen</a></li></ol>
   <h2 class="title">Van besluit tot kennisgeving (melding)</h2>
-  <figure class="plaat plaat-praktijk">
+  <div class="plaat plaat-praktijk">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d3-praktijk-titel d3-praktijk-uitleg" xmlns="http://www.w3.org/2000/svg">
       <title id="d3-praktijk-titel">Van besluit tot kennisgeving (melding), in vier stappen, op het fieldlab</title>
       <desc id="d3-praktijk-uitleg">Fundament is verdeeld in twee delen: de plug-in per dienstverlener en de centrale diensten waarop je aansluit. Stap 1: in de procesapplicatie van de dienstverlener ontstaat een besluit. Stap 2: de procesapplicatie zet het bericht klaar in het eigen berichtenmagazijn, dat de dienstverlener als plug-in aanzet. In de demo is dat het magazijn van de Belastingdienst; het magazijn van RVO staat vervaagd, om te laten zien dat er meer magazijnen kunnen zijn. Stap 3: het berichtenmagazijn geeft de centrale NMC van de notificatiedienst een gebeurtenisbericht. De NMC geeft Notify, buiten Fundament, opdracht een e-mail te sturen: de kennisgeving (melding) komt binnen in de mailbox van de burger of ondernemer. De burger of ondernemer staat in een strook bovenaan. Stap 4: de ondernemer opent de e-mail en logt in op het portaal MijnOverheid Zakelijk, buiten Fundament. De ondernemer leest de berichten, via een portaal, rechtstreeks uit de berichtenmagazijnen. De aangifte doet de ondernemer eerder in het portaal van de Belastingdienst, bij de dienstverlener.</desc>
@@ -110,7 +110,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
   <aside class="notes"><p>1. Besluit: uit een proces komt een inhoudelijk bericht, bijvoorbeeld een vergunning.</p><p>2. Bericht klaarzetten: in het eigen magazijn van de dienstverlener, de plug-in. In de demo is dat de Belastingdienst. Er kunnen meer magazijnen zijn, zoals dat van RVO.</p><p>3. Kennisgeving (melding): een e-mail via de centrale notificatiedienst. Het bericht zelf gaat niet mee.</p><p>4. Bericht lezen: de ondernemer leest het bericht via een portaal, rechtstreeks uit de magazijnen.</p></aside>
 </section>
 <section class="slide" id="/6" aria-roledescription="dia" aria-label="Attendering: herinnering aanvragen via FSC" hidden>
@@ -118,7 +118,7 @@ tagline: "MOZa Pulse · 17 december 2026"
   <h2 class="title">Een herinnering voor de btw-aangifte</h2>
   <div class="ag-dia">
     <div class="ag-links">
-      <figure class="plaat plaat-praktijk proces-focus ag-plaat fsc-nadruk" data-focus="1 r1">
+      <div class="plaat plaat-praktijk proces-focus ag-plaat fsc-nadruk" data-focus="1 r1">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d4-rondje1-titel-1-dir d4-rondje1-uitleg-1-dir" xmlns="http://www.w3.org/2000/svg">
       <title id="d4-rondje1-titel-1-dir">Van procesapplicatie rechtstreeks naar de notificatiedienst</title>
       <desc id="d4-rondje1-uitleg-1-dir">Zonder berichtenmagazijn. De procesapplicatie van de dienstverlener vraagt via FSC rechtstreeks een notificatie aan bij de NMC van de notificatiedienst. De NMC laat Notify een e-mail sturen naar de mailbox van de ondernemer. De ondernemer opent de e-mail, logt in op het portaal van de dienstverlener en doet daar de btw-aangifte. De aangifte gaat naar de procesapplicatie. In het portaal staat daarna een pdf met de aangifte en het besluit. Het berichtenmagazijn doet in deze stappen niet mee.</desc>
@@ -216,7 +216,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
       <ol class="ag-flow"><li class="ag-stap"><span class="ag-num" aria-hidden="true">1</span><span><span class="ag-titel">Aanmelden bij de Directory</span><span class="ag-tekst">Het adresboek</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">2</span><span><span class="ag-titel">Dienst publiceren</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">3</span><span><span class="ag-titel">Contract</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">4</span><span><span class="ag-titel">Veilig aanroepen</span></span></li></ol>
     </div>
     <div class="ag-demo ag-demo--directory">
@@ -229,7 +229,7 @@ tagline: "MOZa Pulse · 17 december 2026"
 <section class="slide" aria-roledescription="dia" aria-label="Attendering: OpenFSC als plug-in op het Fundament" hidden>
   <ol class="route" aria-label="Route van het bericht"><li class="is-nu"><a href="#/6" aria-current="step">Attendering</a></li><li><a href="#/9">Aangifte</a></li><li><a href="#/10">Besluit</a></li><li><a href="#/11">Kennisgeving (melding)</a></li><li><a href="#/12">Besluit lezen</a></li></ol>
   <h2 class="title">OpenFSC als plug-in op het Fundament</h2>
-  <figure class="plaat plaat-praktijk">
+  <div class="plaat plaat-praktijk">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d5-rinis-titel d5-rinis-uitleg" xmlns="http://www.w3.org/2000/svg">
       <title id="d5-rinis-titel">OpenFSC als plug-in op het Fundament</title>
       <desc id="d5-rinis-uitleg">Links, buiten Fundament, de dienstverlener: de Belastingdienst met de procesapplicatie en eigen OpenFSC-onderdelen: Manager, cert-manager, Inway en Outway, met een transaction log. Rechts Fundament. Daarop in het midden het deel van RINIS: de Manager van de directory en de certportal. Rechts op Fundament de aanbieder, de notificatiedienst, die FSC krijgt via een RINIS-plug-in: Manager, cert-manager, Outway en Inway, met een transaction log. De dienstverlener heeft ook een cert-manager. Via de directory melden beide Managers zich aan en vinden ze diensten; de certportal geeft de certificaten. Het FSC-verkeer loopt rechtstreeks van de Outway van de dienstverlener naar de Inway van de aanbieder.</desc>
@@ -278,13 +278,13 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-fsc-t" x="555" y="387.0">FSC</text>
       <text x="1070" y="474" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
   <aside class="notes"><p>Links de dienstverlener, met OpenFSC in eigen beheer. Rechts Fundament, waar de notificatiedienst FSC krijgt via een plug-in van RINIS.</p></aside>
 </section>
 <section class="slide" data-start="1" aria-roledescription="dia" aria-label="Attendering: herinnering via Notify" hidden>
   <ol class="route" aria-label="Route van het bericht"><li class="is-nu"><a href="#/6" aria-current="step">Attendering</a></li><li><a href="#/9">Aangifte</a></li><li><a href="#/10">Besluit</a></li><li><a href="#/11">Kennisgeving (melding)</a></li><li><a href="#/12">Besluit lezen</a></li></ol>
   <h2 class="title">Notificatiedienst stuurt een attendering</h2>
-  <figure class="plaat plaat-praktijk proces-focus" data-focus="3n 3m1 3m2 on">
+  <div class="plaat plaat-praktijk proces-focus" data-focus="3n 3m1 3m2 on">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d6-rondje1-titel-2 d6-rondje1-uitleg-2" xmlns="http://www.w3.org/2000/svg">
       <title id="d6-rondje1-titel-2">Van procesapplicatie rechtstreeks naar de notificatiedienst</title>
       <desc id="d6-rondje1-uitleg-2">Zonder berichtenmagazijn. De procesapplicatie van de dienstverlener vraagt via FSC rechtstreeks een notificatie aan bij de NMC van de notificatiedienst. De NMC laat Notify een e-mail sturen naar de mailbox van de ondernemer. De ondernemer opent de e-mail, logt in op het portaal van de dienstverlener en doet daar de btw-aangifte. De aangifte gaat naar de procesapplicatie. In het portaal staat daarna een pdf met de aangifte en het besluit. Het berichtenmagazijn doet in deze stappen niet mee.</desc>
@@ -382,7 +382,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
   <div class="mail-melding step-reveal" data-step="3"><span class="ic"><nldd-icon icon="bell"></nldd-icon></span><p><strong>E-mail</strong>Herinnering: doe uw btw-aangifte voor Q3 2026.</p></div>
   <aside class="notes"><p>De NMC geeft Notify de opdracht om een e-mail te sturen. Notify gebruikt NotifyNL en staat buiten Fundament.</p><p>Dit is een attendering: een notificatie die de informatie zelf bevat en niet verwijst naar een bericht in een berichtenmagazijn.</p></aside>
 </section>
@@ -391,7 +391,7 @@ tagline: "MOZa Pulse · 17 december 2026"
   <h2 class="title">Btw-aangifte doen in het portaal</h2>
   <div class="ag-dia">
     <div class="ag-links">
-      <figure class="plaat plaat-praktijk proces-focus ag-plaat" data-focus="on r1b r1p">
+      <div class="plaat plaat-praktijk proces-focus ag-plaat" data-focus="on r1b r1p">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d7-rondje1-titel-3 d7-rondje1-uitleg-3" xmlns="http://www.w3.org/2000/svg">
       <title id="d7-rondje1-titel-3">Van procesapplicatie rechtstreeks naar de notificatiedienst</title>
       <desc id="d7-rondje1-uitleg-3">Zonder berichtenmagazijn. De procesapplicatie van de dienstverlener vraagt via FSC rechtstreeks een notificatie aan bij de NMC van de notificatiedienst. De NMC laat Notify een e-mail sturen naar de mailbox van de ondernemer. De ondernemer opent de e-mail, logt in op het portaal van de dienstverlener en doet daar de btw-aangifte. De aangifte gaat naar de procesapplicatie. In het portaal staat daarna een pdf met de aangifte en het besluit. Het berichtenmagazijn doet in deze stappen niet mee.</desc>
@@ -491,7 +491,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
       <ol class="ag-flow"><li class="ag-stap"><span class="ag-num" aria-hidden="true">1</span><span><span class="ag-titel">Portaal openen</span><span class="ag-tekst">Vanuit de e-mail naar het portaal van de Belastingdienst.</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">2</span><span><span class="ag-titel">Btw-aangifte verzenden</span><span class="ag-tekst">KVK-nummer, tijdvak en bedrag invullen en verzenden.</span></span></li></ol>
     </div>
     <div class="ag-demo"><img src="images/demo-aangifte.png" alt="Nagebootst portaal van de Belastingdienst met een ingevulde btw-aangifte over het derde kwartaal van 2026"></div>
@@ -503,7 +503,7 @@ tagline: "MOZa Pulse · 17 december 2026"
   <h2 class="title">Besluit maken en in het magazijn zetten</h2>
   <div class="ag-dia">
     <div class="ag-links">
-      <figure class="plaat plaat-praktijk proces-focus ag-plaat" data-focus="1 2f 2">
+      <div class="plaat plaat-praktijk proces-focus ag-plaat" data-focus="1 2f 2">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d8-praktijk-titel-r2 d8-praktijk-uitleg-r2" xmlns="http://www.w3.org/2000/svg">
       <title id="d8-praktijk-titel-r2">Van besluit tot kennisgeving (melding), in vier stappen, op het fieldlab</title>
       <desc id="d8-praktijk-uitleg-r2">Fundament is verdeeld in twee delen: de plug-in per dienstverlener en de centrale diensten waarop je aansluit. Stap 1: in de procesapplicatie van de dienstverlener ontstaat een besluit. Stap 2: de procesapplicatie zet het bericht klaar in het eigen berichtenmagazijn, dat de dienstverlener als plug-in aanzet. In de demo is dat het magazijn van de Belastingdienst; het magazijn van RVO staat vervaagd, om te laten zien dat er meer magazijnen kunnen zijn. Stap 3: het berichtenmagazijn geeft de centrale NMC van de notificatiedienst een gebeurtenisbericht. De NMC geeft Notify, buiten Fundament, opdracht een e-mail te sturen: de kennisgeving (melding) komt binnen in de mailbox van de burger of ondernemer. De burger of ondernemer staat in een strook bovenaan. Stap 4: de ondernemer opent de e-mail en logt in op het portaal MijnOverheid Zakelijk, buiten Fundament. De ondernemer leest de berichten, via een portaal, rechtstreeks uit de berichtenmagazijnen. De aangifte doet de ondernemer eerder in het portaal van de Belastingdienst, bij de dienstverlener.</desc>
@@ -599,7 +599,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
       <ol class="ag-flow"><li class="ag-stap"><span class="ag-num" aria-hidden="true">1</span><span><span class="ag-titel">Verwerking</span><span class="ag-tekst">De procesapplicatie opent de aangifte; de controles lopen en de verwerking wordt goedgekeurd.</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">2</span><span><span class="ag-titel">Besluit</span><span class="ag-tekst">Het besluit (de beschikking) wordt vastgesteld en staat klaar als pdf.</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">3</span><span><span class="ag-titel">In het magazijn</span><span class="ag-tekst">Het besluit gaat naar het magazijn van de Belastingdienst.</span></span></li></ol>
     </div>
     <div class="ag-demo"><img src="images/demo-werklijst.png" alt="Nagebootste werklijst van een medewerker van de Belastingdienst, met één btw-aangifte die klaarstaat om te behandelen"></div>
@@ -609,7 +609,7 @@ tagline: "MOZa Pulse · 17 december 2026"
 <section class="slide" id="/11" data-start="1" aria-roledescription="dia" aria-label="Herinnering: het besluit is nog niet gelezen" hidden>
   <ol class="route" aria-label="Route van het bericht"><li><a href="#/6">Attendering</a></li><li><a href="#/9">Aangifte</a></li><li><a href="#/10">Besluit</a></li><li class="is-nu"><a href="#/11" aria-current="step">Kennisgeving (melding)</a></li><li><a href="#/12">Besluit lezen</a></li></ol>
   <h2 class="title">Een herinnering: het besluit is nog niet gelezen</h2>
-  <figure class="plaat plaat-praktijk proces-focus" data-focus="2 3s 3n 3m1 3m2 on">
+  <div class="plaat plaat-praktijk proces-focus" data-focus="2 3s 3n 3m1 3m2 on">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d9-praktijk-titel-r3 d9-praktijk-uitleg-r3" xmlns="http://www.w3.org/2000/svg">
       <title id="d9-praktijk-titel-r3">Van besluit tot kennisgeving (melding), in vier stappen, op het fieldlab</title>
       <desc id="d9-praktijk-uitleg-r3">Fundament is verdeeld in twee delen: de plug-in per dienstverlener en de centrale diensten waarop je aansluit. Stap 1: in de procesapplicatie van de dienstverlener ontstaat een besluit. Stap 2: de procesapplicatie zet het bericht klaar in het eigen berichtenmagazijn, dat de dienstverlener als plug-in aanzet. In de demo is dat het magazijn van de Belastingdienst; het magazijn van RVO staat vervaagd, om te laten zien dat er meer magazijnen kunnen zijn. Stap 3: het berichtenmagazijn geeft de centrale NMC van de notificatiedienst een gebeurtenisbericht. De NMC geeft Notify, buiten Fundament, opdracht een e-mail te sturen: de kennisgeving (melding) komt binnen in de mailbox van de burger of ondernemer. De burger of ondernemer staat in een strook bovenaan. Stap 4: de ondernemer opent de e-mail en logt in op het portaal MijnOverheid Zakelijk, buiten Fundament. De ondernemer leest de berichten, via een portaal, rechtstreeks uit de berichtenmagazijnen. De aangifte doet de ondernemer eerder in het portaal van de Belastingdienst, bij de dienstverlener.</desc>
@@ -705,7 +705,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
   <div class="mail-melding step-reveal" data-step="4"><span class="ic"><nldd-icon icon="bell"></nldd-icon></span><p><strong>E-mail</strong>Herinnering: u heeft het besluit op uw btw-aangifte nog niet gelezen. Bekijk het in MijnOverheid Zakelijk.</p></div>
   <aside class="notes"><p>Het besluit staat klaar in het magazijn, maar de ondernemer heeft het nog niet gelezen. De Belastingdienst helpt een handje met een herinnering.</p><p>Dit is een kennisgeving (melding): de e-mail verwijst naar een bericht in een berichtenmagazijn.</p></aside>
 </section>
@@ -714,7 +714,7 @@ tagline: "MOZa Pulse · 17 december 2026"
   <h2 class="title">Besluit lezen</h2>
   <div class="ag-dia">
     <div class="ag-links">
-      <figure class="plaat plaat-praktijk proces-focus ag-plaat" data-focus="on 4 4l 2">
+      <div class="plaat plaat-praktijk proces-focus ag-plaat" data-focus="on 4 4l 2">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d10-praktijk-titel-r4 d10-praktijk-uitleg-r4" xmlns="http://www.w3.org/2000/svg">
       <title id="d10-praktijk-titel-r4">Van besluit tot kennisgeving (melding), in vier stappen, op het fieldlab</title>
       <desc id="d10-praktijk-uitleg-r4">Fundament is verdeeld in twee delen: de plug-in per dienstverlener en de centrale diensten waarop je aansluit. Stap 1: in de procesapplicatie van de dienstverlener ontstaat een besluit. Stap 2: de procesapplicatie zet het bericht klaar in het eigen berichtenmagazijn, dat de dienstverlener als plug-in aanzet. In de demo is dat het magazijn van de Belastingdienst; het magazijn van RVO staat vervaagd, om te laten zien dat er meer magazijnen kunnen zijn. Stap 3: het berichtenmagazijn geeft de centrale NMC van de notificatiedienst een gebeurtenisbericht. De NMC geeft Notify, buiten Fundament, opdracht een e-mail te sturen: de kennisgeving (melding) komt binnen in de mailbox van de burger of ondernemer. De burger of ondernemer staat in een strook bovenaan. Stap 4: de ondernemer opent de e-mail en logt in op het portaal MijnOverheid Zakelijk, buiten Fundament. De ondernemer leest de berichten, via een portaal, rechtstreeks uit de berichtenmagazijnen. De aangifte doet de ondernemer eerder in het portaal van de Belastingdienst, bij de dienstverlener.</desc>
@@ -811,7 +811,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
       <ol class="ag-flow"><li class="ag-stap"><span class="ag-num" aria-hidden="true">1</span><span><span class="ag-titel">Besluit lezen</span><span class="ag-tekst">De ondernemer opent in de berichtenbox het besluit van de Belastingdienst, en daarna de bijlage.</span></span></li></ol>
     </div>
     <div class="ag-demo"><img src="images/demo-berichtenbox.png" alt="De berichtenbox in MijnOverheid Zakelijk, met bovenaan de beschikking op de btw-aangifte"></div>
@@ -821,7 +821,7 @@ tagline: "MOZa Pulse · 17 december 2026"
 <section class="slide" aria-roledescription="dia" aria-label="Van besluit tot kennisgeving (melding), terugblik" hidden>
   <ol class="route" aria-label="Route van het bericht"><li><a href="#/6">Attendering</a></li><li><a href="#/9">Aangifte</a></li><li><a href="#/10">Besluit</a></li><li><a href="#/11">Kennisgeving (melding)</a></li><li><a href="#/12">Besluit lezen</a></li></ol>
   <h2 class="title">Van besluit tot kennisgeving (melding)</h2>
-  <figure class="plaat plaat-praktijk">
+  <div class="plaat plaat-praktijk">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d11-praktijk-titel-slot d11-praktijk-uitleg-slot" xmlns="http://www.w3.org/2000/svg">
       <title id="d11-praktijk-titel-slot">Van besluit tot kennisgeving (melding), in vier stappen, op het fieldlab</title>
       <desc id="d11-praktijk-uitleg-slot">Fundament is verdeeld in twee delen: de plug-in per dienstverlener en de centrale diensten waarop je aansluit. Stap 1: in de procesapplicatie van de dienstverlener ontstaat een besluit. Stap 2: de procesapplicatie zet het bericht klaar in het eigen berichtenmagazijn, dat de dienstverlener als plug-in aanzet. In de demo is dat het magazijn van de Belastingdienst; het magazijn van RVO staat vervaagd, om te laten zien dat er meer magazijnen kunnen zijn. Stap 3: het berichtenmagazijn geeft de centrale NMC van de notificatiedienst een gebeurtenisbericht. De NMC geeft Notify, buiten Fundament, opdracht een e-mail te sturen: de kennisgeving (melding) komt binnen in de mailbox van de burger of ondernemer. De burger of ondernemer staat in een strook bovenaan. Stap 4: de ondernemer opent de e-mail en logt in op het portaal MijnOverheid Zakelijk, buiten Fundament. De ondernemer leest de berichten, via een portaal, rechtstreeks uit de berichtenmagazijnen. De aangifte doet de ondernemer eerder in het portaal van de Belastingdienst, bij de dienstverlener.</desc>
@@ -915,7 +915,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
   <aside class="notes"><p>Terugblik op de hele keten: van besluit tot kennisgeving (melding), en het bericht lezen.</p></aside>
 </section>
 <section class="slide" aria-roledescription="dia" aria-label="Credits" hidden>
@@ -974,7 +974,7 @@ tagline: "MOZa Pulse · 17 december 2026"
 <section class="slide" data-start="1" aria-roledescription="dia" aria-label="Eerdere procesflow" hidden>
   <p class="overline">Appendix</p>
   <h2 class="title">Eerdere procesflow: met BUS en MijnOverheid Zakelijk</h2>
-  <figure class="plaat plaat-praktijk">
+  <div class="plaat plaat-praktijk">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="praktijk-titel-r3 praktijk-uitleg-r3" xmlns="http://www.w3.org/2000/svg">
       <title id="d15-praktijk-titel-oud">Eerdere procesflow: met BUS en MijnOverheid Zakelijk</title>
       <desc id="d15-praktijk-uitleg-oud">Eerdere opzet van de keten. Stap 1: de ondernemer doet aangifte in het portaal van de Belastingdienst; in de procesapplicatie ontstaat een besluit. De procesapplicatie heeft via FSC een verbinding met de NMC. Stap 2: de procesapplicatie zet het bericht via FSC klaar in het berichtenmagazijn van de Belastingdienst, een plug-in op Fundament. Er kunnen meer magazijnen zijn, zoals dat van RVO. Stap 3: het magazijn stuurt een gebeurtenisbericht naar de NMC van de notificatiedienst. De NMC geeft Notify, buiten Fundament, opdracht een e-mail te sturen. De kennisgeving (melding) komt in de mailbox; de ondernemer opent die. Stap 4: de ondernemer logt in op het portaal MijnOverheid Zakelijk, buiten Fundament. Het portaal vraagt de berichten uit via de BUS (berichtenuitvraag), centraal op Fundament. De BUS haalt ze op uit de berichtenmagazijnen.</desc>
@@ -1061,7 +1061,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
   <p class="technieken">Gebruikte technieken: <strong>FSC</strong> &middot; <strong>LDV</strong> (Logboek Dataverwerkingen) &middot; <strong>Haven+</strong></p>
   <aside class="notes"><p>Een eerdere versie van de plaat. Hierin haalt de ondernemer het besluit op via het portaal MijnOverheid Zakelijk en de BUS (berichtenuitvraag). In de demo is de plaat later vereenvoudigd.</p></aside>
 </section>
@@ -1075,7 +1075,7 @@ tagline: "MOZa Pulse · 17 december 2026"
   <h2 class="title">Eerst een veilige verbinding: FSC</h2>
   <div class="ag-dia">
     <div class="ag-links">
-      <figure class="plaat plaat-praktijk proces-focus ag-plaat fsc-nadruk" data-focus="r1">
+      <div class="plaat plaat-praktijk proces-focus ag-plaat fsc-nadruk" data-focus="r1">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d17-fsc-titel d17-fsc-uitleg" xmlns="http://www.w3.org/2000/svg">
       <title id="d17-fsc-titel">De twee FSC-verbindingen van de procesapplicatie</title>
       <desc id="d17-fsc-uitleg">De procesapplicatie van de dienstverlener heeft twee FSC-verbindingen: een naar het eigen berichtenmagazijn op Fundament (plug-in) en een naar de NMC van de notificatiedienst. Beide pijlen zijn uitgelicht.</desc>
@@ -1173,7 +1173,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
       <ol class="ag-flow"><li class="ag-stap"><span class="ag-num" aria-hidden="true">1</span><span><span class="ag-titel">Outway</span><span class="ag-tekst">De uitgang in de eigen omgeving van de dienstverlener.</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">2</span><span><span class="ag-titel">Contract</span><span class="ag-tekst">Beide kanten tekenen: de procesapplicatie mag aanleveren bij het magazijn en bij de NMC.</span></span></li><li class="ag-stap"><span class="ag-num" aria-hidden="true">3</span><span><span class="ag-titel">Inway</span><span class="ag-tekst">De ingang van het magazijn. De plug-in zet die ingang neer.</span></span></li></ol>
     </div>
     <div class="ag-demo ag-demo--fsc">
@@ -1289,7 +1289,7 @@ tagline: "MOZa Pulse · 17 december 2026"
 <section class="slide" aria-roledescription="dia" aria-label="Plug-in aanzetten" hidden>
   <p class="overline">Appendix · Plug-in</p>
   <h2 class="title">Plug-in aanzetten</h2>
-  <figure class="plaat plaat-praktijk proces-focus" data-focus="2">
+  <div class="plaat plaat-praktijk proces-focus" data-focus="2">
     <svg viewBox="0 0 1100 495" role="img" aria-labelledby="d23-praktijk-titel-r1 d23-praktijk-uitleg-r1" xmlns="http://www.w3.org/2000/svg">
       <title id="d23-praktijk-titel-r1">Van besluit tot kennisgeving (melding), in vier stappen, op het fieldlab</title>
       <desc id="d23-praktijk-uitleg-r1">Fundament is verdeeld in twee delen: de plug-in per dienstverlener en de centrale diensten waarop je aansluit. Stap 1: in de procesapplicatie van de dienstverlener ontstaat een besluit. Stap 2: de procesapplicatie zet het bericht klaar in het eigen berichtenmagazijn, dat de dienstverlener als plug-in aanzet. In de demo is dat het magazijn van de Belastingdienst; het magazijn van RVO staat vervaagd, om te laten zien dat er meer magazijnen kunnen zijn. Stap 3: het berichtenmagazijn geeft de centrale NMC van de notificatiedienst een gebeurtenisbericht. De NMC geeft Notify, buiten Fundament, opdracht een e-mail te sturen: de kennisgeving (melding) komt binnen in de mailbox van de burger of ondernemer. De burger of ondernemer staat in een strook bovenaan. Stap 4: de ondernemer opent de e-mail en logt in op het portaal MijnOverheid Zakelijk, buiten Fundament. De ondernemer leest de berichten, via een portaal, rechtstreeks uit de berichtenmagazijnen. De aangifte doet de ondernemer eerder in het portaal van de Belastingdienst, bij de dienstverlener.</desc>
@@ -1385,7 +1385,7 @@ tagline: "MOZa Pulse · 17 december 2026"
       <text class="pr-zone-s" x="36" y="201">eigen omgeving</text>
       <text data-blijft x="1070" y="478" text-anchor="end" class="pl-klein">Powered by AI</text>
     </svg>
-  </figure>
+  </div>
   <aside class="notes"><p>De dienstverlener zet de plug-in berichtenmagazijn één keer aan, in de console van Fundament.</p></aside>
 </section>
 <section class="slide" aria-roledescription="dia" aria-label="Feature requests" hidden>

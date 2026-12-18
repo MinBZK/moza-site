@@ -58,7 +58,7 @@
 .proces-focus[data-focus~="on"] svg [data-fase="on"],
 .proces-focus[data-focus~="r1"] svg [data-fase="r1"],
 .proces-focus[data-focus~="r1b"] svg [data-fase="r1b"],
-.proces-focus[data-focus~="r1p"] svg [data-fase="r1p"] { filter: none; opacity: 1; }
+.proces-focus[data-focus~="r1p"] svg [data-fase="r1p"] { filter: none; opacity: 1; fill-opacity: 1; stroke-opacity: 1; }
 .js .proces-focus[data-focus] svg [data-fase][data-step]:not(.is-shown) { filter: grayscale(1); opacity: 0.35; }
 .fsc-nadruk svg :is([data-fase="2"] path[stroke="#a34f00"], [data-fase="r1"] path) { stroke-width: 7; }
 .fsc-nadruk svg :is([data-fase="2"] rect[stroke="#a34f00"], [data-fase="r1"] rect) { fill: #ffb612; }
@@ -100,3 +100,10 @@
 .inzichten .card h3 { margin: 0 0 0.6cqw; font-size: 1.7cqw; line-height: 1.2; }
 .inzichten .card p { margin: 0; font-size: 1.35cqw; line-height: 1.45; }
 .slide-cover > .footnote { position: relative; z-index: 1; }
+
+/* In de PDF geven filter en groepsdekking een ongetagd XObject, en dan faalt de download */
+@media print {
+  .proces-focus svg [data-fase],
+  .proces-focus svg > :not(defs, title, desc, [data-fase], [data-blijft]) { filter: none; opacity: 1; fill-opacity: 0.35; stroke-opacity: 0.35; }
+  .plaat svg g[opacity] { opacity: 1; fill-opacity: 0.4; stroke-opacity: 0.4; }
+}

@@ -93,12 +93,13 @@
 .bevindingen--vink { list-style: "\2713\20"; }
 .bevindingen--vink ::marker { color: var(--accent); font-weight: 700; }
 
-.vragen { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw 3cqw; margin: 2.4cqw 0 0; padding: 0; list-style: none; }
-.vragen li { display: grid; grid-template-columns: auto 1fr; gap: 1.2cqw; align-items: start; font-size: 1.5cqw; line-height: 1.4; }
-.inzichten { gap: 1.4cqw; margin-top: 2cqw; }
-.inzichten-vier { grid-template-columns: repeat(2, 1fr); }
-.inzichten .card h3 { margin: 0 0 0.6cqw; font-size: 1.7cqw; line-height: 1.2; }
-.inzichten .card p { margin: 0; font-size: 1.35cqw; line-height: 1.45; }
+/* Twee kolommen met doorlopende tekst */
+.kolommen { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; margin-top: 2cqw; font-size: 1.35cqw; line-height: 1.45; }
+.kolommen h3 { margin: 0 0 0.4cqw; font-size: 1.5cqw; line-height: 1.25; color: var(--accent); }
+.kolommen p { margin: 0; }
+.kolommen p + h3 { margin-top: 1.6cqw; }
+.kolommen ul { display: grid; gap: 0.5cqw; margin: 0.4cqw 0 0; padding-left: 1.5cqw; }
+.kolommen ul ul { gap: 0.1cqw; margin-top: 0.1cqw; }
 .slide-cover > .footnote { position: relative; z-index: 1; }
 
 /* In de PDF geven filter en groepsdekking een ongetagd XObject, en dan faalt de download */

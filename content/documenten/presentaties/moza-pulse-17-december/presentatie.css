@@ -1,0 +1,113 @@
+.blocks-twee { grid-template-columns: repeat(2, 1fr); }
+.blocks .card-head { align-items: flex-start; }
+.blocks .card-head .flow-num { flex-shrink: 0; }
+.overline-logo { display: flex; align-items: center; gap: 1.2cqw; }
+.overline-logo img { height: 3.6cqw; width: auto; }
+
+/* Route van het bericht, boven de procesdia's */
+.route { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5cqw; margin: 0; padding: 0; list-style: none; font-size: 1.05cqw; font-weight: 600; }
+.route a { display: block; padding: 0.3cqw 0.9cqw; border-radius: 2cqw; background: #154273; color: #fff; text-decoration: none; }
+.route a:hover { text-decoration: underline; text-underline-offset: 0.2cqw; }
+.route a:focus-visible { outline: 0.2cqw solid #ffb612; outline-offset: 0.25cqw; }
+.route .is-nu a { background: #ffb612; color: #1a1a1a; font-weight: 700; }
+
+/* Procesplaat: kop, titel en plaat staan op elke dia op dezelfde plek */
+.slide:has(.plaat-praktijk) { justify-content: flex-start; }
+.slide:has(.plaat-praktijk) > :is(.overline, .route) { display: flex; align-items: center; min-height: 2.4cqw; margin: 0 0 0.9cqw; }
+.plaat { padding: 0.6cqw; border-radius: 0.8cqw; background: #fff; text-align: center; }
+.plaat svg { display: block; margin: 0 auto; }
+.plaat-praktijk:not(.ag-plaat) { box-sizing: border-box; width: fit-content; max-width: 100%; height: 36cqw; margin: 1cqw auto 0; }
+.plaat-praktijk:not(.ag-plaat) svg { width: auto; max-width: 100%; height: 100%; }
+.technieken { margin: 1cqw 0 0; font-size: 1.1cqw; text-align: center; color: var(--ink-72); }
+.technieken strong { color: var(--ink); }
+
+/* Tekst in de SVG's: px telt hier in viewBox-eenheden en schaalt dus mee */
+.pr-zone-t { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; fill: #1f2937; }
+.pr-sub-t { font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; fill: #1f2937; }
+.pr-zone-s { font-size: 12px; font-style: italic; fill: #475569; }
+.pr-naam { font-size: 16px; font-weight: 600; fill: #111827; text-anchor: middle; }
+.pr-mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; fill: #374151; text-anchor: middle; }
+.pr-label { font-family: ui-monospace, Menlo, monospace; font-size: 11px; fill: #374151; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.pr-fsc-t { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; fill: #a34f00; text-anchor: middle; }
+.pr-nr { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.pr-leg { font-size: 13px; fill: #374151; }
+.rp-kop { font-size: 20px; font-weight: 700; letter-spacing: 0.1em; }
+.rp-zone { font-size: 15px; font-weight: 700; fill: #1f2937; }
+.rp-naam { font-size: 15px; font-weight: 600; fill: #111827; text-anchor: middle; }
+.rp-sub { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: #374151; text-anchor: middle; }
+.pl-klein { font-size: 11px; fill: #475569; }
+.pl-fundament { font-size: 24px; letter-spacing: 0.1em; fill: #154273; }
+.pl-naam-klein { font-size: 14px; }
+.pl-blauw { fill: #154273; }
+.pl-grijs { fill: #475569; }
+
+/* Wat in deze stap niet meedoet: grijs en licht */
+.proces-focus svg [data-fase] { transition: opacity 0.45s ease, filter 0.45s ease; }
+.proces-focus svg [data-fase],
+.proces-focus svg > :not(defs, title, desc, [data-fase], [data-blijft]) { filter: grayscale(1); opacity: 0.35; }
+.proces-focus svg > [data-kleur]:not([data-fase], [data-blijft]) { filter: none; }
+.proces-focus[data-focus~="1"] svg [data-fase="1"],
+.proces-focus[data-focus~="2"] svg [data-fase="2"],
+.proces-focus[data-focus~="2f"] svg [data-fase="2f"],
+.proces-focus[data-focus~="3s"] svg [data-fase="3s"],
+.proces-focus[data-focus~="3n"] svg [data-fase="3n"],
+.proces-focus[data-focus~="3m1"] svg [data-fase="3m1"],
+.proces-focus[data-focus~="3m2"] svg [data-fase="3m2"],
+.proces-focus[data-focus~="4"] svg [data-fase="4"],
+.proces-focus[data-focus~="4l"] svg [data-fase="4l"],
+.proces-focus[data-focus~="on"] svg [data-fase="on"],
+.proces-focus[data-focus~="r1"] svg [data-fase="r1"],
+.proces-focus[data-focus~="r1b"] svg [data-fase="r1b"],
+.proces-focus[data-focus~="r1p"] svg [data-fase="r1p"] { filter: none; opacity: 1; fill-opacity: 1; stroke-opacity: 1; }
+.js .proces-focus[data-focus] svg [data-fase][data-step]:not(.is-shown) { filter: grayscale(1); opacity: 0.35; }
+.fsc-nadruk svg :is([data-fase="2"] path[stroke="#a34f00"], [data-fase="r1"] path) { stroke-width: 7; }
+.fsc-nadruk svg :is([data-fase="2"] rect[stroke="#a34f00"], [data-fase="r1"] rect) { fill: #ffb612; }
+
+.mail-melding { position: absolute; right: 4cqw; bottom: 5cqw; display: flex; gap: 1cqw; align-items: flex-start; box-sizing: border-box; width: 27cqw; padding: 1.1cqw 1.3cqw; border-left: 0.4cqw solid #ffb612; border-radius: 0.6cqw; background: #fff; color: #1a1a1a; box-shadow: 0 1cqw 3cqw rgb(0 0 0 / 0.35); }
+.mail-melding .ic { font-size: 2cqw; color: #154273; }
+.mail-melding p { margin: 0; font-size: 1.15cqw; line-height: 1.4; }
+.mail-melding strong { display: block; color: inherit; }
+
+/* Demodia: plaat en stappen links, schermafbeelding rechts */
+.ag-dia { display: grid; grid-template-columns: 29% 1fr; gap: 1.6cqw; align-items: start; margin-top: 1cqw; }
+.ag-links { display: grid; gap: 0.9cqw; }
+.ag-plaat { box-sizing: border-box; margin: 0; padding: 0.22cqw; }
+.ag-plaat svg { width: 100%; height: auto; }
+.ag-flow { display: grid; gap: 0.35cqw; margin: 0; padding: 0; list-style: none; }
+.ag-stap { display: grid; grid-template-columns: 2.4cqw 1fr; gap: 0.7cqw; align-items: center; padding: 0.45cqw 0.6cqw; border-radius: 0.6cqw; background: #fff; color: #1a1a1a; }
+.ag-num { display: grid; place-items: center; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #154273; color: #fff; font-size: 1.05cqw; font-weight: 700; }
+.ag-titel { display: block; font-size: 1.15cqw; font-weight: 700; line-height: 1.2; }
+.ag-tekst { display: block; font-size: 0.95cqw; line-height: 1.3; }
+.ag-demo { border-radius: 0.8cqw; overflow: hidden; background: #fff; }
+/* De hele pagina, scrollbaar zoals in de demo */
+.ag-demo__scroll { aspect-ratio: 972 / 570; overflow-y: auto; }
+.ag-demo__scroll:focus-visible { outline: 0.25cqw solid var(--accent); outline-offset: -0.25cqw; }
+.ag-demo > img, .ag-demo__scroll > img { display: block; width: 100%; height: auto; }
+.ag-demo__bron { margin: 0; padding: 0.4cqw 0.9cqw; border-bottom: 0.12cqw solid #ffb612; background: #fff4db; color: #1a1a1a; font-size: 0.95cqw; }
+.fsc-verdeling { display: grid; gap: 0.8cqw; justify-items: center; margin: 0; padding: 1cqw; }
+.fsc-verdeling img { display: block; max-width: 100%; height: 33cqw; object-fit: contain; }
+.fsc-verdeling figcaption { display: flex; flex-wrap: wrap; gap: 0.8cqw; justify-content: center; font-size: 1.05cqw; color: #1a1a1a; }
+.fsc-plek { padding: 0.35cqw 0.9cqw; border: 0.12cqw solid #8a94a3; border-radius: 2cqw; background: #f1f5f9; }
+.fsc-plek--fundament { border-color: #154273; background: #e6eef7; }
+
+.tech-highlight { display: flex; flex-wrap: wrap; gap: 1.4cqw; margin: 2.6cqw 0 0; padding: 0; list-style: none; }
+.tech-highlight li { padding: 0.9cqw 2cqw; border-radius: 3cqw; background: #154273; color: #fff; font-size: 2.1cqw; font-weight: 700; }
+.bevindingen { display: grid; gap: 0.9cqw; margin: 0; padding-left: 1.6cqw; font-size: 1.5cqw; line-height: 1.4; }
+.bevindingen--vink { list-style: "\2713\20"; }
+.bevindingen--vink ::marker { color: var(--accent); font-weight: 700; }
+
+/* Twee kolommen met doorlopende tekst */
+.kolommen { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; margin-top: 2cqw; font-size: 1.35cqw; line-height: 1.45; }
+.kolommen h3 { margin: 0 0 0.4cqw; font-size: 1.5cqw; line-height: 1.25; color: var(--accent); }
+.kolommen p { margin: 0; }
+.kolommen p + h3 { margin-top: 1.6cqw; }
+.kolommen ul { display: grid; gap: 0.5cqw; margin: 0.4cqw 0 0; padding-left: 1.5cqw; }
+.kolommen ul ul { gap: 0.1cqw; margin-top: 0.1cqw; }
+.slide-cover > .footnote { position: relative; z-index: 1; }
+
+/* In de PDF geven filter en groepsdekking een ongetagd XObject, en dan faalt de download */
+@media print {
+  .proces-focus svg [data-fase],
+  .proces-focus svg > :not(defs, title, desc, [data-fase], [data-blijft]) { filter: none; opacity: 1; fill-opacity: 0.35; stroke-opacity: 0.35; }
+  .plaat svg g[opacity] { opacity: 1; fill-opacity: 0.4; stroke-opacity: 0.4; }
+}

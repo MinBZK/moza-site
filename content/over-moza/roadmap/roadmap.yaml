@@ -1,5 +1,5 @@
 intro: >-
-  Dit is de stand van oktober 2026. Dit is een dynamische planning die we
+  Dit is de stand van december 2026. Dit is een dynamische planning die we
   bijwerken op basis van de laatste inzichten.
 caption: "Roadmap MOZa per kwartaal, van het vierde kwartaal van 2026 t/m 2028"
 van: "2026-10"
@@ -33,17 +33,16 @@ groepen:
       - naam: "Profielservice"
         pagina: "/onderwerpen/profielservice/"
         balken:
-          - { type: realisatie, van: "2026-10", tot: "2027-06" }
-          - { type: doorbouwen, van: "2027-07" }
+          - { type: verkenning, van: "2026-10", tot: "2027-12" }
       - naam: "Plek van de profielservice"
         balken:
           - { type: verkenning, van: "2026-10", tot: "2026-12" }
       - naam: "Berichtenstelsel"
         pagina: "/onderwerpen/berichten/"
         balken:
-          - { type: verkenning, van: "2026-10", tot: "2027-01" }
-          - { type: realisatie, van: "2027-02", tot: "2027-09" }
-          - { type: doorbouwen, van: "2027-10" }
+          - { type: verkenning, van: "2026-10", tot: "2027-06" }
+          - { type: realisatie, van: "2027-07", tot: "2027-12" }
+          - { type: doorbouwen, van: "2028-01" }
       - naam: "Berichtenbox voor Burgers en Ondernemers"
         pagina: "/onderwerpen/berichten/"
         wie: "Logius"
@@ -56,9 +55,9 @@ groepen:
         pagina: "/onderwerpen/portaal/"
         wie: "Logius"
         balken:
-          - { type: verkenning, van: "2026-10", tot: "2026-12" }
-          - { type: realisatie, van: "2027-01", tot: "2027-06" }
-          - { type: doorbouwen, van: "2027-07" }
+          - { type: verkenning, van: "2026-10", tot: "2027-03" }
+          - { type: realisatie, van: "2027-04", tot: "2027-09" }
+          - { type: doorbouwen, van: "2027-10" }
       - naam: "Inzage bedrijfsgegevens"
         balken:
           - { type: verkenning, van: "2026-10", tot: "2027-03" }

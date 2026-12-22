@@ -4,7 +4,7 @@
        dan komen ze los in de zoekindex, llms.txt en RSS.
 
          {{% gebruikersonderzoeken %}}                        alle onderzoeken
-         {{% gebruikersonderzoeken onderwerp="portaal" %}}    alleen die bij /onderwerpen/portaal/ */ -}}
+         {{% gebruikersonderzoeken onderwerp="profielservice" %}} alleen die bij /onderwerpen/profielservice/ */ -}}
 {{- $onderwerp := .Get "onderwerp" -}}
 {{- $overzicht := site.GetPage "/onderwerpen/gebruikersonderzoeken" -}}
 {{- $onderzoeken := sort ($overzicht.Resources.Match "onderzoeken/*.md") "Date" "desc" -}}

@@ -30,7 +30,7 @@ Per fase van vier maanden bepalen we de prioriteiten. Wat we nu doen, lees je in
 
 ### Overzicht geven
 
-- **[Portaal zakelijk op MijnOverheid](/onderwerpen/portaal/):** een ingang voor ondernemers.
+- **Portaal zakelijk op MijnOverheid:** een ingang voor ondernemers.
 - **Inzage bedrijfsgegevens:** de gegevens die de overheid over je bedrijf heeft.
 - **Zaken / dossiers:** hoe je aanvragen ervoor staan.
 - **Taken:** wat je nog moet doen.

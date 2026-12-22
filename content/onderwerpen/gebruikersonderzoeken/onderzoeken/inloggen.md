@@ -4,7 +4,7 @@ date: 2026-06-16
 uitgevoerd: "28 mei en 16 juni 2026"
 rapport: "https://gebruikersonderzoeken.nl/docs/onderzoek-bekijken/mijn-zaken/logius-mijnoverheid-zakelijk-inloggen/"
 prototype: "https://proef.mijnoverheidzakelijk.nl/inloggen/"
-onderwerpen: ["portaal"]
+onderwerpen: ["proeftuin"]
 ---
 
 **Wat we onderzochten:** Hoe burgers en ondernemers inloggen op MijnOverheid en MijnOverheid Zakelijk. En of ze vanaf overheid.nl, mijnoverheid.nl en ondernemersplein.nl de juiste weg vinden.

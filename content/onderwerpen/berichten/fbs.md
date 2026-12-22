@@ -68,7 +68,7 @@ Er zijn twee routes om berichten op te halen. In route 1 doet het Berichten Uitv
 * **Logboek:** elk onderdeel dat persoonsgegevens verwerkt, legt dat vast in het [Logboek Dataverwerkingen (LDV)](https://www.logius.nl/onze-dienstverlening/gegevensuitwisseling/logboek-dataverwerkingen). Zo kan de overheid laten zien waar en door wie je gegevens zijn verwerkt.
 * **Ondersteunende diensten:** de [profielservice](/onderwerpen/profielservice/) voor je keuze voor digitaal en je contactgegevens. De [notificatiedienst](/onderwerpen/notificatiedienst/) voor het seintje dat er een bericht klaarstaat. Komt dat seintje niet aan, dan zoekt de dienst een andere manier om je te bereiken.
 
-De proefopstelling is gekoppeld aan het prototype van ons [portaal](/onderwerpen/portaal/). De berichtenlijst daarin toont dus geen vaste voorbeelden meer, maar berichten die echt uit het stelsel komen. Alles is open source. Je vindt de code op GitHub: [MinBZK/moza-poc-fbs-berichtenbox](https://github.com/MinBZK/moza-poc-fbs-berichtenbox/).
+De proefopstelling is gekoppeld aan het [portaal in de proeftuin](/onderwerpen/proeftuin/#zo-probeer-je-het-portaal). De berichtenlijst daarin toont dus geen vaste voorbeelden meer, maar berichten die echt uit het stelsel komen. Alles is open source. Je vindt de code op GitHub: [MinBZK/moza-poc-fbs-berichtenbox](https://github.com/MinBZK/moza-poc-fbs-berichtenbox/).
 
 In een gebruikersonderzoek hebben we een prototype van de berichtenlijst getest met zes ondernemers, van zzp'ers tot klein-mkb. Ze liepen scenario's door, zoals inloggen, een bericht openen en wisselen tussen de MijnOmgeving van de Belastingdienst en MijnOverheid Zakelijk.
 

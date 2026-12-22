@@ -2,6 +2,8 @@
 title: "Proeftuin"
 description: "Probeer het prototype van MijnOverheid Zakelijk zelf uit en vind de documentatie en broncode. Met dit prototype doen we ook gebruikersonderzoek."
 weight: 5
+aliases:
+  - /onderwerpen/portaal/
 ---
 
 In de proeftuin kun je MijnOverheid Zakelijk uitproberen met testgegevens. Zo zie je waar we aan werken.

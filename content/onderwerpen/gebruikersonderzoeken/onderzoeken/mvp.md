@@ -4,7 +4,7 @@ date: 2026-03-06
 uitgevoerd: "4, 5 en 6 maart 2026"
 rapport: "https://gebruikersonderzoeken.nl/docs/onderzoek-bekijken/mijn-zaken/logius-mijnoverheid-zakelijk-mvp/"
 prototype: "https://gebruikersonderzoek-2026-03-moza.rijksapp.dev/"
-onderwerpen: ["portaal", "profielservice", "actualiteitenservice"]
+onderwerpen: ["proeftuin", "profielservice", "actualiteitenservice"]
 ---
 
 **Wat we onderzochten:** Of een eerste, kleine versie van het portaal van MijnOverheid Zakelijk ondernemers al iets oplevert. Die versie had actualiteiten, bedrijfsgegevens en contactvoorkeuren, en een doorkijkje naar de Berichtenbox en lopende zaken.

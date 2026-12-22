@@ -8,7 +8,7 @@ rapport: ""
 # Laat leeg als het prototype niet meer online staat.
 prototype: ""
 # Onderwerpspagina's waar het onderzoek ook verschijnt: het deel van de URL na
-# /onderwerpen/. Voor /onderwerpen/portaal/ is dat "portaal".
+# /onderwerpen/. Voor /onderwerpen/profielservice/ is dat "profielservice".
 onderwerpen: []
 ---
 

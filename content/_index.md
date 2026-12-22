@@ -35,8 +35,7 @@ Contactgegevens en voorkeuren één keer doorgeven, voor de hele overheid.
 {{< kaart titel="Overzicht" >}}
 Zien hoe aanvragen en dossiers ervoor staan, wat er nog moet gebeuren en welke gegevens de overheid over het bedrijf heeft.
 
-- [Portaal zakelijk op MijnOverheid](/onderwerpen/portaal/)
-- [Zaken en taken op de roadmap](/over-moza/roadmap/#overzicht-geven)
+- [Portaal, zaken en taken op de roadmap](/over-moza/roadmap/#overzicht-geven)
 {{< /kaart >}}
 {{< kaart titel="Minder ervaren regeldruk" >}}
 Weten welke regels voor een onderneming gelden en wat die moet doen, zonder alles zelf uit te zoeken.

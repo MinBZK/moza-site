@@ -7,7 +7,7 @@
 {{- $teams := slice
   (dict "naam" "Team Turing" "thema" "Tijdig informeren" "icoon" $bel "tekst" "Werkt aan diensten waarmee ondernemers berichten van de overheid tijdig zien." "labels" (slice "Berichten" "Notificeren" "Profiel"))
   (dict "naam" "Team Lovelace" "thema" "Minder regeldruk" "icoon" $weegschaal "tekst" "Onderzoekt hoe ondernemers snel zien welke regels en regelingen voor hen gelden." "labels" (slice "Slim Regelen" "RegelRecht"))
-  (dict "naam" "Team Lamarr" "thema" "Ontwerp en onderzoek" "icoon" $oog "tekst" "Onderzoekt wat ondernemers nodig hebben en ontwerpt samen met hen hoe MOZa werkt." "labels" (slice "UX-ontwerp" "Gebruikersonderzoek" "Inloggen en machtigen"))
+  (dict "naam" "Team Lamarr" "thema" "Ontwerp en onderzoek" "icoon" $oog "tekst" "Onderzoekt wat ondernemers nodig hebben en ontwerpt samen met hen hoe MOZa werkt." "labels" (slice "UX-ontwerp" "Gebruikers&shy;onderzoek" "Inloggen en machtigen"))
 -}}
 <div class="team-overzicht">
 <div class="team-raster">
@@ -15,12 +15,17 @@
 <section class="team-rol team-rol-product">
 {{ $persoon }}
 <h2>Product&shy;manager</h2>
-<p>Bewaakt de koers en zorgt dat het werk van de drie teams één geheel vormt.</p>
+<p>Bewaakt de koers en de samenhang tussen de teams.</p>
+</section>
+<section class="team-rol team-rol-programma">
+<div class="team-mensen" aria-hidden="true">{{ range seq 5 }}{{ $persoon }}{{ end }}</div>
+<h2>Programma&shy;team</h2>
+<p>Verbindt het werk van de teams en brengt MOZa verder.</p>
 </section>
 <section class="team-rol team-rol-community">
 {{ $persoon }}
 <h2>Community lead</h2>
-<p>Is het eerste aanspreekpunt voor dienstverleners die willen aansluiten of meedenken.</p>
+<p>Is het eerste aanspreekpunt voor dienstverleners.</p>
 </section>
 </div>
 <section class="team-vlak">
@@ -35,7 +40,7 @@
 <div class="team-mensen" aria-hidden="true">{{ range seq 5 }}{{ $persoon }}{{ end }}</div>
 <ul class="team-labels" role="list">
 {{- range .labels }}
-<li>{{ . }}</li>
+<li>{{ . | safeHTML }}</li>
 {{- end }}
 </ul>
 </div>

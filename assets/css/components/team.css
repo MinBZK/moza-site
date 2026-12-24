@@ -98,14 +98,14 @@
   }
 }
 
-.team-kaart .team-labels {
+.team-labels {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-top: auto;
-  padding-top: 0.5rem;
 
   li {
+    /* Lange labels breken af bij grote tekst op een klein scherm. */
+    overflow-wrap: anywhere;
     padding: 0.15rem 0.6rem;
     border-radius: 0.25rem;
     background-color: var(--color-bg-light);
@@ -114,19 +114,29 @@
   }
 }
 
+.team-kaart .team-labels {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
 .team-rol {
-  padding: 1.25rem 1rem;
+  padding: 0.9rem 1rem;
+
+  .team-mensen {
+    margin: 0;
+  }
 
   > svg {
-    width: 3rem;
-    height: 3rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: 50%;
     background-color: var(--color-rijks-blauw);
     color: var(--color-text-inverse);
   }
 }
 
-.team-rol-product {
+.team-rol-product,
+.team-rol-programma {
   background-color: var(--color-bg-page);
 }
 
@@ -150,7 +160,7 @@
   }
 
   .team-rollen {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -12,6 +12,16 @@ We bouwen niet voor ondernemers, maar met ondernemers. Dat doen we met drie team
 
 {{< team >}}
 
+## De productmanager: koers en samenhang
+
+De productmanager stuurt het MOZa-team aan en bewaakt de koers. Zo vormt het werk van de drie teams één geheel. Samen met de opdrachtgever, het ministerie van BZK, is de productmanager eindverantwoordelijk voor MOZa.
+
+## Het programmateam: verbinden en delen
+
+In het programmateam zet ieder zich vanuit de eigen rol in om MOZa verder te brengen. We verbinden het werk van de teams, houden contact met onze partners en delen wat we maken en leren.
+
+Het team bestaat uit een opgavemanager, business analisten, een architect, een communicatieadviseur en een officemanager.
+
 ## De community lead: eerste aanspreekpunt voor dienstverleners
 
 Wil je met jouw organisatie aansluiten, meedenken of iets uitproberen? Je hoeft niet zelf uit te zoeken welk team je nodig hebt. Je begint bij de community lead. Die kent de teams en weet wat er speelt bij dienstverleners.
@@ -27,7 +37,7 @@ Dit doet de community lead voor je:
 
 ## Wat de teams doen
 
-Samen maken we zakendoen met de overheid makkelijker. Elk team draagt daar op een eigen manier aan bij.
+Samen maken we zakendoen met de overheid makkelijker. Elk team draagt daar op een eigen manier aan bij. In de teams werken product owners, software engineers, UX-designers en CX-researchers. Samen onderzoeken, ontwerpen en bouwen zij wat ondernemers nodig hebben.
 
 ### Team Turing: tijdig informeren
 

@@ -7,6 +7,7 @@ Usage:
     uv run --project scripts/moza-weekly scripts/moza-weekly/fetch.py
         [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--channel NAME ...]
         [--docs-folder UUID ...] [--extra-url URL ...]
+        [--alleen-extra URL ...]
         [--output PATH] [--no-bots] [--force] [--bewaar-ruw]
         [--no-references | --no-external] [--no-docs] [--verbose | --quiet]
 """
@@ -111,6 +112,13 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         dest="extra_urls",
         metavar="URL",
         help="Extra link (Mattermost-permalink, Docs of webpagina) om mee te nemen (herhaalbaar)",
+    )
+    p.add_argument(
+        "--alleen-extra",
+        nargs="+",
+        default=[],
+        metavar="URL",
+        help="Haal alleen deze links op, in een eigen bestand naast de nieuwste weekly-input",
     )
     p.add_argument(
         "--no-walletbrief",
@@ -553,6 +561,25 @@ def _write_yaml(report: Report, output: Path, force: bool) -> None:
         )
 
 
+def _nieuwste_weekly() -> str | None:
+    """Einddatum van de nieuwste input in tmp/moza-weekly; None als die er niet is."""
+    datums = [
+        pad.name.removesuffix(".anonymized.json")
+        for pad in Path("tmp/moza-weekly").glob("????-??-??.anonymized.json")
+    ]
+    return max(datums, default=None)
+
+
+def _standaard_output(period: Period, alleen_extra: bool) -> Path:
+    basis = Path("tmp/moza-weekly") / period.end.date().isoformat()
+    if not alleen_extra:
+        return basis.with_name(f"{basis.name}.anonymized.json")
+    nr = 1
+    while (pad := basis.with_name(f"{basis.name}.extra-{nr}.anonymized.json")).exists():
+        nr += 1
+    return pad
+
+
 def _ruwe_paden(output: Path) -> tuple[Path, Path]:
     basis = output.name.removesuffix(".json").removesuffix(".anonymized")
     return output.with_name(f"{basis}.yaml"), output.with_name(f"{basis}.html")
@@ -571,16 +598,28 @@ def main(argv: list[str] | None = None) -> int:
     login_url = veilige_url("MOZA_WEEKLY_DOCS_LOGIN_URL", DEFAULT_LOGIN_URL)
     team = os.environ.get("MOZA_WEEKLY_TEAM", DEFAULT_TEAM)
 
-    if args.docs_folders:
+    if args.alleen_extra:
+        if args.channels or args.docs_folders or args.no_references:
+            log.error(
+                "--alleen-extra kan niet samen met --channel, --docs-folder of --no-references"
+            )
+            return EXIT_CONFIG
+        args.date_to = args.date_to or _nieuwste_weekly()
+
+    if args.alleen_extra:
+        docs_folders = []
+    elif args.docs_folders:
         docs_folders = args.docs_folders
     else:
         raw = os.environ.get("MOZA_WEEKLY_DOCS_FOLDERS", "")
         docs_folders = [f.strip() for f in raw.split(",") if f.strip()]
 
-    walletbrief_url = _walletbrief_url(args.no_walletbrief)
+    walletbrief_url = _walletbrief_url(args.no_walletbrief or bool(args.alleen_extra))
 
     channels: list[str]
-    if args.channels:
+    if args.alleen_extra:
+        channels = []
+    elif args.channels:
         channels = args.channels
     else:
         raw = os.environ.get("MOZA_WEEKLY_CHANNELS", DEFAULT_CHANNELS)
@@ -592,9 +631,7 @@ def main(argv: list[str] | None = None) -> int:
         log.error("%s", e)
         return EXIT_CONFIG
 
-    output: Path = args.output or (
-        Path("tmp/moza-weekly") / f"{period.end.date().isoformat()}.anonymized.json"
-    )
+    output: Path = args.output or _standaard_output(period, bool(args.alleen_extra))
     if output.suffix != ".json":
         log.error("--output moet eindigen op .json: %s", output)
         return EXIT_CONFIG
@@ -673,7 +710,7 @@ def main(argv: list[str] | None = None) -> int:
                     docs_url=docs_url,
                     docs_login=None if args.no_docs else DocsLogin(login_url),
                     docs_folders=docs_folders,
-                    extra_urls=args.extra_urls,
+                    extra_urls=[*args.extra_urls, *args.alleen_extra],
                     walletbrief_url=walletbrief_url,
                 )
     except MattermostError as e:

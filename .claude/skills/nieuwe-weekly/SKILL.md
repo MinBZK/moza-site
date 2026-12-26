@@ -1,6 +1,6 @@
 ---
 name: nieuwe-weekly
-description: Gebruik bij het maken van een nieuwe MOZa Weekly.
+description: Gebruik bij het maken van een nieuwe MOZa Weekly, en als er later input bij moet.
 ---
 
 # Nieuwe MOZa Weekly
@@ -45,6 +45,17 @@ description: Gebruik bij het maken van een nieuwe MOZa Weekly.
    - Vraag de gebruiker om aanvullende input die niet uit Mattermost komt.
    - Melding "Docs is niet (helemaal) meegenomen": de gebruiker was niet op tijd ingelogd, dus gespreksverslagen ontbreken in de input. Wil de gebruiker ze erbij, haal dan na overleg opnieuw op met `--force`.
 5. Groepeer de input in secties op basis van wat er deze week speelt — secties zijn niet vast, ze volgen de onderwerpen. Laat een sectie weg als er geen inhoud voor is.
+
+## Later verder werken aan een weekly
+
+- Gebruik de JSON die er al staat, inclusief `<einddatum>.extra-*.anonymized.json`. Haal niet alles opnieuw op voor een aanpassing in de tekst.
+- Moet er een document, bericht of pagina bij, vraag dan eerst of er nog meer links zijn en haal ze in één keer op. Hoort het niet bij de nieuwste input in `tmp/moza-weekly/`, geef dan ook `--to <einddatum>` mee:
+  ```bash
+  just moza-weekly --alleen-extra <link> <link>
+  ```
+- Zeg vooraf dat de gebruiker weer het wachtwoord van de sleutelhanger typt, en bij een link naar Docs ook opnieuw inlogt. Verder werkt het zoals bij stap 4, ook met een wachtwoordkluis.
+- Draai de controle op gemiste namen ook op het nieuwe bestand. `person_1` is daar iemand anders dan in de eerdere JSON.
+- Is de JSON er niet meer, haal dan na overleg opnieuw op, met `--from` en `--to` van de weekly.
 
 ## Secties zijn onderwerp-gedreven
 

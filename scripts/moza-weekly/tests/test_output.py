@@ -9,6 +9,7 @@ import pytest
 
 import anonymize
 import fetch
+from _references import STATUS_OK, DocsResult
 
 USER = {"id": "u1", "username": "zelda.nepnaam", "first_name": "Zelda", "last_name": "Nepnaam"}
 POST = {
@@ -124,3 +125,56 @@ def test_bestaand_bestand_vraagt_niet_om_wachtwoord(werkmap, monkeypatch):
     (werkmap / JSON).write_text("{}", encoding="utf-8")
     monkeypatch.setattr(fetch, "mattermost_token", lambda: pytest.fail("venster"))
     assert fetch.main(BASIS) == fetch.EXIT_OUTPUT_EXISTS
+
+
+EXTRA = [
+    "--no-external",
+    "--alleen-extra", "https://docs.rijksapp.nl/docs/8e032c52-8bcc-4133-b883-b3e3302e5372/",
+]
+
+
+def test_alleen_extra_laat_de_eerdere_input_staan(werkmap, monkeypatch):
+    class _Login:
+        mislukt = False
+
+        def __init__(self, _):
+            pass
+
+        def token(self):
+            return "nepDocs"
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(fetch, "DocsLogin", _Login)
+    monkeypatch.setattr(
+        fetch.DocsClient, "fetch",
+        lambda *_: DocsResult(STATUS_OK, "Verslag", "Afspraak met Zelda Nepnaam"),
+    )
+    monkeypatch.setattr(fetch, "collect_walletbrief", lambda *_: pytest.fail("walletbrief"))
+    monkeypatch.setattr(fetch, "_fetch_channel", lambda *_: pytest.fail("kanaal"))
+    monkeypatch.setenv("MOZA_WEEKLY_DOCS_FOLDERS", "00000000-0000-0000-0000-000000000000")
+    monkeypatch.setattr(fetch, "_collect_docs_folders", lambda *_: pytest.fail("map uit .env"))
+    (werkmap / JSON).parent.mkdir(parents=True)
+    (werkmap / JSON).write_text("eerder", encoding="utf-8")
+    ouder = (werkmap / JSON).with_name("2026-05-20.anonymized.json")
+    ouder.write_text("ouder", encoding="utf-8")
+
+    assert fetch.main(EXTRA) == fetch.main(EXTRA) == fetch.EXIT_OK
+    assert (werkmap / JSON).read_text(encoding="utf-8") == "eerder"
+    assert _bestanden(werkmap) == [
+        "2026-05-20.anonymized.json",
+        "2026-05-27.anonymized.json",
+        "2026-05-27.extra-1.anonymized.json",
+        "2026-05-27.extra-2.anonymized.json",
+    ]
+    extra = json.loads((werkmap / JSON).with_name("2026-05-27.extra-1.anonymized.json").read_text())
+    assert extra["channels"] == []
+    assert [(r["bron"], r["text"]) for r in extra["references"]] == [("extra", "Afspraak met [collega]")]
+
+
+@pytest.mark.parametrize("rest", [["--channel", "x"], ["--docs-folder", "x"], ["--no-references"]])
+def test_alleen_extra_met_andere_bron_stopt(werkmap, monkeypatch, rest):
+    monkeypatch.setattr(fetch, "mattermost_token", lambda: pytest.fail("venster"))
+    assert fetch.main([*EXTRA, *rest]) == fetch.EXIT_CONFIG
+    assert _bestanden(werkmap) == []

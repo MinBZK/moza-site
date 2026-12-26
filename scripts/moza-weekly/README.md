@@ -197,6 +197,18 @@ just moza-weekly --extra-url https://docs.rijksapp.nl/docs/<uuid>/ --extra-url h
 
 Beide komen in het top-level `references:`-blok, zonder dat een post ernaar verwijst. Het veld `bron` zegt waar ze vandaan komen: `docs-map` of `extra`. Een document dat ook in een bericht staat, blijft één referentie zonder `bron`. Een permalink naar een post die al in het rapport staat, wordt overgeslagen.
 
+### Later iets toevoegen
+
+Werk je later verder aan een weekly, dan staat de eerdere input nog in `tmp/moza-weekly/`. Daarvoor hoef je niets opnieuw op te halen. Mist er nog een document, haal dan alleen dat op. Dat kan een Docs-document, een Mattermost-permalink of een webpagina zijn, en ook meer links achter elkaar:
+
+```bash
+just moza-weekly --alleen-extra https://docs.rijksapp.nl/docs/<uuid>/
+```
+
+De eerdere input blijft staan; het nieuwe komt in `<datum>.extra-1.anonymized.json`, daarna `extra-2`, enzovoort. De datum is die van de nieuwste input in `tmp/moza-weekly/`; hoort het bij een oudere weekly, geef dan `--to` mee. Je typt weer het wachtwoord van de sleutelhanger, want het script haalt de namenlijst op, en je logt opnieuw in bij Docs. Geef daarom alle links in één keer mee.
+
+`person_1` is in elk bestand iemand anders: de nummering begint per bestand opnieuw.
+
 ### Walletbrief
 
 De Walletbrief (publieke nieuwsbrief over EUDI en European Business Wallet) komt standaard mee als één referentie met `bron: walletbrief`: de berichten uit de periode, nieuwste eerst, en de komende evenementen. `fetch.py` leest de JSON naast de pagina (`data/items.json` en `data/agenda.json`); de pagina zelf is een lege JavaScript-shell. Een andere locatie zet je in `MOZA_WEEKLY_WALLETBRIEF_URL`; een lege waarde schakelt de bron uit, net als `--no-walletbrief`. Bij `--no-references` wordt hij ook overgeslagen. Lukt het ophalen niet, dan waarschuwt `fetch.py` en gaat de run door.

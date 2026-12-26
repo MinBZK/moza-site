@@ -17,6 +17,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import httpx
 from bs4 import BeautifulSoup
 
+from _docs_login import DocsLogin
 from _mattermost import AuthError, MattermostError
 from _model import Reference
 
@@ -34,21 +35,6 @@ STATUS_GEBLOKKEERD = "geblokkeerd"
 STATUS_LEEG = "leeg"
 
 USER_AGENT = "moza-weekly-fetch/0.2 (+https://mijnoverheid-zakelijk.nl; interne weekly-samenvatting)"
-
-
-def docs_cookie_instructie(reden: str, docs_url: str = "https://docs.rijksapp.nl") -> str:
-    """Uitleg bij een ontbrekende of verlopen Docs-cookie."""
-    return (
-        f"{reden}\n"
-        f"  Zo haal je een nieuwe op:\n"
-        f"    1. Open {docs_url} in je browser en log in.\n"
-        f"    2. Developer tools openen (Cmd+Option+I op macOS).\n"
-        f"    3. Tabblad Application (Chrome) of Storage (Firefox)\n"
-        f"       -> Cookies -> {docs_url}\n"
-        f"    4. Kopieer de waarde van de cookie 'docs_sessionid'.\n"
-        f"    5. Zet die in .env als: DOCS_SESSION=<waarde>\n"
-        f"  De cookie is ongeveer 12 uur geldig, dus dit komt vaker langs."
-    )
 
 
 # Hosts waarvan we alleen titel en description bewaren. Een PR- of issue-pagina
@@ -406,6 +392,10 @@ def _web_error(url: str, status: str, error: str, content_type: str = "") -> Web
 # --------------------------------------------------------------------------- docs
 
 
+NIET_INGELOGD = "niet ingelogd bij Docs"
+GEEN_LEESRECHT = "je hebt geen leesrechten"
+
+
 @dataclass(frozen=True)
 class DocsResult:
     status: str
@@ -417,22 +407,32 @@ class DocsResult:
 class DocsClient:
     """Haalt verslagen uit Docs op als Markdown.
 
-    Docs kent geen personal access token; authenticatie gaat met dezelfde
-    sessiecookie die de frontend gebruikt. Die is twaalf uur geldig, dus een
-    401 betekent hier bijna altijd 'verlopen' en niet 'geen rechten'.
+    De externe API geeft alleen wat de ingelogde gebruiker zelf mag lezen.
     """
 
-    def __init__(self, base_url: str, session_cookie: str, *, timeout: float = DEFAULT_TIMEOUT) -> None:
+    def __init__(self, base_url: str, login: DocsLogin, *, timeout: float = DEFAULT_TIMEOUT) -> None:
         self._base = base_url.rstrip("/")
+        self._login = login
         self._client = httpx.Client(
             timeout=timeout,
             follow_redirects=False,
             headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-            cookies={"docs_sessionid": session_cookie},
         )
+
+    @property
+    def login_mislukt(self) -> bool:
+        return self._login.mislukt
 
     def close(self) -> None:
         self._client.close()
+        self._login.close()
+
+    def _get(self, path: str, token: str, **params: str | int) -> httpx.Response:
+        return self._client.get(
+            f"{self._base}/external_api/v1.0{path}",
+            params=params,
+            headers={"Authorization": f"Bearer {token}"},
+        )
 
     def __enter__(self) -> DocsClient:
         return self
@@ -441,17 +441,19 @@ class DocsClient:
         self.close()
 
     def fetch(self, uuid: str) -> DocsResult:
-        path = f"/api/v1.0/documents/{uuid}/formatted-content/"
         log.debug("Docs-verslag ophalen: %s", uuid)
+        if not (token := self._login.token()):
+            return DocsResult(status=STATUS_GEEN_TOEGANG, error=NIET_INGELOGD)
         try:
-            response = self._client.get(f"{self._base}{path}", params={"content_format": "markdown"})
+            response = self._get(
+                f"/documents/{uuid}/formatted-content/", token, content_format="markdown"
+            )
         except httpx.HTTPError as e:
             return DocsResult(status=STATUS_FOUT, error=f"{type(e).__name__}: {e}")
 
         if response.status_code in (401, 403):
             return DocsResult(
-                status=STATUS_GEEN_TOEGANG,
-                error=f"HTTP {response.status_code}: sessiecookie ontbreekt of is verlopen",
+                status=STATUS_GEEN_TOEGANG, error=f"HTTP {response.status_code}: {GEEN_LEESRECHT}"
             )
         if response.status_code == 404:
             return DocsResult(status=STATUS_NIET_GEVONDEN, error="Document niet gevonden")
@@ -470,12 +472,13 @@ class DocsClient:
 
     def list_children(self, uuid: str) -> DocsMapResult:
         """Alle documenten direct onder een map, over alle pagina's."""
-        path = f"/api/v1.0/documents/{uuid}/children/"
         log.debug("Docs-map ophalen: %s", uuid)
         items: list[dict] = []
         for pagina in range(1, MAX_PAGINAS + 1):
+            if not (token := self._login.token()):
+                return DocsMapResult(STATUS_GEEN_TOEGANG, items, NIET_INGELOGD)
             try:
-                response = self._client.get(f"{self._base}{path}", params={"page": pagina})
+                response = self._get(f"/documents/{uuid}/children/", token, page=pagina)
             except httpx.HTTPError as e:
                 return DocsMapResult(STATUS_FOUT, items, f"{type(e).__name__}: {e}")
             fout = _docs_fout(response)
@@ -506,7 +509,7 @@ def _docs_fout(response: httpx.Response) -> DocsMapResult | None:
     if response.status_code in (401, 403):
         return DocsMapResult(
             STATUS_GEEN_TOEGANG, [],
-            f"HTTP {response.status_code}: sessiecookie ontbreekt of is verlopen",
+            f"HTTP {response.status_code}: {GEEN_LEESRECHT}",
         )
     if response.status_code == 404:
         return DocsMapResult(STATUS_NIET_GEVONDEN, [], "Map niet gevonden")

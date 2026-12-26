@@ -8,7 +8,7 @@ Usage:
         [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--channel NAME ...]
         [--docs-folder UUID ...] [--extra-url URL ...]
         [--output PATH] [--no-bots] [--force] [--bewaar-ruw]
-        [--no-references | --no-external] [--verbose | --quiet]
+        [--no-references | --no-external] [--no-docs] [--verbose | --quiet]
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ import yaml  # noqa: E402
 
 import anonymize  # noqa: E402
 import render  # noqa: E402
+from _docs_login import DEFAULT_LOGIN_URL, DocsLogin  # noqa: E402
 from _mattermost import (  # noqa: E402
     AuthError,
     ChannelNotFoundError,
@@ -47,16 +48,15 @@ from _model import (  # noqa: E402
     Report,
     Thread,
 )
-from _util import load_dotenv  # noqa: E402
+from _util import load_dotenv, veilige_url  # noqa: E402
 from _walletbrief import collect_walletbrief  # noqa: E402
 
 from _references import (  # noqa: E402
-    STATUS_GEEN_TOEGANG,
+    NIET_INGELOGD,
     STATUS_OK,
     DocsClient,
     ReferenceCollector,
     WebFetcher,
-    docs_cookie_instructie,
 )
 
 GENERATOR = "moza-weekly fetch.py v0.2.0"
@@ -133,6 +133,11 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         "--no-external",
         action="store_true",
         help="Volg alleen Mattermost-verwijzingen, geen externe webpagina's",
+    )
+    p.add_argument(
+        "--no-docs",
+        action="store_true",
+        help="Neem geen verslagen uit Docs mee; je hoeft dan niet in te loggen",
     )
     p.add_argument("--force", action="store_true")
     g = p.add_mutually_exclusive_group()
@@ -411,24 +416,10 @@ def _collect_docs_folders(
 ) -> None:
     """Neem documenten uit Docs-mappen mee die in de periode zijn bijgewerkt."""
     if docs_client is None:
-        log.warning(
-            docs_cookie_instructie(
-                f"{len(folders)} Docs-map(pen) overgeslagen: DOCS_SESSION ontbreekt.",
-                docs_url,
-            )
-        )
+        log.info("%d Docs-map(pen) overgeslagen (--no-docs)", len(folders))
         return
     for folder in folders:
         listing = docs_client.list_children(folder)
-        if listing.status == STATUS_GEEN_TOEGANG:
-            log.warning(
-                docs_cookie_instructie(
-                    f"Docs-map {folder} niet opgehaald: de sessiecookie is verlopen "
-                    "of geeft geen toegang.",
-                    docs_url,
-                )
-            )
-            continue
         if listing.status != STATUS_OK:
             log.warning("⚠ Docs-map %s (%s): %s", folder, listing.status, listing.error)
             continue
@@ -454,7 +445,7 @@ def _collect_references(
     team: str,
     follow_external: bool,
     docs_url: str,
-    docs_session: str,
+    docs_login: DocsLogin | None,
     docs_folders: list[str] = (),
     extra_urls: list[str] = (),
     walletbrief_url: str = "",
@@ -464,7 +455,7 @@ def _collect_references(
         p.id for ch in channels for th in ch.threads for p in (th.root, *th.replies)
     }
     fetcher = WebFetcher() if follow_external else None
-    docs_client = DocsClient(docs_url, docs_session) if docs_session else None
+    docs_client = DocsClient(docs_url, docs_login) if docs_login else None
     collector = ReferenceCollector(
         client=client,
         server=server,
@@ -506,30 +497,15 @@ def _collect_references(
         log.info("%d externe links overgeslagen (--no-external)", collector.skipped_external)
 
     if collector.overgeslagen_docs:
+        log.info("%d links naar Docs overgeslagen (--no-docs)", collector.overgeslagen_docs)
+    niet_ingelogd = {r.url for r in references if r.kind == "docs" and r.note == NIET_INGELOGD}
+    if docs_client is not None and docs_client.login_mislukt:
         log.warning(
-            docs_cookie_instructie(
-                f"{collector.overgeslagen_docs} verwijzingen naar Docs overgeslagen: "
-                "DOCS_SESSION ontbreekt.",
-                docs_url,
-            )
+            "⚠ Docs is niet (helemaal) meegenomen: je was niet ingelogd. "
+            "Haal opnieuw op met --force en log dan in, of gebruik --no-docs."
         )
-    verlopen = [
-        r for r in references if r.kind == "docs" and r.status == STATUS_GEEN_TOEGANG
-    ]
-    if verlopen:
-        log.warning(
-            docs_cookie_instructie(
-                f"{len(verlopen)} Docs-verslagen niet opgehaald: de sessiecookie is "
-                "verlopen of geeft geen toegang.",
-                docs_url,
-            )
-        )
-
-    # Bij een verlopen cookie is elke losse regel dezelfde mededeling; die staat
-    # al in het blok hierboven.
-    verzwegen = {r.url for r in verlopen}
     for ref in references:
-        if ref.status != STATUS_OK and ref.url not in verzwegen:
+        if ref.status != STATUS_OK and ref.url not in niet_ingelogd:
             log.warning("⚠ %s (%s): %s", ref.url, ref.status, ref.note or "")
     if collector.pdf_urls:
         log.warning(
@@ -591,6 +567,8 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_CONFIG
 
     server = os.environ.get("MOZA_WEEKLY_SERVER_URL", DEFAULT_SERVER)
+    docs_url = veilige_url("MOZA_WEEKLY_DOCS_URL", DEFAULT_DOCS_URL)
+    login_url = veilige_url("MOZA_WEEKLY_DOCS_LOGIN_URL", DEFAULT_LOGIN_URL)
     team = os.environ.get("MOZA_WEEKLY_TEAM", DEFAULT_TEAM)
 
     if args.docs_folders:
@@ -687,8 +665,8 @@ def main(argv: list[str] | None = None) -> int:
                     server,
                     team,
                     follow_external=not args.no_external,
-                    docs_url=os.environ.get("MOZA_WEEKLY_DOCS_URL", DEFAULT_DOCS_URL),
-                    docs_session=os.environ.get("DOCS_SESSION", "").strip(),
+                    docs_url=docs_url,
+                    docs_login=None if args.no_docs else DocsLogin(login_url),
                     docs_folders=docs_folders,
                     extra_urls=args.extra_urls,
                     walletbrief_url=walletbrief_url,

@@ -49,3 +49,23 @@ def test_load_yaml_invalid_yaml(tmp_path):
 )
 def test_mention_regex(text, expected):
     assert MENTION_RE.findall(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("url", "mag"),
+    [
+        ("https://chat.example.nl", True),
+        ("http://127.0.0.1:8065", True),
+        ("http://chat.example.nl", False),
+        ("http://127.0.0.1@chat.example.nl", False),
+    ],
+)
+def test_veilige_url(monkeypatch, url, mag):
+    from _util import veilige_url
+
+    monkeypatch.setenv("MOZA_WEEKLY_SERVER_URL", url)
+    if mag:
+        assert veilige_url("MOZA_WEEKLY_SERVER_URL", "") == url
+    else:
+        with pytest.raises(SystemExit):
+            veilige_url("MOZA_WEEKLY_SERVER_URL", "")

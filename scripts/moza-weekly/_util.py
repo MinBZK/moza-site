@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
+
+EXIT_CONFIG = 2
 
 
 def load_dotenv(path: Path) -> None:
@@ -24,6 +28,20 @@ def load_dotenv(path: Path) -> None:
         value = value.strip().strip('"').strip("'")
         if key and value and key not in os.environ:
             os.environ[key] = value
+
+def _stop(melding: str) -> SystemExit:
+    print(melding, file=sys.stderr)
+    return SystemExit(EXIT_CONFIG)
+
+
+def veilige_url(naam: str, standaard: str) -> str:
+    """Adres uit de omgeving waar een geheim heen gaat: alleen https."""
+    url = os.environ.get(naam, "").strip() or standaard
+    delen = urlsplit(url)
+    if delen.scheme != "https" and delen.hostname not in ("localhost", "127.0.0.1", "::1"):
+        raise _stop(f"{naam} moet met https:// beginnen.")
+    return url
+
 
 # @mention: @naam, eventueel met punt of streep (bijv. @jan.jansen).
 MENTION_RE = re.compile(r"(?<![\w])@([a-zA-Z][\w]*(?:[.\-][\w]+)*)")

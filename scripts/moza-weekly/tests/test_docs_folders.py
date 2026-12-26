@@ -4,6 +4,7 @@ import logging
 from datetime import datetime
 
 import httpx
+import pytest
 
 from _model import Period
 from _references import (
@@ -31,8 +32,18 @@ PERIODE = Period(
 # --------------------------------------------------------------------------- DocsClient.list_children
 
 
-def _docs_client(handler):
-    client = DocsClient(DOCS, "cookie")
+class _Login:
+    mislukt = False
+
+    def __init__(self, token="nepToken"):
+        self._token = token
+
+    def token(self):
+        return self._token
+
+
+def _docs_client(handler, token="nepToken"):
+    client = DocsClient(DOCS, _Login(token))
     client._client = httpx.Client(transport=httpx.MockTransport(handler))
     return client
 
@@ -41,7 +52,8 @@ def test_list_children_volgt_paginering():
     paginas = []
 
     def handler(request):
-        assert request.url.path == f"/api/v1.0/documents/{MAP}/children/"
+        assert request.url.path == f"/external_api/v1.0/documents/{MAP}/children/"
+        assert request.headers["Authorization"] == "Bearer nepToken"
         pagina = int(request.url.params["page"])
         paginas.append(pagina)
         if pagina == 1:
@@ -54,10 +66,27 @@ def test_list_children_volgt_paginering():
     assert paginas == [1, 2]
 
 
-def test_list_children_401_is_geen_toegang():
-    result = _docs_client(lambda r: httpx.Response(401)).list_children(MAP)
-    assert result.status == STATUS_GEEN_TOEGANG
-    assert "verlopen" in result.error
+def test_403_is_geen_toegang():
+    client = _docs_client(lambda r: httpx.Response(403))
+    for result in (client.list_children(MAP), client.fetch(UUID_A)):
+        assert result.status == STATUS_GEEN_TOEGANG
+        assert "leesrechten" in result.error
+
+
+def test_zonder_inlog_geen_verzoek():
+    client = _docs_client(lambda r: pytest.fail("verzoek zonder token"), token="")
+    for result in (client.list_children(MAP), client.fetch(UUID_A)):
+        assert result.status == STATUS_GEEN_TOEGANG
+        assert "niet ingelogd" in result.error
+
+
+def test_fetch_vraagt_markdown():
+    def handler(request):
+        assert request.url.path == f"/external_api/v1.0/documents/{UUID_A}/formatted-content/"
+        assert request.url.params["content_format"] == "markdown"
+        return httpx.Response(200, json={"title": " T ", "content": "tekst\n"})
+
+    assert _docs_client(handler).fetch(UUID_A) == DocsResult(STATUS_OK, "T", "tekst")
 
 
 # --------------------------------------------------------------------------- periode
@@ -132,21 +161,21 @@ def test_map_dedupliceert_met_link_in_een_bericht():
     assert client.calls == [UUID_A]
 
 
-def test_map_zonder_sessie_waarschuwt_en_slaat_over(caplog):
+def test_map_met_no_docs_wordt_overgeslagen(caplog):
     c = _collector()
-    with caplog.at_level(logging.WARNING):
+    with caplog.at_level(logging.INFO):
         _collect_docs_folders(c, None, [MAP], PERIODE, DOCS)
     assert c.references == []
-    assert "DOCS_SESSION" in caplog.text
+    assert "--no-docs" in caplog.text
 
 
-def test_map_met_verlopen_sessie_waarschuwt(caplog):
+def test_map_zonder_toegang_waarschuwt(caplog):
     client = _map([], status=STATUS_GEEN_TOEGANG)
     c = _collector(docs_client=client)
     with caplog.at_level(logging.WARNING):
         _collect_docs_folders(c, client, [MAP], PERIODE, DOCS)
     assert c.references == []
-    assert "docs_sessionid" in caplog.text
+    assert MAP in caplog.text
 
 
 def test_extra_url_krijgt_bron_en_staat_in_de_yaml():

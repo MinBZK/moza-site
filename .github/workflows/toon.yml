@@ -81,7 +81,7 @@ jobs:
         run: rm tmp/toon/download.json "tmp/toon/${SITE_PATH}/download.json" "tmp/toon/${SITE_PATH}/og.json"
 
       - name: Publiceer preview
-        uses: DigiGilde/toon/actions/publish@59f0d234d3e844b10fd011473c108a6224c86dc6 # v2026.11.20
+        uses: DigiGilde/toon/actions/publish@561433db111e694080d2ceca6ecb3df1390af0c1 # v2026.12.22
         with:
           site: ${{ env.TOON_SITE }}
           dist-path: tmp/toon/${{ env.SITE_PATH }}
@@ -99,7 +99,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Verwijder preview
-        uses: DigiGilde/toon/actions/publish@59f0d234d3e844b10fd011473c108a6224c86dc6 # v2026.11.20
+        uses: DigiGilde/toon/actions/publish@561433db111e694080d2ceca6ecb3df1390af0c1 # v2026.12.22
         with:
           site: ${{ env.TOON_SITE }}
           preview-ref: ${{ env.PREVIEW_REF }}

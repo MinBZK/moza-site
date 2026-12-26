@@ -2,6 +2,8 @@
 
 from collections import OrderedDict
 
+import pytest
+
 from anonymize import (
     _build_anonymized,
     _build_name_redactor,
@@ -363,3 +365,36 @@ def test_referenties_zonder_inhoud_blijven_leeg():
     ref = _build_anonymized(data)["references"][0]
     assert ref["status"] == "niet_publiek"
     assert ref["text"] == ""
+
+
+@pytest.mark.parametrize(
+    ("tekst", "verwacht"),
+    [
+        ("mail jan.puk@voorbeeld.nl even", "mail [e-mail] even"),
+        ("[mail](mailto:jan@voorbeeld.nl)", "[mail](mailto:[e-mail])"),
+        ("git@github.com:org/repo", "git@github.com:org/repo"),
+        ("bel 06-12345678 of 06 12 34 56 78", "bel [telefoon] of [telefoon]"),
+        ("bel +31 6 1234 5678 of 070-1234567.", "bel [telefoon] of [telefoon]."),
+        ("op 06-12-2026 10:00, issue 1234567890", "op 06-12-2026 10:00, issue 1234567890"),
+        ("https://x.nl/id/0612345678", "https://x.nl/id/0612345678"),
+    ],
+)
+def test_mailadres_en_telefoonnummer(tekst, verwacht):
+    assert _redact_message(tekst, None) == verwacht
+
+
+def test_bijlage_url_notitie_en_gebruikersnaam_zonder_naam():
+    data = _sample_data_met_references()
+    post = data["channels"][0]["threads"][0]["root"]
+    post["author"] = {"username": "zelda.nepnaam", "display_name": "Zelda Nepnaam"}
+    post["message"] = "vraag het zelda.nepnaam"
+    post["attachments"] = [{"filename": "CV Zelda Nepnaam.pdf", "size_bytes": 1}]
+    data["references"][0]["url"] = "https://example.nl/zelda-nepnaam"
+    data["references"][0]["note"] = "van Zelda Nepnaam"
+    out = _build_anonymized(data)
+    tekst = str(out).lower()
+    assert "zelda" not in tekst
+    assert "nepnaam" not in tekst
+    assert out["channels"][0]["threads"][0]["root"]["attachments"] == [
+        {"filename": "bijlage.pdf", "size_bytes": 1}
+    ]

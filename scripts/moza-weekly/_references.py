@@ -628,9 +628,13 @@ class ReferenceCollector:
         if root_id in self._known:
             return None
 
+        channel, soort = self._client.get_channel(raw.channel_id)
+        if soort not in ("O", "P"):
+            note = "Privégesprek" if soort else "Onbekend of dit een privégesprek is"
+            return self._add(_mm_ref(url, STATUS_OVERGESLAGEN, f"{note}, niet opgehaald"))
+
         try:
             thread = self._client.get_thread(root_id)
-            channel = self._client.get_channel_name(raw.channel_id)
         except AuthError as e:
             return self._add(_mm_ref(url, STATUS_GEEN_TOEGANG, str(e)))
         except MattermostError as e:

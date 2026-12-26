@@ -312,7 +312,8 @@ class _FakePost:
 
 
 class _FakeClient:
-    def __init__(self, posts, threads, channel_name="gespreksverslagen"):
+    def __init__(self, posts, threads, channel_name="gespreksverslagen", soort="O"):
+        self._soort = soort
         self._posts = posts
         self._threads = threads
         self._channel_name = channel_name
@@ -327,8 +328,8 @@ class _FakeClient:
         self.thread_calls.append(root_id)
         return self._threads[root_id]
 
-    def get_channel_name(self, channel_id):
-        return self._channel_name
+    def get_channel(self, channel_id):
+        return self._channel_name, self._soort
 
 
 class _FakeFetcher:
@@ -379,6 +380,20 @@ def test_collector_haalt_thread_op_bij_permalink():
     assert ref.status == STATUS_OK
     assert ref.channel == "gespreksverslagen"
     assert [p["message"] for p in ref.posts] == ["Verslag van de werksessie", "Aanvulling"]
+
+
+@pytest.mark.parametrize(
+    ("soort", "opgehaald"), [("O", True), ("P", True), ("D", False), ("G", False), ("", False)]
+)
+def test_collector_slaat_prive_gesprekken_over(soort, opgehaald):
+    client = _mattermost_fakes()
+    client._soort = soort
+    c = _collector(client=client)
+    c.collect_from(f"zie {SERVER}/team/pl/{ROOT_ID}")
+    ref = c.references[0]
+    assert (ref.status == STATUS_OK) is opgehaald
+    assert client.thread_calls == ([ROOT_ID] if opgehaald else [])
+    assert opgehaald or (not ref.posts and not ref.title)
 
 
 def test_collector_dedupliceert_op_thread_root():

@@ -48,7 +48,13 @@ from _model import (  # noqa: E402
     Report,
     Thread,
 )
-from _util import load_dotenv, veilige_url  # noqa: E402
+from _util import (  # noqa: E402
+    DEFAULT_SERVER,
+    ROUTES,
+    load_dotenv,
+    mattermost_token,
+    veilige_url,
+)
 from _walletbrief import collect_walletbrief  # noqa: E402
 
 from _references import (  # noqa: E402
@@ -61,7 +67,6 @@ from _references import (  # noqa: E402
 
 GENERATOR = "moza-weekly fetch.py v0.2.0"
 NL_TZ = ZoneInfo("Europe/Amsterdam")
-DEFAULT_SERVER = "https://digilab.overheid.nl/chat"
 DEFAULT_TEAM = "mijnoverheid-zakelijk"
 DEFAULT_CHANNELS = "check-in,agenda,sprint-faq,business-wallet,wie-mag-wat,berichtenservice,notificatiedienst,profielservice,mijnomgeving,digitale-assistent,regelhulpen,fbs,in-de-kamer,in-de-media,regelrecht/moza,nldd/traject-moza"
 DEFAULT_DOCS_URL = "https://docs.rijksapp.nl"
@@ -149,6 +154,9 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
 def _setup_logging(verbose: bool, quiet: bool) -> None:
     level = logging.DEBUG if verbose else logging.WARNING if quiet else logging.INFO
     logging.basicConfig(level=level, format="%(levelname)s %(message)s")
+    # Hun logregels bevatten URL's en, met --verbose, ook headers.
+    for naam in ("httpx", "httpcore"):
+        logging.getLogger(naam).setLevel(logging.WARNING)
 
 
 def _build_period(date_from: str | None, date_to: str | None) -> Period:
@@ -558,15 +566,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv if argv is not None else sys.argv[1:])
     _setup_logging(args.verbose, args.quiet)
 
-    token = os.environ.get("MATTERMOST_TOKEN", "").strip()
-    if not token:
-        log.error(
-            "MATTERMOST_TOKEN ontbreekt. Zet hem in .env of via `op run --env-file=.env -- …`.\n"
-            "Zie scripts/moza-weekly/README.md voor instructies."
-        )
-        return EXIT_CONFIG
-
-    server = os.environ.get("MOZA_WEEKLY_SERVER_URL", DEFAULT_SERVER)
+    server = veilige_url("MOZA_WEEKLY_SERVER_URL", DEFAULT_SERVER)
     docs_url = veilige_url("MOZA_WEEKLY_DOCS_URL", DEFAULT_DOCS_URL)
     login_url = veilige_url("MOZA_WEEKLY_DOCS_LOGIN_URL", DEFAULT_LOGIN_URL)
     team = os.environ.get("MOZA_WEEKLY_TEAM", DEFAULT_TEAM)
@@ -604,6 +604,11 @@ def main(argv: list[str] | None = None) -> int:
         if pad.exists() and not args.force:
             log.error("Output bestaat al: %s (gebruik --force om te overschrijven)", pad)
             return EXIT_OUTPUT_EXISTS
+
+    token = mattermost_token()
+    if not token:
+        log.error("MATTERMOST_TOKEN ontbreekt. Kies een van deze manieren:\n%s", ROUTES)
+        return EXIT_CONFIG
 
     log.info(
         "Periode: %s t/m %s (NL-tijd)",

@@ -117,3 +117,10 @@ def test_zonder_namenlijst_geen_bestand(werkmap, monkeypatch, fout, caplog):
     assert fetch.main(BASIS) == fetch.EXIT_NETWORK
     assert "niets opgeslagen" in caplog.text
     assert _bestanden(werkmap) == []
+
+
+def test_bestaand_bestand_vraagt_niet_om_wachtwoord(werkmap, monkeypatch):
+    (werkmap / JSON).parent.mkdir(parents=True)
+    (werkmap / JSON).write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(fetch, "mattermost_token", lambda: pytest.fail("venster"))
+    assert fetch.main(BASIS) == fetch.EXIT_OUTPUT_EXISTS

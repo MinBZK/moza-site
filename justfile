@@ -158,25 +158,38 @@ pre-commit:
 clean:
     just wis public static/images/render .cache tmp/public
 
+# Bewaar je Mattermost-token in de macOS-sleutelhanger: just add weekly-token
+[positional-arguments]
+add WAT:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    . scripts/moza-weekly/sleutelhanger.sh
+    sleutelhanger_opslaan "$1"
+
 # Haal Mattermost-input op voor MOZa Weekly en schrijf alleen de geanonimiseerde
-# JSON. Met --bewaar-ruw ook de YAML en het HTML-rapport, met namen. Vereist
-# MATTERMOST_TOKEN in env; zie scripts/moza-weekly/README.md.
+# JSON. Met --bewaar-ruw ook de YAML en het HTML-rapport, met namen. Token uit
+# een wachtwoordkluis, anders uit de sleutelhanger (macOS), anders vraagt het
+# script erom; zie scripts/moza-weekly/README.md.
+[positional-arguments]
 moza-weekly *FLAGS:
-    uv run --project scripts/moza-weekly scripts/moza-weekly/fetch.py {{FLAGS}}
+    uv run --locked --project scripts/moza-weekly scripts/moza-weekly/fetch.py "$@"
 
 # Alleen HTML opnieuw renderen (na --bewaar-ruw en een YAML-bewerking)
+[positional-arguments]
 moza-weekly-render YAML:
-    uv run --project scripts/moza-weekly scripts/moza-weekly/render.py {{YAML}}
+    uv run --locked --project scripts/moza-weekly scripts/moza-weekly/render.py "$1"
 
 # Alleen geanonimiseerde JSON regenereren (na --bewaar-ruw en een YAML-bewerking)
-moza-weekly-anonymize YAML:
-    uv run --project scripts/moza-weekly scripts/moza-weekly/anonymize.py {{YAML}}
+[positional-arguments]
+moza-weekly-anonymize YAML *FLAGS:
+    uv run --locked --project scripts/moza-weekly scripts/moza-weekly/anonymize.py "$@"
 
 # Zoek namen die de anonimisering heeft gemist. Rapporteert alleen; haalt
 # eenmalig een NER-model van ruim 500 MB binnen.
+[positional-arguments]
 moza-weekly-namencheck JSON:
-    uv run --project scripts/moza-weekly --group ner \
-        scripts/moza-weekly/namencheck.py {{JSON}}
+    uv run --locked --project scripts/moza-weekly --group ner \
+        scripts/moza-weekly/namencheck.py "$1"
 
 # Draai de unit-tests van de moza-weekly-scripts
 moza-weekly-test:

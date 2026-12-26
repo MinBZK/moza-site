@@ -33,11 +33,19 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).parent))
 
 from _mattermost import MattermostClient, MattermostError  # noqa: E402
-from _util import MENTION_RE, load_dotenv, load_yaml  # noqa: E402
+from _util import (  # noqa: E402
+    DEFAULT_SERVER,
+    EXIT_CONFIG,
+    MENTION_RE,
+    ROUTES,
+    load_dotenv,
+    load_yaml,
+    mattermost_token,
+    veilige_url,
+)
 
 NL_TZ = ZoneInfo("Europe/Amsterdam")
 EXIT_OK = 0
-EXIT_CONFIG = 2
 EXIT_NETWORK = 6
 EXIT_YAML = 8
 
@@ -350,7 +358,7 @@ def _namen_uit_mattermost(server: str) -> list[tuple[str, str]]:
 
     Bewust niet opgeslagen: een namenlijst op schijf is zelf een lek.
     """
-    token = os.environ.get("MATTERMOST_TOKEN", "").strip()
+    token = os.environ.get("MATTERMOST_TOKEN", "")
     if not token:
         return []
     with MattermostClient(server, token) as client:
@@ -385,7 +393,10 @@ def _build_anonymized(data: dict[str, Any]) -> dict[str, Any]:
     references = data.get("references", []) or []
     authors = _collect_authors(channels, references)
     pseudonyms = _build_pseudonym_map(authors)
-    server_names = _namen_uit_mattermost(data.get("meta", {}).get("server", ""))
+    server_names = _namen_uit_mattermost(
+        # Niet uit de YAML: dan bepaalt een bestand waar het token heen gaat.
+        veilige_url("MOZA_WEEKLY_SERVER_URL", DEFAULT_SERVER)
+    )
     name_re = _build_name_redactor(authors, _namen_uit_bestand(), server_names)
 
     humans = sum(1 for info in authors.values() if not info["is_bot"])
@@ -424,6 +435,9 @@ def main(argv: list[str] | None = None) -> int:
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(levelname)s %(message)s",
     )
+    # Hun logregels bevatten URL's en, met --verbose, ook headers.
+    for naam in ("httpx", "httpcore"):
+        logging.getLogger(naam).setLevel(logging.WARNING)
 
     try:
         data = load_yaml(args.input)
@@ -431,8 +445,8 @@ def main(argv: list[str] | None = None) -> int:
         log.error("%s", e)
         return EXIT_YAML
 
-    if not os.environ.get("MATTERMOST_TOKEN", "").strip():
-        log.error("MATTERMOST_TOKEN is nodig om de namenlijst op te halen.")
+    if not mattermost_token():
+        log.error("MATTERMOST_TOKEN is nodig om de namenlijst op te halen.\n%s", ROUTES)
         return EXIT_CONFIG
     try:
         schrijf_anoniem(data, args.output or args.input.with_suffix(".anonymized.json"))

@@ -117,16 +117,16 @@ def test_document_met_alleen_witruimte_telt_als_leeg():
     assert c.references[0].status == STATUS_LEEG
 
 
-def test_collector_meldt_verlopen_sessie():
+def test_collector_meldt_geen_leesrecht():
     client = _FakeDocsClient(
-        {UUID: DocsResult(status=STATUS_GEEN_TOEGANG, error="HTTP 401 — sessiecookie ontbreekt of is verlopen")}
+        {UUID: DocsResult(status=STATUS_GEEN_TOEGANG, error="HTTP 403: je hebt geen leesrechten")}
     )
     c = _collector(docs_client=client)
     c.collect_from(f"{DOCS}/docs/{UUID}/")
     ref = c.references[0]
     assert ref.status == STATUS_GEEN_TOEGANG
     assert ref.text == ""
-    assert "verlopen" in ref.note
+    assert "leesrechten" in ref.note
 
 
 def test_lange_verslagen_komen_volledig_binnen():
@@ -172,7 +172,7 @@ def test_zonder_docs_client_valt_het_terug_op_de_webfetcher():
 
 
 def test_overgeslagen_docs_worden_geteld():
-    # Zonder cookie moet de caller kunnen melden wát er is blijven liggen.
+    # Met --no-docs moet de caller kunnen melden wát er is blijven liggen.
     from _references import WebResult
 
     class _Fetcher:
@@ -185,15 +185,6 @@ def test_overgeslagen_docs_worden_geteld():
     c = _collector(docs_client=None, fetcher=_Fetcher())
     c.collect_from(f"{DOCS}/docs/{UUID}/ en {DOCS}/docs/{'a' * 8}-1111-2222-3333-444444444444/")
     assert c.overgeslagen_docs == 2
-
-
-def test_instructie_noemt_de_cookie_en_het_bestand():
-    from _references import docs_cookie_instructie
-
-    tekst = docs_cookie_instructie("Cookie verlopen.")
-    assert "docs_sessionid" in tekst
-    assert "DOCS_SESSION" in tekst
-    assert "12 uur" in tekst
 
 
 def test_docs_uuid_niet_gevolgd_als_docs_url_leeg_is():

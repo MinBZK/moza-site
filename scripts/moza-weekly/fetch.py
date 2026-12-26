@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Haal Mattermost-input op voor de MOZa Weekly en schrijf een YAML-bestand.
+"""Haal Mattermost-input op voor de MOZa Weekly en schrijf een geanonimiseerde JSON.
+
+De versie met namen blijft in het geheugen, tenzij je --bewaar-ruw meegeeft.
 
 Usage:
     uv run --project scripts/moza-weekly scripts/moza-weekly/fetch.py
         [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--channel NAME ...]
         [--docs-folder UUID ...] [--extra-url URL ...]
-        [--output PATH] [--no-bots] [--force]
-        [--no-references | --no-external] [--verbose | --quiet]
+        [--alleen-extra URL ...]
+        [--output PATH] [--no-bots] [--force] [--bewaar-ruw]
+        [--no-references | --no-external] [--no-docs] [--verbose | --quiet]
 """
 
 from __future__ import annotations
@@ -25,6 +28,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import yaml  # noqa: E402
 
+import anonymize  # noqa: E402
+import render  # noqa: E402
+from _docs_login import DEFAULT_LOGIN_URL, DocsLogin  # noqa: E402
 from _mattermost import (  # noqa: E402
     AuthError,
     ChannelNotFoundError,
@@ -43,21 +49,25 @@ from _model import (  # noqa: E402
     Report,
     Thread,
 )
-from _util import load_dotenv  # noqa: E402
+from _util import (  # noqa: E402
+    DEFAULT_SERVER,
+    ROUTES,
+    load_dotenv,
+    mattermost_token,
+    veilige_url,
+)
 from _walletbrief import collect_walletbrief  # noqa: E402
 
 from _references import (  # noqa: E402
-    STATUS_GEEN_TOEGANG,
+    NIET_INGELOGD,
     STATUS_OK,
     DocsClient,
     ReferenceCollector,
     WebFetcher,
-    docs_cookie_instructie,
 )
 
 GENERATOR = "moza-weekly fetch.py v0.2.0"
 NL_TZ = ZoneInfo("Europe/Amsterdam")
-DEFAULT_SERVER = "https://digilab.overheid.nl/chat"
 DEFAULT_TEAM = "mijnoverheid-zakelijk"
 DEFAULT_CHANNELS = "check-in,agenda,sprint-faq,business-wallet,wie-mag-wat,berichtenservice,notificatiedienst,profielservice,mijnomgeving,digitale-assistent,regelhulpen,fbs,in-de-kamer,in-de-media,regelrecht/moza,nldd/traject-moza"
 DEFAULT_DOCS_URL = "https://docs.rijksapp.nl"
@@ -104,11 +114,28 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="Extra link (Mattermost-permalink, Docs of webpagina) om mee te nemen (herhaalbaar)",
     )
     p.add_argument(
+        "--alleen-extra",
+        nargs="+",
+        default=[],
+        metavar="URL",
+        help="Haal alleen deze links op, in een eigen bestand naast de nieuwste weekly-input",
+    )
+    p.add_argument(
         "--no-walletbrief",
         action="store_true",
         help="Neem de Walletbrief (publieke nieuwsbrief over wallets) niet mee",
     )
-    p.add_argument("--output", type=Path, default=None)
+    p.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Pad van de geanonimiseerde JSON (moet eindigen op .json)",
+    )
+    p.add_argument(
+        "--bewaar-ruw",
+        action="store_true",
+        help="Schrijf ook de YAML en het HTML-rapport. Daar staan namen in.",
+    )
     p.add_argument("--no-bots", action="store_true")
     p.add_argument(
         "--no-references",
@@ -120,6 +147,11 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Volg alleen Mattermost-verwijzingen, geen externe webpagina's",
     )
+    p.add_argument(
+        "--no-docs",
+        action="store_true",
+        help="Neem geen verslagen uit Docs mee; je hoeft dan niet in te loggen",
+    )
     p.add_argument("--force", action="store_true")
     g = p.add_mutually_exclusive_group()
     g.add_argument("--verbose", action="store_true")
@@ -130,6 +162,9 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
 def _setup_logging(verbose: bool, quiet: bool) -> None:
     level = logging.DEBUG if verbose else logging.WARNING if quiet else logging.INFO
     logging.basicConfig(level=level, format="%(levelname)s %(message)s")
+    # Hun logregels bevatten URL's en, met --verbose, ook headers.
+    for naam in ("httpx", "httpcore"):
+        logging.getLogger(naam).setLevel(logging.WARNING)
 
 
 def _build_period(date_from: str | None, date_to: str | None) -> Period:
@@ -397,24 +432,10 @@ def _collect_docs_folders(
 ) -> None:
     """Neem documenten uit Docs-mappen mee die in de periode zijn bijgewerkt."""
     if docs_client is None:
-        log.warning(
-            docs_cookie_instructie(
-                f"{len(folders)} Docs-map(pen) overgeslagen: DOCS_SESSION ontbreekt.",
-                docs_url,
-            )
-        )
+        log.info("%d Docs-map(pen) overgeslagen (--no-docs)", len(folders))
         return
     for folder in folders:
         listing = docs_client.list_children(folder)
-        if listing.status == STATUS_GEEN_TOEGANG:
-            log.warning(
-                docs_cookie_instructie(
-                    f"Docs-map {folder} niet opgehaald: de sessiecookie is verlopen "
-                    "of geeft geen toegang.",
-                    docs_url,
-                )
-            )
-            continue
         if listing.status != STATUS_OK:
             log.warning("⚠ Docs-map %s (%s): %s", folder, listing.status, listing.error)
             continue
@@ -440,7 +461,7 @@ def _collect_references(
     team: str,
     follow_external: bool,
     docs_url: str,
-    docs_session: str,
+    docs_login: DocsLogin | None,
     docs_folders: list[str] = (),
     extra_urls: list[str] = (),
     walletbrief_url: str = "",
@@ -450,7 +471,7 @@ def _collect_references(
         p.id for ch in channels for th in ch.threads for p in (th.root, *th.replies)
     }
     fetcher = WebFetcher() if follow_external else None
-    docs_client = DocsClient(docs_url, docs_session) if docs_session else None
+    docs_client = DocsClient(docs_url, docs_login) if docs_login else None
     collector = ReferenceCollector(
         client=client,
         server=server,
@@ -492,30 +513,15 @@ def _collect_references(
         log.info("%d externe links overgeslagen (--no-external)", collector.skipped_external)
 
     if collector.overgeslagen_docs:
+        log.info("%d links naar Docs overgeslagen (--no-docs)", collector.overgeslagen_docs)
+    niet_ingelogd = {r.url for r in references if r.kind == "docs" and r.note == NIET_INGELOGD}
+    if docs_client is not None and docs_client.login_mislukt:
         log.warning(
-            docs_cookie_instructie(
-                f"{collector.overgeslagen_docs} verwijzingen naar Docs overgeslagen: "
-                "DOCS_SESSION ontbreekt.",
-                docs_url,
-            )
+            "⚠ Docs is niet (helemaal) meegenomen: je was niet ingelogd. "
+            "Haal opnieuw op met --force en log dan in, of gebruik --no-docs."
         )
-    verlopen = [
-        r for r in references if r.kind == "docs" and r.status == STATUS_GEEN_TOEGANG
-    ]
-    if verlopen:
-        log.warning(
-            docs_cookie_instructie(
-                f"{len(verlopen)} Docs-verslagen niet opgehaald: de sessiecookie is "
-                "verlopen of geeft geen toegang.",
-                docs_url,
-            )
-        )
-
-    # Bij een verlopen cookie is elke losse regel dezelfde mededeling; die staat
-    # al in het blok hierboven.
-    verzwegen = {r.url for r in verlopen}
     for ref in references:
-        if ref.status != STATUS_OK and ref.url not in verzwegen:
+        if ref.status != STATUS_OK and ref.url not in niet_ingelogd:
             log.warning("⚠ %s (%s): %s", ref.url, ref.status, ref.note or "")
     if collector.pdf_urls:
         log.warning(
@@ -555,6 +561,30 @@ def _write_yaml(report: Report, output: Path, force: bool) -> None:
         )
 
 
+def _nieuwste_weekly() -> str | None:
+    """Einddatum van de nieuwste input in tmp/moza-weekly; None als die er niet is."""
+    datums = [
+        pad.name.removesuffix(".anonymized.json")
+        for pad in Path("tmp/moza-weekly").glob("????-??-??.anonymized.json")
+    ]
+    return max(datums, default=None)
+
+
+def _standaard_output(period: Period, alleen_extra: bool) -> Path:
+    basis = Path("tmp/moza-weekly") / period.end.date().isoformat()
+    if not alleen_extra:
+        return basis.with_name(f"{basis.name}.anonymized.json")
+    nr = 1
+    while (pad := basis.with_name(f"{basis.name}.extra-{nr}.anonymized.json")).exists():
+        nr += 1
+    return pad
+
+
+def _ruwe_paden(output: Path) -> tuple[Path, Path]:
+    basis = output.name.removesuffix(".json").removesuffix(".anonymized")
+    return output.with_name(f"{basis}.yaml"), output.with_name(f"{basis}.html")
+
+
 # --------------------------------------------------------------------------- main
 
 
@@ -563,27 +593,33 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv if argv is not None else sys.argv[1:])
     _setup_logging(args.verbose, args.quiet)
 
-    token = os.environ.get("MATTERMOST_TOKEN", "").strip()
-    if not token:
-        log.error(
-            "MATTERMOST_TOKEN ontbreekt. Zet hem in .env of via `op run --env-file=.env -- …`.\n"
-            "Zie scripts/moza-weekly/README.md voor instructies."
-        )
-        return EXIT_CONFIG
-
-    server = os.environ.get("MOZA_WEEKLY_SERVER_URL", DEFAULT_SERVER)
+    server = veilige_url("MOZA_WEEKLY_SERVER_URL", DEFAULT_SERVER)
+    docs_url = veilige_url("MOZA_WEEKLY_DOCS_URL", DEFAULT_DOCS_URL)
+    login_url = veilige_url("MOZA_WEEKLY_DOCS_LOGIN_URL", DEFAULT_LOGIN_URL)
     team = os.environ.get("MOZA_WEEKLY_TEAM", DEFAULT_TEAM)
 
-    if args.docs_folders:
+    if args.alleen_extra:
+        if args.channels or args.docs_folders or args.no_references:
+            log.error(
+                "--alleen-extra kan niet samen met --channel, --docs-folder of --no-references"
+            )
+            return EXIT_CONFIG
+        args.date_to = args.date_to or _nieuwste_weekly()
+
+    if args.alleen_extra:
+        docs_folders = []
+    elif args.docs_folders:
         docs_folders = args.docs_folders
     else:
         raw = os.environ.get("MOZA_WEEKLY_DOCS_FOLDERS", "")
         docs_folders = [f.strip() for f in raw.split(",") if f.strip()]
 
-    walletbrief_url = _walletbrief_url(args.no_walletbrief)
+    walletbrief_url = _walletbrief_url(args.no_walletbrief or bool(args.alleen_extra))
 
     channels: list[str]
-    if args.channels:
+    if args.alleen_extra:
+        channels = []
+    elif args.channels:
         channels = args.channels
     else:
         raw = os.environ.get("MOZA_WEEKLY_CHANNELS", DEFAULT_CHANNELS)
@@ -595,12 +631,21 @@ def main(argv: list[str] | None = None) -> int:
         log.error("%s", e)
         return EXIT_CONFIG
 
-    output: Path = args.output or (
-        Path("tmp/moza-weekly") / f"{period.end.date().isoformat()}.yaml"
-    )
-    if output.exists() and not args.force:
-        log.error("Output bestaat al: %s (gebruik --force om te overschrijven)", output)
-        return EXIT_OUTPUT_EXISTS
+    output: Path = args.output or _standaard_output(period, bool(args.alleen_extra))
+    if output.suffix != ".json":
+        log.error("--output moet eindigen op .json: %s", output)
+        return EXIT_CONFIG
+    ruw_yaml, ruw_html = _ruwe_paden(output)
+    te_schrijven = [output, ruw_yaml, ruw_html] if args.bewaar_ruw else [output]
+    for pad in te_schrijven:
+        if pad.exists() and not args.force:
+            log.error("Output bestaat al: %s (gebruik --force om te overschrijven)", pad)
+            return EXIT_OUTPUT_EXISTS
+
+    token = mattermost_token()
+    if not token:
+        log.error("MATTERMOST_TOKEN ontbreekt. Kies een van deze manieren:\n%s", ROUTES)
+        return EXIT_CONFIG
 
     log.info(
         "Periode: %s t/m %s (NL-tijd)",
@@ -662,10 +707,10 @@ def main(argv: list[str] | None = None) -> int:
                     server,
                     team,
                     follow_external=not args.no_external,
-                    docs_url=os.environ.get("MOZA_WEEKLY_DOCS_URL", DEFAULT_DOCS_URL),
-                    docs_session=os.environ.get("DOCS_SESSION", "").strip(),
+                    docs_url=docs_url,
+                    docs_login=None if args.no_docs else DocsLogin(login_url),
                     docs_folders=docs_folders,
-                    extra_urls=args.extra_urls,
+                    extra_urls=[*args.extra_urls, *args.alleen_extra],
                     walletbrief_url=walletbrief_url,
                 )
     except MattermostError as e:
@@ -681,12 +726,23 @@ def main(argv: list[str] | None = None) -> int:
         channels=fetched_channels,
         references=references,
     )
-    _write_yaml(report, output, force=args.force)
+    try:
+        anonymize.schrijf_anoniem(report.to_dict(), output)
+    except MattermostError as e:
+        log.error("Namenlijst ophalen mislukt, er is niets opgeslagen: %s", e)
+        return EXIT_NETWORK
+    if args.bewaar_ruw:
+        _write_yaml(report, ruw_yaml, force=args.force)
+        render.main([str(ruw_yaml), "--output", str(ruw_html)])
+        log.warning("⚠ Met namen, niet anoniem: %s en %s", ruw_yaml, ruw_html)
+    else:
+        for pad in (ruw_yaml, ruw_html):
+            if pad.exists():
+                log.warning("⚠ Er staat nog een ouder bestand met namen: %s", pad)
 
     stats = report.stats()
     log.info(
-        "Schreef %s (%d posts in periode, %d auteurs)",
-        output,
+        "%d posts in periode, %d auteurs",
         stats["posts_in_period"],
         stats["unique_authors"],
     )

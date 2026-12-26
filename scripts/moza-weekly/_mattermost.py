@@ -93,7 +93,7 @@ class MattermostClient:
         )
         self._user_cache: dict[str, RawUser] = {}
         self._file_cache: dict[str, RawFileInfo] = {}
-        self._channel_name_cache: dict[str, str] = {}
+        self._channel_cache: dict[str, tuple[str, str]] = {}
 
     def close(self) -> None:
         self._client.close()
@@ -227,18 +227,19 @@ class MattermostClient:
     def get_post(self, post_id: str) -> RawPost:
         return self._parse_post(self._get_json(f"/posts/{post_id}"))
 
-    def get_channel_name(self, channel_id: str) -> str:
-        """Kanaalnaam voor een channel_id; bij een fout het id zelf (nooit fataal)."""
-        if channel_id in self._channel_name_cache:
-            return self._channel_name_cache[channel_id]
+    def get_channel(self, channel_id: str) -> tuple[str, str]:
+        """Naam en type van een kanaal: O (open), P (besloten), D (direct) of
+        G (groepsgesprek). Bij een fout het id en een leeg type (nooit fataal)."""
+        if channel_id in self._channel_cache:
+            return self._channel_cache[channel_id]
         try:
             data = self._get_json(f"/channels/{channel_id}")
-            name = data.get("name") or channel_id
+            kanaal = (data.get("name") or channel_id, data.get("type") or "")
         except MattermostError as e:
-            log.warning("Kanaal-lookup faalde voor %s (%s), fallback op id", channel_id, e)
-            name = channel_id
-        self._channel_name_cache[channel_id] = name
-        return name
+            log.warning("Kanaal-lookup faalde voor %s (%s)", channel_id, e)
+            kanaal = (channel_id, "")
+        self._channel_cache[channel_id] = kanaal
+        return kanaal
 
     def get_user(self, user_id: str) -> RawUser:
         if user_id in self._user_cache:

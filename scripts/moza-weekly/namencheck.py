@@ -83,7 +83,7 @@ def _teksten(data: dict) -> list[str]:
         for p in [th["root"], *th.get("replies", [])]
     ]
     stukken += [
-        (r.get("text") or "") + "\n" + (r.get("title") or "")
+        "\n".join(r.get(k) or "" for k in ("text", "title", "description", "note"))
         for r in data.get("references", [])
     ]
     return [s for s in stukken if s and s.strip()]
@@ -145,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         for naam, aantal in uit_lijstjes.most_common():
             print(f"  {aantal:>3}  {naam}")
     print(
-        f"\nIs het echt een naam? Zet hem in {bestand} en draai anonymize.py opnieuw.\n"
+        f"\nIs het echt een naam? Zet hem in {bestand} en haal de input opnieuw op met --force.\n"
         "Staat er jargon tussen dat hier vaker opduikt, vul dan GEEN_PERSOON aan "
         "in namencheck.py."
     )

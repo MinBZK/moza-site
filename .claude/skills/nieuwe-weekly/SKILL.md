@@ -12,7 +12,7 @@ description: Gebruik bij het maken van een nieuwe MOZa Weekly, en als er later i
 3. Run: `hugo new content weekly/YYYY/YYYY-MM-DD.md`.
 4. Verzamel input (sla over als de input al gegeven is):
    - **Blijf weg van de tokens.** Lees `.env` en de sleutelhanger niet, draai `pass-cli`, `op`, `security` en `just add` niet zelf, en vraag niet om een token, cookie of wachtwoord in het gesprek.
-   - **Vraag vooraf naar de Docs-mappen**, alleen als er een `.env` is (kijk of het bestand bestaat, open het niet): laat de gebruiker nakijken welke mappen in `MOZA_WEEKLY_DOCS_FOLDERS` staan, en of er een map bij moet of af kan. Zonder `.env` of zonder die variabele neemt de pipeline geen enkele map mee.
+   - **Docs-mappen**: de vaste mappen staan in `DEFAULT_DOCS_FOLDERS` in `scripts/moza-weekly/fetch.py`. Vraag de gebruiker of er deze keer nog een map bij moet; die zet de gebruiker zelf in `MOZA_WEEKLY_DOCS_FOLDERS` in `.env`. Open `.env` niet.
    - Standaardbron is de Mattermost-pipeline (zie `scripts/moza-weekly/README.md`). Is er een `.env`, draai de pipeline dan in de map waar die staat; anders in de huidige map. Op macOS start jij het ophalen:
      ```bash
      just moza-weekly

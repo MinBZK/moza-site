@@ -103,7 +103,7 @@ Een token die je zelf met `export` zet, houdt het script niet tegen, want die zi
 
 ## Inloggen bij Docs
 
-Linkt een bericht naar Docs, of heb je Docs-mappen ingesteld, dan vraagt het script tijdens het ophalen om in te loggen. Het toont een link en een code. Open de link, vul de code zelf in en keur de toegang goed. Vul alleen een code in van een run die je zelf hebt gestart.
+Voor de vaste Docs-mappen en voor links naar Docs vraagt het script tijdens het ophalen om in te loggen. Het toont een link en een code. Open de link, vul de code zelf in en keur de toegang goed. Vul alleen een code in van een run die je zelf hebt gestart.
 
 Je hebt daar 10 minuten voor. Log je niet in, dan gaat het ophalen door zonder Docs en meldt het script dat. Wil je Docs niet meenemen, gebruik dan `--no-docs`.
 
@@ -183,7 +183,9 @@ just moza-weekly-anonymize tmp/moza-weekly/2026-05-27.yaml
 
 ### Docs-mappen en extra links
 
-Een map in Docs waarvan de documenten in de periode zijn bijgewerkt, komt mee, ook als niemand ze in Mattermost linkt. Zet de uuid's (komma-gescheiden) in `MOZA_WEEKLY_DOCS_FOLDERS`, of geef ze per run mee. Je logt hiervoor in bij Docs.
+Een map in Docs waarvan de documenten in de periode zijn bijgewerkt, komt mee, ook als niemand ze in Mattermost linkt. De vaste mappen staan in `DEFAULT_DOCS_FOLDERS` in `fetch.py`. Je hebt er zelf leesrechten in Docs voor nodig; zonder die rechten krijg je een waarschuwing en gaat het script door. Wil je zelf nog andere mappen meenemen, zet de uuid's dan (komma-gescheiden) in `MOZA_WEEKLY_DOCS_FOLDERS`; ze komen boven op de vaste mappen.
+
+Met `--docs-folder` neem je in één run alleen de map mee die je opgeeft:
 
 ```bash
 just moza-weekly --docs-folder 00000000-0000-0000-0000-000000000000

@@ -71,6 +71,7 @@ NL_TZ = ZoneInfo("Europe/Amsterdam")
 DEFAULT_TEAM = "mijnoverheid-zakelijk"
 DEFAULT_CHANNELS = "check-in,agenda,sprint-faq,business-wallet,wie-mag-wat,berichtenservice,notificatiedienst,profielservice,mijnomgeving,digitale-assistent,regelhulpen,fbs,in-de-kamer,in-de-media,regelrecht/moza,nldd/traject-moza"
 DEFAULT_DOCS_URL = "https://docs.rijksapp.nl"
+DEFAULT_DOCS_FOLDERS = ("0ade01c4-e8cd-48fe-a58e-423c22ace232",)
 DEFAULT_WALLETBRIEF_URL = "https://mcdrizzle-prod.github.io/Nieuwsbrief/"
 
 # Exit-codes
@@ -103,7 +104,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         default=None,
         dest="docs_folders",
         metavar="UUID",
-        help="Docs-map waarvan de documenten uit de periode worden meegenomen (herhaalbaar)",
+        help="Neem alleen deze Docs-map mee, in plaats van de vaste mappen (herhaalbaar)",
     )
     p.add_argument(
         "--extra-url",
@@ -561,6 +562,11 @@ def _write_yaml(report: Report, output: Path, force: bool) -> None:
         )
 
 
+def _vaste_docs_mappen() -> list[str]:
+    extra = os.environ.get("MOZA_WEEKLY_DOCS_FOLDERS", "").split(",")
+    return list(dict.fromkeys([*DEFAULT_DOCS_FOLDERS, *(f.strip() for f in extra if f.strip())]))
+
+
 def _nieuwste_weekly() -> str | None:
     """Einddatum van de nieuwste input in tmp/moza-weekly; None als die er niet is."""
     datums = [
@@ -611,8 +617,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.docs_folders:
         docs_folders = args.docs_folders
     else:
-        raw = os.environ.get("MOZA_WEEKLY_DOCS_FOLDERS", "")
-        docs_folders = [f.strip() for f in raw.split(",") if f.strip()]
+        docs_folders = _vaste_docs_mappen()
 
     walletbrief_url = _walletbrief_url(args.no_walletbrief or bool(args.alleen_extra))
 

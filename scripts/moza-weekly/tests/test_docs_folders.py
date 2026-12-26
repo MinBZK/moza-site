@@ -15,6 +15,7 @@ from _references import (
     DocsResult,
     ReferenceCollector,
 )
+import fetch
 from fetch import NL_TZ, _bijgewerkt_in_periode, _collect_docs_folders
 
 DOCS = "https://docs.rijksapp.nl"
@@ -197,3 +198,11 @@ def test_extra_url_van_bestaande_referentie_krijgt_geen_bron():
     ref = c.resolve_extra(f"{DOCS}/docs/{UUID_A}", "extra")
     assert ref.bron is None
     assert len(c.references) == 1
+
+
+def test_mappen_uit_env_komen_bovenop_de_vaste(monkeypatch):
+    vast = list(fetch.DEFAULT_DOCS_FOLDERS)
+    monkeypatch.delenv("MOZA_WEEKLY_DOCS_FOLDERS", raising=False)
+    assert fetch._vaste_docs_mappen() == vast
+    monkeypatch.setenv("MOZA_WEEKLY_DOCS_FOLDERS", f" {MAP}, ,{vast[0]}")
+    assert fetch._vaste_docs_mappen() == [*vast, MAP]

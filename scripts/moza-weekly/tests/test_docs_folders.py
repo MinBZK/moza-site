@@ -200,9 +200,15 @@ def test_extra_url_van_bestaande_referentie_krijgt_geen_bron():
     assert len(c.references) == 1
 
 
-def test_mappen_uit_env_komen_bovenop_de_vaste(monkeypatch):
-    vast = list(fetch.DEFAULT_DOCS_FOLDERS)
-    monkeypatch.delenv("MOZA_WEEKLY_DOCS_FOLDERS", raising=False)
-    assert fetch._vaste_docs_mappen() == vast
-    monkeypatch.setenv("MOZA_WEEKLY_DOCS_FOLDERS", f" {MAP}, ,{vast[0]}")
-    assert fetch._vaste_docs_mappen() == [*vast, MAP]
+@pytest.mark.parametrize(
+    ("vast", "naam"),
+    [
+        (fetch.DEFAULT_DOCS_FOLDERS, "MOZA_WEEKLY_DOCS_FOLDERS"),
+        (fetch.DEFAULT_CHANNELS, "MOZA_WEEKLY_CHANNELS"),
+    ],
+)
+def test_env_komt_bovenop_de_vaste_waarden(monkeypatch, vast, naam):
+    monkeypatch.delenv(naam, raising=False)
+    assert fetch._met_extra(vast, naam) == list(vast)
+    monkeypatch.setenv(naam, f" extra, ,{vast[0]}")
+    assert fetch._met_extra(vast, naam) == [*vast, "extra"]

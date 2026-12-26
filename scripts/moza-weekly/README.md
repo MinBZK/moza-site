@@ -122,7 +122,7 @@ Output landt in `tmp/moza-weekly/<einde-datum>.anonymized.json`. Verkort schema:
 | Default | Wat |
 |---|---|
 | Periode | Vandaag - 6 dagen t/m vandaag (7 kalenderdagen) |
-| Kanalen | uit `MOZA_WEEKLY_CHANNELS` env (of CLI `--channel`) |
+| Kanalen | de vaste kanalen uit `DEFAULT_CHANNELS` in `fetch.py`, plus `MOZA_WEEKLY_CHANNELS`; met `--channel` alleen de kanalen die je opgeeft |
 | Output | `tmp/moza-weekly/<einde-datum>.anonymized.json` |
 
 ### Periode overschrijven
@@ -343,7 +343,7 @@ In het HTML-rapport wordt een buiten-periode root visueel gedimd met een banner 
 
 **`401 Unauthorized`** — token verlopen of ingetrokken. Vernieuw via Mattermost-UI.
 
-**`403 Forbidden op …`** — je account heeft geen leesrechten op dat kanaal. Vraag toegang, of haal kanaal uit `MOZA_WEEKLY_CHANNELS`.
+**`403 Forbidden op …`** — je account heeft geen leesrechten op dat kanaal. Vraag toegang. De andere kanalen worden wel opgehaald.
 
 **`Team 'mijnoverheid-zakelijk' niet gevonden`** — andere team-slug? Check de URL in Mattermost (`/<team>/channels/...`).
 

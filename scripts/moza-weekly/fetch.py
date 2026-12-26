@@ -69,7 +69,24 @@ from _references import (  # noqa: E402
 GENERATOR = "moza-weekly fetch.py v0.2.0"
 NL_TZ = ZoneInfo("Europe/Amsterdam")
 DEFAULT_TEAM = "mijnoverheid-zakelijk"
-DEFAULT_CHANNELS = "check-in,agenda,sprint-faq,business-wallet,wie-mag-wat,berichtenservice,notificatiedienst,profielservice,mijnomgeving,digitale-assistent,regelhulpen,fbs,in-de-kamer,in-de-media,regelrecht/moza,nldd/traject-moza"
+DEFAULT_CHANNELS = (
+    "check-in",
+    "agenda",
+    "sprint-faq",
+    "business-wallet",
+    "wie-mag-wat",
+    "berichtenservice",
+    "notificatiedienst",
+    "profielservice",
+    "mijnomgeving",
+    "digitale-assistent",
+    "regelhulpen",
+    "fbs",
+    "in-de-kamer",
+    "in-de-media",
+    "regelrecht/moza",
+    "nldd/traject-moza",
+)
 DEFAULT_DOCS_URL = "https://docs.rijksapp.nl"
 DEFAULT_DOCS_FOLDERS = ("0ade01c4-e8cd-48fe-a58e-423c22ace232",)
 DEFAULT_WALLETBRIEF_URL = "https://mcdrizzle-prod.github.io/Nieuwsbrief/"
@@ -97,7 +114,13 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="YYYY-MM-DD (default: 6 dagen terug; periode van 7 dagen incl. vandaag)",
     )
     p.add_argument("--to", dest="date_to", help="YYYY-MM-DD (default: vandaag)")
-    p.add_argument("--channel", action="append", default=None, dest="channels")
+    p.add_argument(
+        "--channel",
+        action="append",
+        default=None,
+        dest="channels",
+        help="Haal alleen dit kanaal op, in plaats van de vaste kanalen (herhaalbaar)",
+    )
     p.add_argument(
         "--docs-folder",
         action="append",
@@ -562,9 +585,14 @@ def _write_yaml(report: Report, output: Path, force: bool) -> None:
         )
 
 
-def _vaste_docs_mappen() -> list[str]:
-    extra = os.environ.get("MOZA_WEEKLY_DOCS_FOLDERS", "").split(",")
-    return list(dict.fromkeys([*DEFAULT_DOCS_FOLDERS, *(f.strip() for f in extra if f.strip())]))
+def _mislukt_kanaal(server: str, team: str, naam: str, fout: Exception) -> Channel:
+    return Channel(name=naam, id="", url=_channel_url(server, team, naam), error=str(fout))
+
+
+def _met_extra(vast: tuple[str, ...], naam: str) -> list[str]:
+    """De vaste waarden, aangevuld met de komma-gescheiden waarden uit de omgeving."""
+    extra = os.environ.get(naam, "").split(",")
+    return list(dict.fromkeys([*vast, *(e.strip() for e in extra if e.strip())]))
 
 
 def _nieuwste_weekly() -> str | None:
@@ -617,7 +645,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.docs_folders:
         docs_folders = args.docs_folders
     else:
-        docs_folders = _vaste_docs_mappen()
+        docs_folders = _met_extra(DEFAULT_DOCS_FOLDERS, "MOZA_WEEKLY_DOCS_FOLDERS")
 
     walletbrief_url = _walletbrief_url(args.no_walletbrief or bool(args.alleen_extra))
 
@@ -627,8 +655,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.channels:
         channels = args.channels
     else:
-        raw = os.environ.get("MOZA_WEEKLY_CHANNELS", DEFAULT_CHANNELS)
-        channels = [c.strip() for c in raw.split(",") if c.strip()]
+        channels = _met_extra(DEFAULT_CHANNELS, "MOZA_WEEKLY_CHANNELS")
 
     try:
         period = _build_period(args.date_from, args.date_to)
@@ -670,12 +697,14 @@ def main(argv: list[str] | None = None) -> int:
                 if ch_team not in team_ids:
                     try:
                         team_ids[ch_team] = client.get_team_id(ch_team)
-                    except TeamNotFoundError as e:
-                        log.error("%s", e)
-                        return EXIT_TEAM_NOT_FOUND
-                    except AuthError as e:
-                        log.error("%s", e)
-                        return EXIT_AUTH
+                    except (TeamNotFoundError, AuthError) as e:
+                        if ch_team == team:
+                            log.error("%s", e)
+                            return EXIT_AUTH if isinstance(e, AuthError) else EXIT_TEAM_NOT_FOUND
+                        log.error("✗ %s: %s", spec, e)
+                        fetched_channels.append(_mislukt_kanaal(server, ch_team, ch_name, e))
+                        exit_code = EXIT_PARTIAL
+                        continue
                 try:
                     ch = _fetch_channel(
                         client,
@@ -688,14 +717,7 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 except AuthError as e:
                     log.error("✗ %s: %s", spec, e)
-                    fetched_channels.append(
-                        Channel(
-                            name=ch_name,
-                            id="",
-                            url=_channel_url(server, ch_team, ch_name),
-                            error=str(e),
-                        )
-                    )
+                    fetched_channels.append(_mislukt_kanaal(server, ch_team, ch_name, e))
                     exit_code = EXIT_PARTIAL
                 else:
                     if ch.error:

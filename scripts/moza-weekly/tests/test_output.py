@@ -178,3 +178,18 @@ def test_alleen_extra_met_andere_bron_stopt(werkmap, monkeypatch, rest):
     monkeypatch.setattr(fetch, "mattermost_token", lambda: pytest.fail("venster"))
     assert fetch.main([*EXTRA, *rest]) == fetch.EXIT_CONFIG
     assert _bestanden(werkmap) == []
+
+
+@pytest.mark.parametrize("fout", [fetch.AuthError("403"), fetch.TeamNotFoundError("weg")])
+def test_kanaal_uit_ontoegankelijk_team_stopt_de_rest_niet(werkmap, monkeypatch, fout):
+    echt = fetch.MattermostClient.get_team_id
+
+    def get_team_id(self, team):
+        if team == "ander":
+            raise fout
+        return echt(self, team)
+
+    monkeypatch.setattr(fetch.MattermostClient, "get_team_id", get_team_id)
+    assert fetch.main([*BASIS, "--channel", "ander/dicht"]) == fetch.EXIT_PARTIAL
+    data = json.loads((werkmap / JSON).read_text(encoding="utf-8"))
+    assert [(c["name"], "error" in c) for c in data["channels"]] == [("test", False), ("dicht", True)]

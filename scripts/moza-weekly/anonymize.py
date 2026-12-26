@@ -37,6 +37,8 @@ from _util import MENTION_RE, load_dotenv, load_yaml  # noqa: E402
 
 NL_TZ = ZoneInfo("Europe/Amsterdam")
 EXIT_OK = 0
+EXIT_CONFIG = 2
+EXIT_NETWORK = 6
 EXIT_YAML = 8
 
 log = logging.getLogger("moza-weekly.anonymize")
@@ -350,16 +352,12 @@ def _namen_uit_mattermost(server: str) -> list[tuple[str, str]]:
     """
     token = os.environ.get("MATTERMOST_TOKEN", "").strip()
     if not token:
-        log.warning("Geen MATTERMOST_TOKEN: naamredactie beperkt zich tot de auteurs")
         return []
-    try:
-        with MattermostClient(server, token) as client:
-            namen = [(u.first_name, u.last_name) for u in client.iter_people()]
-    except MattermostError as e:
-        log.warning("Namen ophalen faalde (%s); redactie beperkt zich tot de auteurs", e)
-        return []
+    with MattermostClient(server, token) as client:
+        personen = list(client.iter_people())
+    namen = [(u.first_name, u.last_name) for u in personen]
     log.info("Naamredactie: %d personen van de Mattermost-server", len(namen))
-    return namen
+    return namen + [(u.username, "") for u in personen if _HANDLE_RE.search(u.username)]
 
 
 def _namen_uit_bestand() -> list[str]:
@@ -433,9 +431,19 @@ def main(argv: list[str] | None = None) -> int:
         log.error("%s", e)
         return EXIT_YAML
 
-    anonymized = _build_anonymized(data)
+    if not os.environ.get("MATTERMOST_TOKEN", "").strip():
+        log.error("MATTERMOST_TOKEN is nodig om de namenlijst op te halen.")
+        return EXIT_CONFIG
+    try:
+        schrijf_anoniem(data, args.output or args.input.with_suffix(".anonymized.json"))
+    except MattermostError as e:
+        log.error("Namenlijst ophalen mislukt, er is niets opgeslagen: %s", e)
+        return EXIT_NETWORK
+    return EXIT_OK
 
-    output: Path = args.output or args.input.with_suffix(".anonymized.json")
+
+def schrijf_anoniem(data: dict[str, Any], output: Path) -> None:
+    anonymized = _build_anonymized(data)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         json.dumps(anonymized, indent=2, ensure_ascii=False) + "\n",
@@ -449,7 +457,6 @@ def main(argv: list[str] | None = None) -> int:
         counts["humans"],
         counts["bots"],
     )
-    return EXIT_OK
 
 
 if __name__ == "__main__":

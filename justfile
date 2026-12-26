@@ -158,22 +158,17 @@ pre-commit:
 clean:
     just wis public static/images/render .cache tmp/public
 
-# Haal Mattermost-input op voor MOZa Weekly, schrijf geanonimiseerde JSON voor
-# LLM-input, en render HTML-rapport. Vereist MATTERMOST_TOKEN in env;
-# zie scripts/moza-weekly/README.md.
+# Haal Mattermost-input op voor MOZa Weekly en schrijf alleen de geanonimiseerde
+# JSON. Met --bewaar-ruw ook de YAML en het HTML-rapport, met namen. Vereist
+# MATTERMOST_TOKEN in env; zie scripts/moza-weekly/README.md.
 moza-weekly *FLAGS:
-    #!/usr/bin/env bash
-    set -euo pipefail
     uv run --project scripts/moza-weekly scripts/moza-weekly/fetch.py {{FLAGS}}
-    YAML=tmp/moza-weekly/$(date +%Y-%m-%d).yaml
-    uv run --project scripts/moza-weekly scripts/moza-weekly/anonymize.py "$YAML"
-    uv run --project scripts/moza-weekly scripts/moza-weekly/render.py "$YAML"
 
-# Alleen HTML opnieuw renderen (na handmatige YAML-bewerking)
+# Alleen HTML opnieuw renderen (na --bewaar-ruw en een YAML-bewerking)
 moza-weekly-render YAML:
     uv run --project scripts/moza-weekly scripts/moza-weekly/render.py {{YAML}}
 
-# Alleen geanonimiseerde JSON regenereren (na handmatige YAML-bewerking)
+# Alleen geanonimiseerde JSON regenereren (na --bewaar-ruw en een YAML-bewerking)
 moza-weekly-anonymize YAML:
     uv run --project scripts/moza-weekly scripts/moza-weekly/anonymize.py {{YAML}}
 

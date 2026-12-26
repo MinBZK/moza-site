@@ -145,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         for naam, aantal in uit_lijstjes.most_common():
             print(f"  {aantal:>3}  {naam}")
     print(
-        f"\nIs het echt een naam? Zet hem in {bestand} en draai anonymize.py opnieuw.\n"
+        f"\nIs het echt een naam? Zet hem in {bestand} en haal de input opnieuw op met --force.\n"
         "Staat er jargon tussen dat hier vaker opduikt, vul dan GEEN_PERSOON aan "
         "in namencheck.py."
     )

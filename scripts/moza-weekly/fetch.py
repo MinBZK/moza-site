@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Haal Mattermost-input op voor de MOZa Weekly en schrijf een YAML-bestand.
+"""Haal Mattermost-input op voor de MOZa Weekly en schrijf een geanonimiseerde JSON.
+
+De versie met namen blijft in het geheugen, tenzij je --bewaar-ruw meegeeft.
 
 Usage:
     uv run --project scripts/moza-weekly scripts/moza-weekly/fetch.py
         [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--channel NAME ...]
         [--docs-folder UUID ...] [--extra-url URL ...]
-        [--output PATH] [--no-bots] [--force]
+        [--output PATH] [--no-bots] [--force] [--bewaar-ruw]
         [--no-references | --no-external] [--verbose | --quiet]
 """
 
@@ -25,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import yaml  # noqa: E402
 
+import anonymize  # noqa: E402
+import render  # noqa: E402
 from _mattermost import (  # noqa: E402
     AuthError,
     ChannelNotFoundError,
@@ -108,7 +112,17 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Neem de Walletbrief (publieke nieuwsbrief over wallets) niet mee",
     )
-    p.add_argument("--output", type=Path, default=None)
+    p.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Pad van de geanonimiseerde JSON (moet eindigen op .json)",
+    )
+    p.add_argument(
+        "--bewaar-ruw",
+        action="store_true",
+        help="Schrijf ook de YAML en het HTML-rapport. Daar staan namen in.",
+    )
     p.add_argument("--no-bots", action="store_true")
     p.add_argument(
         "--no-references",
@@ -555,6 +569,11 @@ def _write_yaml(report: Report, output: Path, force: bool) -> None:
         )
 
 
+def _ruwe_paden(output: Path) -> tuple[Path, Path]:
+    basis = output.name.removesuffix(".json").removesuffix(".anonymized")
+    return output.with_name(f"{basis}.yaml"), output.with_name(f"{basis}.html")
+
+
 # --------------------------------------------------------------------------- main
 
 
@@ -596,11 +615,17 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_CONFIG
 
     output: Path = args.output or (
-        Path("tmp/moza-weekly") / f"{period.end.date().isoformat()}.yaml"
+        Path("tmp/moza-weekly") / f"{period.end.date().isoformat()}.anonymized.json"
     )
-    if output.exists() and not args.force:
-        log.error("Output bestaat al: %s (gebruik --force om te overschrijven)", output)
-        return EXIT_OUTPUT_EXISTS
+    if output.suffix != ".json":
+        log.error("--output moet eindigen op .json: %s", output)
+        return EXIT_CONFIG
+    ruw_yaml, ruw_html = _ruwe_paden(output)
+    te_schrijven = [output, ruw_yaml, ruw_html] if args.bewaar_ruw else [output]
+    for pad in te_schrijven:
+        if pad.exists() and not args.force:
+            log.error("Output bestaat al: %s (gebruik --force om te overschrijven)", pad)
+            return EXIT_OUTPUT_EXISTS
 
     log.info(
         "Periode: %s t/m %s (NL-tijd)",
@@ -681,12 +706,23 @@ def main(argv: list[str] | None = None) -> int:
         channels=fetched_channels,
         references=references,
     )
-    _write_yaml(report, output, force=args.force)
+    try:
+        anonymize.schrijf_anoniem(report.to_dict(), output)
+    except MattermostError as e:
+        log.error("Namenlijst ophalen mislukt, er is niets opgeslagen: %s", e)
+        return EXIT_NETWORK
+    if args.bewaar_ruw:
+        _write_yaml(report, ruw_yaml, force=args.force)
+        render.main([str(ruw_yaml), "--output", str(ruw_html)])
+        log.warning("⚠ Met namen, niet anoniem: %s en %s", ruw_yaml, ruw_html)
+    else:
+        for pad in (ruw_yaml, ruw_html):
+            if pad.exists():
+                log.warning("⚠ Er staat nog een ouder bestand met namen: %s", pad)
 
     stats = report.stats()
     log.info(
-        "Schreef %s (%d posts in periode, %d auteurs)",
-        output,
+        "%d posts in periode, %d auteurs",
         stats["posts_in_period"],
         stats["unique_authors"],
     )

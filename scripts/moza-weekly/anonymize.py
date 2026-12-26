@@ -150,7 +150,8 @@ def _build_name_redactor(
     fragments: dict[str, bool] = {}
 
     def _voeg_toe(naam: str, ongevoelig: bool) -> None:
-        fragment = _naam_patroon(naam)
+        # In URL's en gebruikersnamen staat een streepje of punt in plaats van een spatie.
+        fragment = r"[\s._-]+".join(_naam_patroon(deel) for deel in naam.split())
         fragments[fragment] = fragments.get(fragment, False) or ongevoelig
 
     def _persoon(voornaam: str, achternaam: str) -> None:
@@ -163,7 +164,9 @@ def _build_name_redactor(
             if len(deel) >= _MIN_FIRSTNAME_LEN and deel.lower() not in _GEWONE_WOORDEN:
                 _voeg_toe(deel, ongevoelig)
 
-    for info in authors.values():
+    for username, info in authors.items():
+        if _HANDLE_RE.search(username):
+            _voeg_toe(username, True)
         # Een display_name is "Voornaam Achternaam"; het eerste woord is de voornaam.
         voornaam, _, achternaam = info["display_name"].strip().partition(" ")
         _persoon(voornaam, achternaam)
@@ -228,10 +231,30 @@ def _redact_names(text: str, name_re: "re.Pattern[str]") -> str:
     return "".join(delen)
 
 
+# "git@github.com:org/repo" is geen e-mailadres.
+_EMAIL_RE = re.compile(r"(?<![\w.+-])(?!git@)[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# Nederlandse nummers. Datums ("06-12-2026 10:00") mogen niet matchen.
+_TELEFOON_RE = re.compile(
+    r"(?<![\w/=.+-])(?:"
+    r"(?:\+31|0031)(?:[ -]?\(0\))?(?:[ -]?\d){9}"
+    r"|06(?:[ -]?\d{8}|(?:[ -]\d{2}){4})"
+    r"|0\d{1,3}[ -]\d{6,8}"
+    r"|0\d{9}"
+    r")(?!\d)"
+)
+# Een gebruikersnaam zonder teken of cijfer ("agenda") kan een gewoon woord zijn.
+_HANDLE_RE = re.compile(r"[\d._-]")
+
+
 def _redact_message(message: str, name_re: "re.Pattern[str] | None") -> str:
     if not message:
         return message
-    redacted = MENTION_RE.sub("[@collega]", message)
+    # Het gebruikersdeel van een URL lijkt op een e-mailadres; dat doet _redact_names.
+    delen = _URL_AUTHORITY_RE.split(message)
+    delen[::2] = [_EMAIL_RE.sub("[e-mail]", deel) for deel in delen[::2]]
+    redacted = "".join(delen)
+    redacted = _TELEFOON_RE.sub("[telefoon]", redacted)
+    redacted = MENTION_RE.sub("[@collega]", redacted)
     redacted = _GITHUB_ATTRIBUTIE_RE.sub("by [collega] ·", redacted)
     if name_re is not None:
         redacted = _redact_names(redacted, name_re)
@@ -255,7 +278,10 @@ def _anonymize_post(
         "in_scope": post.get("in_scope", True),
         "context_only": post.get("context_only", False),
         "edited": post.get("edited", False),
-        "attachments": post.get("attachments", []),
+        "attachments": [
+            {**a, "filename": f"bijlage{Path(a.get('filename', '')).suffix}"}
+            for a in post.get("attachments", [])
+        ],
         "message": _redact_message(post.get("message", ""), name_re),
         "references": post.get("references", []),
     }
@@ -275,9 +301,9 @@ def _anonymize_channels(
             "threads": [],
         }
         if "error" in ch:
-            anon_ch["error"] = ch["error"]
+            anon_ch["error"] = _redact_message(ch["error"], name_re)
         if "note" in ch:
-            anon_ch["note"] = ch["note"]
+            anon_ch["note"] = _redact_message(ch["note"], name_re)
         for th in ch.get("threads", []):
             anon_ch["threads"].append(
                 {
@@ -301,12 +327,12 @@ def _anonymize_references(
     out: list[dict[str, Any]] = []
     for ref in references:
         anon: dict[str, Any] = {
-            k: ref[k] for k in ("id", "kind", "url", "status", "bron") if k in ref
+            k: ref[k] for k in ("id", "kind", "status", "bron") if k in ref
         }
-        for key in ("site", "content_type", "channel", "note", "truncated"):
+        for key in ("site", "content_type", "channel", "truncated"):
             if key in ref:
                 anon[key] = ref[key]
-        for key in ("title", "description", "text"):
+        for key in ("url", "note", "title", "description", "text"):
             if key in ref:
                 anon[key] = _redact_message(ref[key], name_re)
         if "posts" in ref:

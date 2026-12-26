@@ -83,7 +83,7 @@ def _teksten(data: dict) -> list[str]:
         for p in [th["root"], *th.get("replies", [])]
     ]
     stukken += [
-        (r.get("text") or "") + "\n" + (r.get("title") or "")
+        "\n".join(r.get(k) or "" for k in ("text", "title", "description", "note"))
         for r in data.get("references", [])
     ]
     return [s for s in stukken if s and s.strip()]

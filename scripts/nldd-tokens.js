@@ -5,7 +5,8 @@
  *
  * Neemt de kleurschalen en de typografieschaal (font-size, line-height)
  * over die de site gebruikt en voegt een eigen
- * neutral-schaal toe: dezelfde lichtheid en tint als NLDD's coolgray,
+ * neutral-schaal toe: dezelfde lichtheid en tint als het grijs van NLDD's
+ * standaardthema (lintblauw-neutral),
  * maar met meer verzadiging aan de donkere kant, zodat de donkere
  * achtergrond blauw blijft in plaats van grijs.
  *
@@ -13,31 +14,33 @@
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(import.meta.dirname, "..");
-// De schalen staan in colors.generated.css, naast het geëxporteerde variables.css
-const VARIABLES = fileURLToPath(import.meta.resolve("@nldd/design-system/styles/variables"));
-const PALETTES = join(dirname(VARIABLES), "colors.generated.css");
+// theme-base bevat de typografie en de huisstijlkleuren; de schalen hebben een eigen export
+const VARIABLES = fileURLToPath(import.meta.resolve("@nldd/design-system/styles/theme-base"));
+const PALETTES = ["accent", "neutral"].map((name) =>
+  fileURLToPath(import.meta.resolve(`@nldd/design-system/styles/colors/${name}`)),
+);
 const OUTPUT = join(ROOT, "assets", "css", "nldd-primitives.css");
 
 // Schalen die één op één worden overgenomen
-const SCALES = ["coolgray", "lintblauw", "oranje", "groen", "rood", "violet", "donkergeel"];
+const SCALES = ["lintblauw-neutral", "lintblauw", "oranje", "groen", "rood", "violet", "donkergeel"];
 
-// Functionele aliassen, zelfde koppeling als in NLDD's variables.css
+// Functionele aliassen, zelfde koppeling als in NLDD's theme-base.css
 const ALIASES = { accent: "lintblauw", success: "groen", warning: "oranje", critical: "rood", mark: "donkergeel" };
 
-// Neutral: coolgray met minimaal deze chroma zodra de lichtheid onder
-// de grens zit. Boven de grens blijft coolgray ongewijzigd, zodat
+// Neutral: lintblauw-neutral met minimaal deze chroma zodra de lichtheid onder
+// de grens zit. Boven de grens blijft die schaal ongewijzigd, zodat
 // papierwit en lichte tekst neutraal blijven.
-const NEUTRAL_BASE = "coolgray";
+const NEUTRAL_BASE = "lintblauw-neutral";
 const NEUTRAL_MIN_CHROMA = 0.042;
 const NEUTRAL_LIGHTNESS_LIMIT = 0.56;
 
 function parsePalettes(css) {
   const scales = {};
-  const re = /--primitives-color-([a-z]+)-(\d+):\s*([^;]+);/g;
+  const re = /--primitives-color-([a-z-]+)-(\d+):\s*([^;]+);/g;
   for (const [, scale, step, value] of css.matchAll(re)) {
     (scales[scale] ??= {})[Number(step)] = value.trim();
   }
@@ -85,7 +88,7 @@ function buildCSS(scales, references = {}, typography = []) {
   lines.push("");
   for (const scale of SCALES) {
     const steps = scales[scale];
-    if (!steps) throw new Error(`Schaal "${scale}" niet gevonden in ${PALETTES}`);
+    if (!steps) throw new Error(`Schaal "${scale}" niet gevonden in ${PALETTES.join(" of ")}`);
     lines.push(`  /* ${scale} */`);
     for (const step of Object.keys(steps).map(Number).sort((a, b) => a - b)) {
       lines.push(`  --primitives-color-${scale}-${step}: ${steps[step]};`);
@@ -116,7 +119,7 @@ function buildCSS(scales, references = {}, typography = []) {
 // Pad -> inhoud, zodat de test kan vergelijken zonder te schrijven
 function generate() {
   const variables = readFileSync(VARIABLES, "utf-8");
-  const scales = parsePalettes(readFileSync(PALETTES, "utf-8"));
+  const scales = parsePalettes(PALETTES.map((path) => readFileSync(path, "utf-8")).join("\n"));
   return { [OUTPUT]: buildCSS(scales, parseReferences(variables), parseTypography(variables)) };
 }
 

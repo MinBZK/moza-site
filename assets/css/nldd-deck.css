@@ -4,7 +4,7 @@
 :root {
   /* De presentatie ziet er altijd hetzelfde uit, ook in dark mode */
   color-scheme: light;
-  --ink: var(--primitives-color-coolgray-0);
+  --ink: var(--primitives-color-neutral-0);
   --ink-85: color-mix(in srgb, var(--ink) 85%, transparent);
   --ink-72: color-mix(in srgb, var(--ink) 72%, transparent);
   /* Onder 65% haalt tekst de contrasteis niet op het lichtste deel van het

@@ -3,7 +3,6 @@
 
 :root {
   /* exacte huisstijlkleuren, niet themagevoelig */
-  --primitives-color-reference-coolgray: #64748b;
   --primitives-color-reference-lintblauw: #154273;
   --primitives-color-reference-violet: #a90061;
   --primitives-color-reference-rood: #d52b1e;
@@ -11,32 +10,32 @@
   --primitives-color-reference-donkergeel: #ffb612;
   --primitives-color-reference-groen: #39870c;
 
-  /* coolgray */
-  --primitives-color-coolgray-0: light-dark(oklch(1.000 0.000 0.0), oklch(0.000 0.000 0.0));
-  --primitives-color-coolgray-25: light-dark(oklch(0.974 0.004 257.4), oklch(0.158 0.009 257.4));
-  --primitives-color-coolgray-50: light-dark(oklch(0.947 0.007 257.4), oklch(0.201 0.011 257.4));
-  --primitives-color-coolgray-75: light-dark(oklch(0.923 0.009 257.4), oklch(0.234 0.013 257.4));
-  --primitives-color-coolgray-100: light-dark(oklch(0.898 0.011 257.4), oklch(0.261 0.015 257.4));
-  --primitives-color-coolgray-150: light-dark(oklch(0.850 0.015 257.4), oklch(0.307 0.018 257.4));
-  --primitives-color-coolgray-200: light-dark(oklch(0.804 0.019 257.4), oklch(0.348 0.020 257.4));
-  --primitives-color-coolgray-250: light-dark(oklch(0.762 0.023 257.4), oklch(0.385 0.023 257.4));
-  --primitives-color-coolgray-300: light-dark(oklch(0.719 0.026 257.4), oklch(0.421 0.026 257.4));
-  --primitives-color-coolgray-350: light-dark(oklch(0.678 0.030 257.4), oklch(0.457 0.029 257.4));
-  --primitives-color-coolgray-400: light-dark(oklch(0.639 0.033 257.4), oklch(0.491 0.032 257.4));
-  --primitives-color-coolgray-450: light-dark(oklch(0.600 0.037 257.4), oklch(0.529 0.036 257.4));
-  --primitives-color-coolgray-500: light-dark(oklch(0.563 0.040 257.4), oklch(0.563 0.040 257.4));
-  --primitives-color-coolgray-550: light-dark(oklch(0.529 0.036 257.4), oklch(0.600 0.037 257.4));
-  --primitives-color-coolgray-600: light-dark(oklch(0.491 0.032 257.4), oklch(0.639 0.033 257.4));
-  --primitives-color-coolgray-650: light-dark(oklch(0.457 0.029 257.4), oklch(0.678 0.030 257.4));
-  --primitives-color-coolgray-700: light-dark(oklch(0.421 0.026 257.4), oklch(0.719 0.026 257.4));
-  --primitives-color-coolgray-750: light-dark(oklch(0.385 0.023 257.4), oklch(0.762 0.023 257.4));
-  --primitives-color-coolgray-800: light-dark(oklch(0.348 0.020 257.4), oklch(0.804 0.019 257.4));
-  --primitives-color-coolgray-850: light-dark(oklch(0.307 0.018 257.4), oklch(0.850 0.015 257.4));
-  --primitives-color-coolgray-900: light-dark(oklch(0.261 0.015 257.4), oklch(0.898 0.011 257.4));
-  --primitives-color-coolgray-925: light-dark(oklch(0.234 0.013 257.4), oklch(0.923 0.009 257.4));
-  --primitives-color-coolgray-950: light-dark(oklch(0.201 0.011 257.4), oklch(0.947 0.007 257.4));
-  --primitives-color-coolgray-975: light-dark(oklch(0.158 0.009 257.4), oklch(0.974 0.004 257.4));
-  --primitives-color-coolgray-1000: light-dark(oklch(0.000 0.000 0.0), oklch(1.000 0.000 0.0));
+  /* lintblauw-neutral */
+  --primitives-color-lintblauw-neutral-0: light-dark(oklch(1.000 0.000 0.0), oklch(0.000 0.000 0.0));
+  --primitives-color-lintblauw-neutral-25: light-dark(oklch(0.974 0.004 257.4), oklch(0.158 0.009 257.4));
+  --primitives-color-lintblauw-neutral-50: light-dark(oklch(0.947 0.007 257.4), oklch(0.201 0.011 257.4));
+  --primitives-color-lintblauw-neutral-75: light-dark(oklch(0.923 0.009 257.4), oklch(0.234 0.013 257.4));
+  --primitives-color-lintblauw-neutral-100: light-dark(oklch(0.898 0.011 257.4), oklch(0.261 0.015 257.4));
+  --primitives-color-lintblauw-neutral-150: light-dark(oklch(0.850 0.015 257.4), oklch(0.307 0.018 257.4));
+  --primitives-color-lintblauw-neutral-200: light-dark(oklch(0.804 0.019 257.4), oklch(0.348 0.020 257.4));
+  --primitives-color-lintblauw-neutral-250: light-dark(oklch(0.762 0.023 257.4), oklch(0.385 0.023 257.4));
+  --primitives-color-lintblauw-neutral-300: light-dark(oklch(0.719 0.026 257.4), oklch(0.421 0.026 257.4));
+  --primitives-color-lintblauw-neutral-350: light-dark(oklch(0.678 0.030 257.4), oklch(0.457 0.029 257.4));
+  --primitives-color-lintblauw-neutral-400: light-dark(oklch(0.639 0.033 257.4), oklch(0.491 0.032 257.4));
+  --primitives-color-lintblauw-neutral-450: light-dark(oklch(0.600 0.037 257.4), oklch(0.529 0.036 257.4));
+  --primitives-color-lintblauw-neutral-500: light-dark(oklch(0.563 0.040 257.4), oklch(0.563 0.040 257.4));
+  --primitives-color-lintblauw-neutral-550: light-dark(oklch(0.529 0.036 257.4), oklch(0.600 0.037 257.4));
+  --primitives-color-lintblauw-neutral-600: light-dark(oklch(0.491 0.032 257.4), oklch(0.639 0.033 257.4));
+  --primitives-color-lintblauw-neutral-650: light-dark(oklch(0.457 0.029 257.4), oklch(0.678 0.030 257.4));
+  --primitives-color-lintblauw-neutral-700: light-dark(oklch(0.421 0.026 257.4), oklch(0.719 0.026 257.4));
+  --primitives-color-lintblauw-neutral-750: light-dark(oklch(0.385 0.023 257.4), oklch(0.762 0.023 257.4));
+  --primitives-color-lintblauw-neutral-800: light-dark(oklch(0.348 0.020 257.4), oklch(0.804 0.019 257.4));
+  --primitives-color-lintblauw-neutral-850: light-dark(oklch(0.307 0.018 257.4), oklch(0.850 0.015 257.4));
+  --primitives-color-lintblauw-neutral-900: light-dark(oklch(0.261 0.015 257.4), oklch(0.898 0.011 257.4));
+  --primitives-color-lintblauw-neutral-925: light-dark(oklch(0.234 0.013 257.4), oklch(0.923 0.009 257.4));
+  --primitives-color-lintblauw-neutral-950: light-dark(oklch(0.201 0.011 257.4), oklch(0.947 0.007 257.4));
+  --primitives-color-lintblauw-neutral-975: light-dark(oklch(0.158 0.009 257.4), oklch(0.974 0.004 257.4));
+  --primitives-color-lintblauw-neutral-1000: light-dark(oklch(0.000 0.000 0.0), oklch(1.000 0.000 0.0));
 
   /* lintblauw */
   --primitives-color-lintblauw-0: light-dark(oklch(1.000 0.000 0.0), oklch(0.000 0.000 0.0));
@@ -200,7 +199,7 @@
   --primitives-color-donkergeel-975: light-dark(oklch(0.158 0.030 79.0), oklch(0.975 0.023 79.0));
   --primitives-color-donkergeel-1000: light-dark(oklch(0.000 0.000 0.0), oklch(1.000 0.000 0.0));
 
-  /* neutral: coolgray met chroma >= 0.042 onder lichtheid 0.56 */
+  /* neutral: lintblauw-neutral met chroma >= 0.042 onder lichtheid 0.56 */
   --primitives-color-neutral-0: light-dark(oklch(1.000 0.000 0.0), oklch(0.000 0.000 0.0));
   --primitives-color-neutral-25: light-dark(oklch(0.974 0.004 257.4), oklch(0.158 0.042 257.4));
   --primitives-color-neutral-50: light-dark(oklch(0.947 0.007 257.4), oklch(0.201 0.042 257.4));

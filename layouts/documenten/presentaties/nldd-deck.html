@@ -13,13 +13,13 @@
 {{- end }}
 {{ partial "meta.html" . }}
 {{- /* fonts.css bevat relURL-aanroepen en moet daarom als template worden uitgevoerd.
-   De NLDD-componenten lezen hun kleuren uit variables.css van het pakket. Die
-   importeert colors.generated.css; een @import werkt niet midden in een
+   De NLDD-componenten lezen hun kleuren uit theme-base.css van het pakket. Die
+   importeert colors/accent.generated.css; een @import werkt niet midden in een
    samengevoegde bundel, dus die gaat er los en vooraan in. */ -}}
 {{- $fonts := resources.Get "css/fonts.css" | resources.ExecuteAsTemplate "css/nldd-deck-fonts.css" . -}}
 {{- $nlddDir := "node_modules/@nldd/design-system/dist/css/" -}}
-{{- $colors := os.ReadFile (print $nlddDir "colors.generated.css") | resources.FromString "css/nldd-colors.css" -}}
-{{- $variables := os.ReadFile (print $nlddDir "variables.css") | replaceRE `@import[^;]*;` "" | resources.FromString "css/nldd-variables.css" -}}
+{{- $colors := os.ReadFile (print $nlddDir "colors/accent.generated.css") | resources.FromString "css/nldd-colors.css" -}}
+{{- $variables := os.ReadFile (print $nlddDir "theme-base.css") | replaceRE `@import[^;]*;` "" | resources.FromString "css/nldd-variables.css" -}}
 {{- $css := slice $fonts $colors $variables (resources.Get "css/nldd-deck.css") (resources.Get "css/nldd-deck-moza.css") | resources.Concat "css/nldd-deck-bundle.css" | minify | fingerprint "md5" }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- /* Opmaak die alleen voor deze presentatie is, naast index.html in de bundle.

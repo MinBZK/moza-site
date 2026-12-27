@@ -121,8 +121,8 @@
 
 .vb {
   margin: 0;
-  background: var(--primitives-color-coolgray-0);
-  color: var(--primitives-color-coolgray-925);
+  background: var(--primitives-color-neutral-0);
+  color: var(--primitives-color-neutral-925);
   border-radius: .6cqw;
   padding: 1.5cqw 1.7cqw 1.1cqw;
   font-size: .9cqw;
@@ -167,21 +167,21 @@
   flex: none;
   width: 1.15cqw;
   height: 1.15cqw;
-  border: .12cqw solid var(--primitives-color-coolgray-925);
+  border: .12cqw solid var(--primitives-color-neutral-925);
   border-radius: 50%;
   box-sizing: border-box;
 }
 
 .vb-radio.aan {
   border-color: var(--primitives-color-lintblauw-750);
-  box-shadow: inset 0 0 0 .2cqw var(--primitives-color-coolgray-0),inset 0 0 0 1cqw var(--primitives-color-lintblauw-750);
+  box-shadow: inset 0 0 0 .2cqw var(--primitives-color-neutral-0),inset 0 0 0 1cqw var(--primitives-color-lintblauw-750);
 }
 
 .vb-slider {
   position: relative;
   height: .45cqw;
   border-radius: 1cqw;
-  background: var(--primitives-color-coolgray-75);
+  background: var(--primitives-color-neutral-75);
   margin: 1cqw 0 .5cqw;
 }
 
@@ -211,7 +211,7 @@
   display: flex;
   justify-content: space-between;
   font-size: .78cqw;
-  color: var(--primitives-color-coolgray-600);
+  color: var(--primitives-color-neutral-600);
 }
 
 .vb-swap {
@@ -228,8 +228,8 @@
 }
 
 .vb-panel {
-  background: var(--primitives-color-coolgray-25);
-  border: .1cqw solid var(--primitives-color-coolgray-100);
+  background: var(--primitives-color-neutral-25);
+  border: .1cqw solid var(--primitives-color-neutral-100);
   border-radius: .3cqw;
   padding: 1.2cqw 1.3cqw;
 }
@@ -238,7 +238,7 @@
   margin: 0 0 1.1cqw;
   font-size: 1.45cqw;
   font-weight: 400;
-  color: var(--primitives-color-coolgray-925);
+  color: var(--primitives-color-neutral-925);
 }
 
 .vb-row {
@@ -251,7 +251,7 @@
 }
 
 .vb-tot {
-  border-top: .12cqw solid var(--primitives-color-coolgray-200);
+  border-top: .12cqw solid var(--primitives-color-neutral-200);
   margin-top: .5cqw;
   padding-top: .9cqw;
 }
@@ -270,7 +270,7 @@
   width: 1.05cqw;
   height: 1.05cqw;
   border-radius: 50%;
-  border: .18cqw solid var(--primitives-color-coolgray-100);
+  border: .18cqw solid var(--primitives-color-neutral-100);
   border-top-color: var(--primitives-color-lintblauw-750);
   opacity: 0;
   box-sizing: border-box;
@@ -305,7 +305,7 @@
   grid-column: 1/-1;
   margin-top: 1cqw;
   font-size: .8cqw;
-  color: var(--primitives-color-coolgray-600);
+  color: var(--primitives-color-neutral-600);
 }
 
 @keyframes vb-knob {
@@ -492,8 +492,8 @@
 
 .papier {
   position: relative;
-  background: var(--primitives-color-coolgray-0);
-  color: var(--primitives-color-coolgray-925);
+  background: var(--primitives-color-neutral-0);
+  color: var(--primitives-color-neutral-925);
   border-radius: .3cqw;
   padding: 3.6cqw 1.4cqw 1.4cqw;
   font-size: .82cqw;
@@ -536,7 +536,7 @@
   grid-column: 1/-1;
   font-size: .62cqw;
   margin: 0!important;
-  color: var(--primitives-color-coolgray-750);
+  color: var(--primitives-color-neutral-750);
 }
 
 .afz {
@@ -578,7 +578,7 @@
   white-space: nowrap;
   font-size: .8cqw;
   font-weight: 600;
-  color: var(--primitives-color-coolgray-0);
+  color: var(--primitives-color-neutral-0);
   background: var(--mk);
   padding: .2cqw .6cqw;
   border-radius: 1cqw;
@@ -590,7 +590,7 @@
   right: -.8cqw;
   z-index: 2;
   background: var(--primitives-color-groen-500);
-  color: var(--primitives-color-coolgray-0);
+  color: var(--primitives-color-neutral-0);
   font-size: .95cqw;
   font-weight: 600;
   padding: .4cqw .9cqw;
@@ -709,7 +709,7 @@
   height: 1.15cqw;
   border-radius: 50%;
   background: var(--primitives-color-oranje-400);
-  color: var(--primitives-color-coolgray-0);
+  color: var(--primitives-color-neutral-0);
   font-size: .72cqw;
   font-weight: 700;
   line-height: 1.15cqw;
@@ -727,7 +727,7 @@
   height: 1.4cqw;
   border-radius: 50%;
   background: var(--primitives-color-oranje-400);
-  color: var(--primitives-color-coolgray-0);
+  color: var(--primitives-color-neutral-0);
   font-size: .9cqw;
   font-weight: 700;
   line-height: 1.4cqw;

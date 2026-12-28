@@ -840,42 +840,6 @@
   grid-template-columns: 1fr;
 }
 
-.card:has( > .card-head .card-link) {
-  position: relative;
-  transition: background-color .2s ease,border-color .2s ease;
-}
-
-.card-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.card:has( > .card-head .card-link):hover {
-  background-color: color-mix(in srgb,currentColor 8%,transparent);
-}
-
-.card-link:hover,
-.card-link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-.card-link:focus-visible {
-  outline: none;
-}
-
-.card:has( > .card-head .card-link:focus-visible) {
-  outline: .2cqw solid var(--accent);
-  outline-offset: .3cqw;
-}
-
 .rr-flow {
   grid-template-columns: repeat(5,1fr)!important;
   gap: 1.8cqw;

@@ -42,6 +42,9 @@ IgnoreURLs:
   # Pleio geeft een gearchiveerd item op realisatieibds.nl status 404, terwijl
   # de pagina in de browser gewoon laadt, ook zonder inlog.
   - realisatieibds.nl
+  # amsterdam.nl geeft htmltest en curl 403, lokaal en vanaf de CI-runner;
+  # in de browser laadt de pagina gewoon.
+  - amsterdam.nl
   # Downloadbestanden (.odt/.pdf) worden ná de Hugo-build gegenereerd
   # (pandoc/Chromium) en bestaan dus niet in de kale build die htmltest checkt.
   - \.odt$

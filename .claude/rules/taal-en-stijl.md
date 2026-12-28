@@ -16,6 +16,11 @@ Deze regels gelden voor alle content en communicatie.
 - Houd alinea's kort (max 3-4 zinnen)
 - Spreek de lezer aan met "je" (informeel maar respectvol)
 
+## Voor wie we schrijven
+
+- De meeste lezers werken bij de overheid. Spreek de lezer daarom niet aan als ondernemer. Niet: "je krijgt een e-mail als er iets voor je klaarstaat", wel: "een ondernemer krijgt een e-mail als er iets klaarstaat".
+- "Je" mag wel als het echt om de lezer gaat, zoals bij een uitnodiging of een handleiding ("Wil jouw organisatie ook meedoen?").
+
 ## Vanuit onszelf
 
 - Schrijf vanuit wat wij doen en nog niet weten, niet vanuit wat een ander (nog) niet deed. Niet: "een verkenning bij Logius ... die zijn nog steeds niet beantwoord", wel: "een eerdere verkenning binnen MOZa ... daar hebben we nog geen antwoorden op gevonden".

@@ -23,8 +23,8 @@
 
 **Meer weten?**
 
-- [Lees het volledige onderzoek op gebruikersonderzoeken.nl]({{ .Params.rapport }})
-{{ with .Params.prototype }}- [Bekijk het prototype dat we gebruikten]({{ . }})
+- [Lees het volledige onderzoek op gebruikersonderzoeken.nl]({{ .Params.rapport | safeHTML }})
+{{ with .Params.prototype }}- [Bekijk het prototype dat we gebruikten]({{ . | safeHTML }})
 {{ end -}}
 {{ range .Params.onderwerpen }}{{ if ne . $onderwerp }}{{ with site.GetPage (printf "/onderwerpen/%s" .) }}- [Lees meer over {{ .LinkTitle }}]({{ .RelPermalink }})
 {{ else }}{{ errorf "gebruikersonderzoeken: onderwerp %q bestaat niet" . }}{{ end }}{{ end }}{{ end -}}

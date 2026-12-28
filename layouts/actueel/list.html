@@ -41,7 +41,7 @@
     {{ with index $weekly 0 }}
     <article class="box">
       <header>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <h3><a href="{{ .RelPermalink }}"><span class="visually-hidden">MOZa Weekly </span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></a></h3>
       </header>
       <div class="content">
         {{ $inhoud := partial "inhoud.html" .Content }}

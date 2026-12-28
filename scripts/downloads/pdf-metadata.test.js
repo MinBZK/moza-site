@@ -223,6 +223,19 @@ test("een lijstitem zonder opsommingsteken krijgt een LBody om alles", () => {
   assert.match(perNummer.get(13), /\/P 20 0 R/);
 });
 
+test("een lijstitem met één kind als losse verwijzing krijgt een LBody", () => {
+  const text =
+    "\n10 0 obj\n<< /Type /StructElem /S /LI /P 9 0 R /K 12 0 R >>\nendobj\n" +
+    "\n12 0 obj\n<< /Type /StructElem /S /Link /P 10 0 R >>\nendobj\n";
+
+  const { parts } = buildLijstParts(text, objectDictionaries(text), 20);
+  const perNummer = new Map(parts.map((p) => [p.number, p.bytes.toString("latin1")]));
+
+  assert.match(perNummer.get(20), /\/S \/LBody \/P 10 0 R \/K \[12 0 R\]/);
+  assert.match(perNummer.get(10), /\/K \[20 0 R\]/);
+  assert.match(perNummer.get(12), /\/P 20 0 R/);
+});
+
 test("een figure-omhulsel zonder Alt wordt een Div, de afbeelding erin niet", () => {
   const text =
     "\n10 0 obj\n<< /Type /StructElem /S /Figure /P 9 0 R /K [11 0 R] >>\nendobj\n" +

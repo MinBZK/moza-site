@@ -20,7 +20,7 @@ Een gezamenlijke notificatiedienst lost dit op. Daarmee bereiken we:
 
 * **Voor burgers en ondernemers:** je krijgt tijdig een notificatie over zaken die je aandacht vragen, op het kanaal dat je zelf hebt gekozen. Komt een digitale notificatie niet aan, dan zetten we een ander kanaal in.
 * **Voor overheidsorganisaties:** voor notificaties hoef je zelf geen verzendkanaal, printstraat of contactherstelproces in te richten. Je sluit aan op een centrale voorziening en krijgt terugkoppeling over wat er met je notificatie is gebeurd.
-* **Voor herkenbaarheid:** notificaties volgen een set centrale sjablonen. Daardoor hebben ze overal dezelfde opbouw, en herken je ze als bericht van de overheid.
+* **Voor herkenbaarheid:** vanuit één centrale dienst kunnen we notificaties beter op dezelfde manier vormgeven. De ambitie is dat ze overal dezelfde opbouw hebben, en te herkennen zijn als notificatie van de overheid. Bij een attendering houden organisaties ruimte voor hun eigen merkidentiteit.
 * **Voor de digitale overheid:** een herbruikbare bouwsteen die past binnen de [Generieke Digitale Infrastructuur (GDI)](https://www.digitaleoverheid.nl/mido/generieke-digitale-infrastructuur-gdi/).
 
 ## Wat is de notificatiedienst?
@@ -55,7 +55,7 @@ Welke stappen een dienstverlener ook afneemt: de notificatiedienst voert ze alti
 > **Twee voorbeelden:**
 >
 > * **Versturen (stap 2).** De dienst controleert vóór het versturen: loopt er voor dit ontvangstadres al contactherstel? Zo ja, dan melden we dat direct terug aan de dienstverlener.
-> * **Contactherstel bepalen (stap 4).** De dienst controleert, op basis van de informatie die de dienstverlener meegeeft: is contactherstel juridisch vereist voor dit type bericht? De juridische eisen verschillen per [type bericht](/onderwerpen/berichten/begrippen/#welke-soorten-berichten-zijn-er). Bij een [kennisgeving (melding)](/onderwerpen/berichten/begrippen/#kennisgeving-melding) is contactherstel juridisch vereist, bij een [attendering](/onderwerpen/berichten/begrippen/#attendering) niet.
+> * **Contactherstel bepalen (stap 4).** De dienst controleert, op basis van de informatie die de dienstverlener meegeeft: is contactherstel juridisch vereist voor dit type bericht? De juridische eisen verschillen per [type bericht](/onderwerpen/berichten/begrippen/#welke-soorten-berichten-zijn-er). Bij een [kennisgeving (melding)](/onderwerpen/berichten/begrippen/#kennisgeving-melding) is contactherstel juridisch vereist, bij een [attendering](/onderwerpen/berichten/begrippen/#attendering) niet. Wat dat betekent voor contactherstel bij een attendering, zoeken we nog uit.
 
 De notificatiedienst werkt dus niet als doorgeefluik dat alleen uitvoert wat er gevraagd wordt. Bij elke stap die een dienstverlener afneemt, maakt de dienst zelf een afweging, volgens dezelfde centrale logica.
 
@@ -65,7 +65,7 @@ Ook bij het bepalen van de ontvanger gaat de voorkeur uit naar een centrale voor
 
 De notificatiedienst verstuurt nu nog geen [inhoudelijke berichten](/onderwerpen/berichten/begrippen/#inhoudelijk-bericht-is-het-iets-zelf), zoals een [besluit](/onderwerpen/berichten/begrippen/#besluit). De dienst ondersteunt het digitale proces met [notificaties](/onderwerpen/berichten/begrippen/#notificatie-wijst-op-iets): berichten die burgers en ondernemers ergens op wijzen. Denk aan een [kennisgeving (melding)](/onderwerpen/berichten/begrippen/#kennisgeving-melding) dát er een beschikking, aanvraag of ander document klaarstaat in een portaal, en waar.
 
-Een notificatie kan ook een herinnering zijn, bijvoorbeeld om aangifte te doen. Zo'n herinnering is een [attendering](/onderwerpen/berichten/begrippen/#attendering): die bevat de informatie zelf.
+Een notificatie kan ook een herinnering zijn, bijvoorbeeld om aangifte te doen. Zo'n herinnering is een [attendering](/onderwerpen/berichten/begrippen/#attendering): de dienstverlener stuurt die uit zichzelf, zonder wettelijke plicht. De informatie kan in de attendering zelf staan, of in een bericht waar de attendering naar verwijst.
 
 > [!INFO]
 > **Twee voorbeelden:**
@@ -105,8 +105,8 @@ De notificatiedienst koppelt bij elke stap terug wat de status is. De dienstverl
 1. **Wat is de huidige status,** en wat is er eventueel al opgevolgd? De dienst meldt dat de notificatie is verzonden en meldt problemen zodra ze zich voordoen. Dat kan leiden tot de terugkoppeling dat verzending niet is gelukt en dat wordt overgegaan op contactherstel.
 2. **Wat gebeurt er hierna?** Bijvoorbeeld: "notificatie verzonden, we wachten 7 dagen op een eventuele foutmelding". Daarna zijn er drie mogelijkheden:
    * **Geen foutmelding:** de verzending geldt als gelukt.
-   * **Tijdelijke foutmelding** (softbounce, 4000-foutcode), bijvoorbeeld omdat de mailbox vol is: "tijdelijke afleverfout, nieuwe poging gepland".
-   * **Blijvende foutmelding** (hardbounce, 5000-foutcode), omdat het adres niet werkt: geen nieuwe poging, maar "notificatie niet afgeleverd, contactherstel gestart" (besluit [4](/onderwerpen/notificatiedienst/besluiten/#besluit-4)).[^hardbounce]
+   * **Tijdelijke foutmelding** (softbounce, 4xx-foutcode), bijvoorbeeld omdat de mailbox vol is: "tijdelijke afleverfout, nieuwe poging gepland".
+   * **Blijvende foutmelding** (hardbounce, 5xx-foutcode), omdat het adres niet werkt: geen nieuwe poging, maar "notificatie niet afgeleverd, contactherstel gestart" (besluit [4](/onderwerpen/notificatiedienst/besluiten/#besluit-4)).[^hardbounce]
 
 Voorbeelden van statussen die kunnen optreden:
 
@@ -143,7 +143,7 @@ De notificatiedienst heeft in de meeste situaties verder geen rol meer in het **
 
 Het feit dat een notificatie niet kan worden afgeleverd, betekent in veel gevallen ook dat contactherstel nodig is. Ofwel, we starten een proces op waarmee we de ondernemer of burger vragen om hun contactgegevens bij te werken. Het doel daarvan is dat de burger of ondernemer het digitale adres corrigeert, zodat toekomstige notificaties weer aankomen.
 
-Neemt de dienstverlener contactherstel centraal af, dan start de notificatiedienst contactherstel altijd na een hardbounce (besluit [4](/onderwerpen/notificatiedienst/besluiten/#besluit-4)). Neemt de dienstverlener contactherstel niet centraal af, dan krijgt die de foutmelding terug. Op basis van die foutmelding bepaalt de dienstverlener zelf of contactherstel nodig is en hoe die het uitvoert. De dienstverlener bepaalt zelf hoe het contacthersteladres wordt vastgesteld. Dat kan op twee manieren:
+Neemt de dienstverlener contactherstel centraal af, dan start de notificatiedienst contactherstel altijd na een hardbounce (besluit [4](/onderwerpen/notificatiedienst/besluiten/#besluit-4)). Na een softbounce volgt eerst een nieuwe poging. Of het type bericht verschil maakt voor contactherstel, zoeken we nog uit. Neemt de dienstverlener contactherstel niet centraal af, dan krijgt die de foutmelding terug. Op basis van die foutmelding bepaalt de dienstverlener zelf of contactherstel nodig is en hoe die het uitvoert. De dienstverlener bepaalt zelf hoe het contacthersteladres wordt vastgesteld. Dat kan op twee manieren:
 
 1. **Via de dienstverlener zelf.** Net als bij het starten van de notificatie kan de dienstverlener het contacthersteladres zelf meegeven. Dat kan direct bij het starten van de notificatie, of het adres wordt op dat moment actief bij de dienstverlener opgehaald. Onze voorkeur gaat uit naar het tweede, omdat we dan zo min mogelijk gegevens verwerken.
 2. **Als onderdeel van de notificatiedienst.** Kiest de dienstverlener daarvoor, dan kan de notificatiedienst zelf contactherstel starten en een adres bepalen. Daarvoor moeten er wel voldoende gegevens beschikbaar zijn, bijvoorbeeld een identificerend nummer zoals een KVK-nummer, Rechtspersonen en Samenwerkingsverbanden Informatienummer (RSIN) of BSN.
@@ -166,13 +166,21 @@ Bij het vormgeven van de notificatiedienst hanteren we de volgende uitgangspunte
 * **Functionaliteit is leidend,** de techniek volgt daaruit. We geven de techniek zo vorm dat we deze uitgangspunten zo goed mogelijk waarmaken. Dat doen we stap voor stap.
 * **Zo snel mogelijk meerwaarde bieden** voor zoveel mogelijk dienstverleners.
 * **De aansluitdrempel is zo laag mogelijk** voor alle dienstverleners.
-* **De regiekeuze blijft bij de dienstverlener.** Die bepaalt zelf welke stappen die afneemt.
+* **De regiekeuze blijft bij de dienstverlener.** Die bepaalt zelf welke stappen die afneemt. Voor die stappen geldt de centrale werkwijze.
 
 ### Centraal, tenzij ...
 
 Het uitgangspunt is: "centraal, tenzij ...". De primaire route is centraal. Dienstverleners gebruiken de notificatiedienst met de [centrale logica](#hoe-werkt-de-centrale-opzet) bij elke stap die ze afnemen. Een dienstverlener gebruikt dus bijvoorbeeld niet alleen het versturen, zonder die logica.
 
 Tegelijk is er ruimte om te kijken naar mogelijke transitiescenario's: manieren om geleidelijk over te gaan op de centrale route.
+
+De NMC vervangt het OMC van een dienstverlener niet, maar komt ernaast. De NMC regelt de stappen die een dienstverlener centraal afneemt. Bij de dienstverlener blijven:
+
+* het starten van de notificatie, vanuit het OMC of een vergelijkbare voorziening;
+* de koppeling met het eigen klantcontactsysteem;
+* het procesherstel. Een voorbeeld daarvan kan zijn dat de dienstverlener besluit een kennisgeving (melding) opnieuw te versturen, naar hetzelfde of een ander ontvangstadres.
+
+De notificatiedienst verstuurt een notificatie alleen uit zichzelf opnieuw om technische redenen, bijvoorbeeld na een softbounce.
 
 ### Moderne overheidsstandaarden
 
@@ -228,4 +236,4 @@ De notificatiedienst bouwen we samen met overheidsorganisaties. De dienst heeft 
 * [Besluiten uit de werksessies](/onderwerpen/notificatiedienst/besluiten/)
 * Lees ook over de [profieldienst](/onderwerpen/profielservice/), waar contactgegevens en voorkeuren worden vastgelegd
 
-[^hardbounce]: Dit past bij [artikel 2:11, lid 2, van de Algemene wet bestuursrecht (Awb)](https://wetten.overheid.nl/BWBR0005537/2026-08-15#Hoofdstuk2_Afdeling2.3_Paragraaf2.3.2_Artikel2:11). Lukt het niet om een kennisgeving (melding) te bezorgen, dan moet de overheid die opnieuw versturen of de ontvanger op een andere manier informeren. Bij een hardbounce heeft een nieuwe poging geen zin. Daarom starten we contactherstel.
+[^hardbounce]: Dit past bij [artikel 2:11, lid 2, van de Algemene wet bestuursrecht (Awb)](https://wetten.overheid.nl/BWBR0005537/2026-08-15#Hoofdstuk2_Afdeling2.3_Paragraaf2.3.2_Artikel2:11). Lukt het niet om een kennisgeving (melding) te bezorgen, dan heeft de overheid twee mogelijkheden. Ze verstuurt de kennisgeving opnieuw, of ze spant zich in om de ontvanger op een andere manier te informeren. Bij een hardbounce heeft een nieuwe poging geen zin. Daarom starten we contactherstel.

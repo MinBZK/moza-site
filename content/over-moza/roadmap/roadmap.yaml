@@ -52,7 +52,6 @@ groepen:
     naam: "Overzicht geven"
     rijen:
       - naam: "Portaal zakelijk op MijnOverheid"
-        pagina: "/onderwerpen/portaal/"
         wie: "Logius"
         balken:
           - { type: verkenning, van: "2026-10", tot: "2027-03" }

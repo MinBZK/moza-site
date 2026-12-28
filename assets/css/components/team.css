@@ -1,0 +1,192 @@
+/* Wie werkt aan MOZa: drie teamkaarten met de rollen ernaast (shortcode team). */
+.team-overzicht {
+  container-type: inline-size;
+  margin: 1.5rem 0 2.5rem;
+
+  h2,
+  h3,
+  p,
+  ul,
+  li {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  h2,
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+}
+
+.team-raster,
+.team-kaarten,
+.team-rollen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.team-vlak {
+  padding: 0.75rem;
+  border-radius: var(--radius-bottom-right);
+  background-color: var(--color-bg-muted);
+}
+
+.team-kaart,
+.team-rol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-bottom-right);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.team-kaart {
+  padding: 1rem 0.75rem;
+  background-color: var(--color-bg-page);
+}
+
+.team-icoon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--color-rijks-blauw);
+  color: var(--color-text-inverse);
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.team-kaart .team-thema {
+  color: var(--color-link);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.team-mensen {
+  display: flex;
+  margin: 0.25rem 0;
+
+  svg {
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-right: -0.5rem;
+    border: 2px solid var(--color-bg-page);
+    border-radius: 50%;
+    background-color: var(--color-rijks-blauw);
+    color: var(--color-text-inverse);
+  }
+
+  svg:nth-child(even) {
+    background-color: var(--primitives-color-lintblauw-500);
+  }
+
+  svg:nth-child(3) {
+    z-index: 1;
+    transform: scale(1.15);
+  }
+}
+
+.team-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  li {
+    /* Lange labels breken af bij grote tekst op een klein scherm. */
+    overflow-wrap: anywhere;
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.25rem;
+    background-color: var(--color-bg-light);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
+
+.team-kaart .team-labels {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.team-rol {
+  padding: 0.9rem 1rem;
+
+  .team-mensen {
+    margin: 0;
+  }
+
+  > svg {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--color-rijks-blauw);
+    color: var(--color-text-inverse);
+  }
+}
+
+.team-rol-product,
+.team-rol-programma {
+  background-color: var(--color-bg-page);
+}
+
+.team-rol-community {
+  border-color: var(--color-bg-info);
+  background-color: var(--color-bg-info);
+
+  > svg {
+    background-color: var(--color-rijks-oranje);
+  }
+}
+
+@container (min-width: 34rem) {
+  .team-kaarten {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Even hoog tekstvak, zodat de poppetjes op één lijn staan. */
+  .team-kaart > h3 + p {
+    min-height: 5lh;
+  }
+
+  .team-rollen {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 46rem) {
+  .team-raster {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+
+  .team-vlak {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .team-kaarten {
+    flex: 1;
+  }
+
+  .team-rollen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .team-kaart,
+  .team-rol {
+    border: 1px solid currentColor;
+    break-inside: avoid;
+  }
+}

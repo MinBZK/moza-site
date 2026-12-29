@@ -97,7 +97,7 @@ Een formulier staat nu vaak los van de regels waar het op steunt. Verandert de w
 
 Niet alles volgt uit de wet. Een begrijpelijke vraag, een logische volgorde en een goede toelichting blijven mensenwerk. Die leggen we apart vast, met een verwijzing naar het wetsartikel. Zo blijft duidelijk wat uit de wet komt en wat we zelf hebben bedacht.
 
-Zover zijn we nog niet. De formulieren in ons prototype hebben we zelf ontworpen. RegelRecht heeft wel een [proef met invulhulpen](https://github.com/MinBZK/regelrecht/pull/2213), waarin de velden uit de regels komen. We onderzoeken hoe we daarop kunnen aansluiten.
+Zover zijn we nog niet. De formulieren in ons prototype hebben we zelf ontworpen. We onderzoeken hoe we ze uit de regels kunnen afleiden.
 
 ## Waarom zetten we generatieve AI in?
 

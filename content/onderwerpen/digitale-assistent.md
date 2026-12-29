@@ -1,119 +1,142 @@
 ---
 title: "Digitale Assistent"
 card_title: "Digitale Assistent"
-description: "Stel een vraag in gewone taal, de assistent kiest zelf de bron. Eén flow voor ondernemers via MCP, RegelRecht en aangesloten registers."
+description: "Slim regelen voor ondernemers: van oriëntatie tot aanvraag, met regels die een computer kan uitvoeren. Lees wat we uitproberen en wat we leerden."
 weight: 6
 ---
 
-## De Digitale Assistent als Proof of Concept
+Met de Digitale Assistent verkennen we hoe ondernemers makkelijker zaken regelen met de overheid. Welke regels en regelingen gelden er? Wat levert het op? En hoe vraag je het aan? We willen die stappen samenbrengen, van de eerste oriëntatie tot de aanvraag. We noemen dat ook wel **slim regelen**.
 
-In de periode januari tot en met april 2026 is een proof of concept (POC) ontwikkeld waarin is onderzocht hoe het Model Context Protocol (MCP) AI-hosts, zoals vlam-chat of in de toekomst wellicht GPT-NL, verbindt met machine-uitvoerbare wetgeving via RegelRecht. [RegelRecht](https://regelrecht.rijks.app/) maakt wetgeving uitvoerbaar als code en bijbehorende uitrekenmachine zodat de wet uitgerekend kan worden. MCP is het protocol waarmee AI-systemen deze machines/engines aanroepen, zodat ondernemers via AI-interactie regels toepassen op de eigen situatie om zaken te doen met de overheid. Om de ondernemer een uniforme ervaring te kunnen bieden, is het van belang dat zowel de uitvoering als de informatievoorziening op dezelfde bron is gebaseerd.
-
-**"De ondernemer stelt een vraag in gewone taal, de assistent kiest zelf welke bron nodig is en laat bij elk antwoord zien waar het vandaan komt".**
+We begonnen begin 2026 met een assistent in een chatvenster. Sinds september 2026 werken we aan een volgende versie, zonder chatvenster. De basis is [RegelRecht](https://regelrecht.rijks.app/): wetten als regels die een computer kan uitvoeren.
 
 > [!INFO]
-> De POC werkt op dit moment voor één casus: de informatieplicht energiebesparing. De KVK draait op de testomgeving, RVO is gesimuleerd en de assistent is nog niet aangesloten op een productieomgeving. Opschalen naar meer wetten en meer uitvoeringsorganisaties is de volgende stap.
-
-## Wat kan de ondernemer (in deze POC)?
-
-De vraag "moet mijn bedrijf voldoen aan de informatieplicht energiebesparing?" wordt in één flow direct afgehandeld. De Digitale Assistent haalt eerst de bedrijfsgegevens op bij de KVK. Vervolgens controleert De Digitale Assistent via RegelRecht of de regel op deze onderneming van toepassing is en of er nog data ontbreekt. De Digitale Assistent verwijst naar het juiste artikel en biedt de ondernemer aan om de rapportage direct bij RVO in te dienen. Eén vraag, één userflow, in plaats van vier websites. Uiteraard in een afgebakende omgeving met de juiste richtlijnen. Van informatievoorziening kan de ondernemer direct overgaan tot het uitvoeren van de actie.
-
-```mermaid
----
-title: Digitale Assistent begeleidt de hele klantreis
----
-graph LR
-  accTitle: Digitale Assistent begeleidt de hele klantreis
-  accDescr: De Digitale Assistent begeleidt de ondernemer door de hele klantreis. De ondernemer stelt een vraag in natuurlijke taal, de assistent raadpleegt de KVK en RegelRecht, geeft inzicht in wat geldt voor de situatie, en biedt twee uitkomsten, een verwijzing naar het juiste artikel om zich te informeren, of, na bevestiging, het indienen van de rapportage bij RVO.
-  A@{ icon: "nldd:message-rectangle-text", label: "Vraag in natuurlijke taal" }
-  M@{ icon: "nldd:magnifier", label: "Raadpleegt KVK en RegelRecht" }
-  G@{ icon: "nldd:lightbulb", label: "Inzicht: wat geldt voor jouw situatie" }
-  D@{ icon: "nldd:book", label: "Verwijzing naar artikel" }
-  E@{ icon: "nldd:paper-plane", label: "Indienen bij RVO" }
-
-  A --> M --> G
-  G -->|informeren| D
-  G -->|handelen, na bevestiging| E
-
-  classDef inzicht fill:var(--color-bg-light),stroke:var(--color-rijks-oranje),color:var(--color-text);
-  class G inzicht
-```
-
-Bij demonstraties van de Digitale Assistent komen steeds dezelfde vragen terug. Welk probleem lost dit op? Waarom zetten we generatieve AI in? Waarom gebruiken we RegelRecht? En waarom deze technische opzet? Hieronder beantwoorden we die vragen, inclusief de nadelen.
+> Dit is een verkenning. Het prototype werkt met voorbeeldgegevens en is niet aangesloten op de systemen van dienstverleners. Volgens onze [roadmap](/over-moza/roadmap/) verkennen we tot en met maart 2027. Het vervolg hangt af van de uitkomst.
 
 ## Welk probleem lost dit op?
 
-Een ondernemer die wil weten of een verplichting voor zijn bedrijf geldt, zoekt dat nu zelf uit. Welke regel geldt, welke organisatie gaat erover, welke gegevens zijn nodig en welk formulier hoort erbij? Die stappen zijn verdeeld over verschillende websites en organisaties, terwijl het voor de ondernemer één vraag is. Dit resulteert in regeldruk. Om diensten te verlenen, daar waar het voor de ondernemer logisch is, brengt de Digitale Assistent die stappen samen in één gesprek, van de vraag tot het indienen van de rapportage. Daarmee bereiken we:
+Een ondernemer zoekt nu zelf uit welke regel of regeling geldt. Welke organisatie gaat erover? Welke gegevens zijn nodig? En welk formulier hoort erbij? De antwoorden staan verspreid over verschillende websites. Dat kost tijd en zorgt voor regeldruk.
 
-* **Voor ondernemers:** één vraag in gewone taal, in plaats van zelf uitzoeken welke regel geldt en welke organisatie erover gaat. De uitleg gaat over de eigen situatie en de ondernemer kan direct overgaan tot handelen.
-* **Voor overheidsorganisaties:** de informatievoorziening en de uitvoering rekenen met dezelfde regel. Wat de assistent zegt, is wat elders ook wordt uitgerekend en wat een formulier of medewerker zou moeten antwoorden.
-* **Voor de digitale overheid:** een modulaire, open source opzet waarin elke bron een losse aansluiting is. Een organisatie die haar eigen regelhulp, register of regeling wil koppelen, hoeft de assistent niet opnieuw te bouwen, alleen de eigen bron toe te voegen met de bijbehorende interactie-instructies. Dat past bij de gedachte van MOZa: gezamenlijke services in plaats van ieder zijn eigen portaal.
+Dit willen we bereiken:
 
-Bij elk antwoord leggen we de herkomst vast: welke bron is geraadpleegd, welk artikel van toepassing is, op welk moment en met welke gegevens. De ondernemer leest daarmee na waar het antwoord op steunt, en wij verantwoorden achteraf hoe de uitkomst tot stand kwam. Bij een wijziging in de regelgeving wordt die op één plek doorgevoerd en werkt die door in de hele keten.
+- **Voor ondernemers:** één route van oriëntatie tot aanvraag, met uitleg die past bij de eigen situatie.
+- **Voor dienstverleners:** informatie en uitvoering die op dezelfde regels steunen. Wat een ondernemer vooraf ziet, sluit dan aan op hoe de aanvraag wordt beoordeeld.
+- **Voor de digitale overheid:** een open source opzet die op meer plekken te gebruiken is. Bijvoorbeeld in een portaal of in een bestaande regelhulp.
 
-## Waarom zetten we generatieve AI in?
+## Wat proberen we nu uit?
 
-De overheid heeft al hulpmiddelen die een ondernemer door een regeling heen leiden: regelhulpen, wizards en beslisbomen. Die werken goed voor één regeling, maar ze moeten per regeling gebouwd en onderhouden worden. Bovendien moet de ondernemer weten dát de regeling bestaat, waar de hulp staat en welke vraag hij moet stellen.
+In het prototype wil een werkgever iemand aannemen met een afstand tot de arbeidsmarkt. Daar zijn verschillende regelingen voor, zoals loonkostensubsidie en loondispensatie. Ze hebben elk hun eigen voorwaarden en lopen via verschillende organisaties.
 
-Generatieve AI lost een ander deel van het probleem op. Een taalmodel begrijpt een vraag in gewone taal, zoals die aan een adviseur gesteld zou worden. Daarmee vindt het de juiste bronnen bij een vraag, ook als de ondernemer de naam van de regeling niet kent en niet weet welke organisatie erover gaat. Daarnaast combineert het meerdere bronnen in één gesprek: eerst de bedrijfsgegevens bij de KVK, dan de toets bij RegelRecht, dan het indienen bij RVO.
+```mermaid
+---
+title: Van oriëntatie tot aanvraag
+---
+graph LR
+  accTitle: Van oriëntatie tot aanvraag
+  accDescr: De route van een werkgever in het prototype, in vier stappen. De werkgever beantwoordt eerst een paar vragen. RegelRecht rekent uit welke regelingen kunnen gelden en wat ze opleveren. Daarna kiest de werkgever de kandidaat. Tot slot controleert en verstuurt de werkgever de aanvraag.
+  V@{ icon: "nldd:magnifier", label: "Vragen beantwoorden" }
+  R@{ icon: "nldd:pipeline-machine-gear", label: "Regelingen en bedragen zien" }
+  K@{ icon: "nldd:person", label: "Kandidaat kiezen" }
+  A@{ icon: "nldd:paper-plane", label: "Controleren en versturen" }
 
-Generatieve AI doet in deze opzet dus twee dingen: de vraag begrijpen en de bronnen in de juiste volgorde aanroepen. Het rekenwerk, het besluit en de gegevens komen ergens anders vandaan.
+  V --> R --> K --> A
 
-Die vorm heeft duidelijke voordelen, en net zo duidelijke nadelen:
+  classDef inzicht fill:var(--color-bg-light),stroke:var(--color-rijks-oranje),color:var(--color-text);
+  class R inzicht
+```
 
-* **Voordelen:** de ondernemer krijgt uitleg over de eigen situatie en kan doorvragen. Het blijft bovendien niet bij informeren: de assistent vult het formulier alvast in met de gegevens die al bekend zijn en dient het na bevestiging in bij RVO.
-* **Nadelen:** een taalmodel beantwoordt dezelfde vraag elke keer net iets anders, en klinkt overtuigend genoeg om niet gecontroleerd te worden. Ook als het rekenwerk aan een tool wordt overgelaten, blijft de eerste stap bij het model: het moet beslissen welke wet van toepassing is en welke inputwaarden daarvoor nodig zijn. Een foutieve keuze levert een berekening op die klopt, maar de verkeerde vraag beantwoordt. Daarnaast moet nog blijken of de trace van een gesprek evenveel gewicht in de schaal legt als een ingevuld formulier. En niet elke ondernemer wil chatten.
+1. **Vragen beantwoorden:** de werkgever beantwoordt een paar vragen, bijvoorbeeld over het aantal uren en het loon.
+2. **Regelingen en bedragen zien:** het prototype laat zien welke regelingen kunnen gelden en geeft een voorbeeldberekening.
+3. **Kandidaat kiezen:** de werkgever kiest voor wie de aanvraag is. De kandidaat geeft eerst toestemming om gegevens te gebruiken.
+4. **Controleren en versturen:** de werkgever controleert de gegevens per regeling en verstuurt de aanvraag. Bij de uitkomst staat waarom die zo is, met het wetsartikel erbij.
 
-Die nadelen bepalen de opzet. Bij elk antwoord toont de assistent de bron en het artikel, handelen gebeurt pas na een expliciete bevestiging en de assistent werkt in een afgebakende omgeving met vaste bronnen en instructies. En het taalmodel rekent niet.
+Je kunt het prototype zelf bekijken in de [proeftuin](https://proef.mijnoverheidzakelijk.nl/). Zoek daar op "iemand aannemen".
 
-### We willen niet nog een chatvenster erbij
+## Wat leerden we van ondernemers?
 
-In de POC voeren we het gesprek in een chatvenster, maar dat is de vorm van nu en niet het eindbeeld. Los van de bestaande kanalen lost een chatvenster weinig op: er komt een kanaal bij, terwijl er juist stappen moeten verdwijnen. Zet elke organisatie er zelf een neer, dan ontstaat er versnippering.
+We legden twee versies voor aan ondernemers, in twee [gebruikersonderzoeken](/onderwerpen/gebruikersonderzoeken/).
 
-We werken daarom toe naar assistentie die in de dienstverlening zelf zit. In het prototype proberen we dat uit met een notificatie, een formulier in het gesprek en een zaakdossier dat ontstaat zodra de rapportage is ingediend. Omdat de bronnen via MCP zijn ontsloten, kan die hulp net zo goed landen in het portaal, in een bestaande regelhulp of in de bedrijfssoftware die de ondernemer al gebruikt. Welke vorm past, is een ontwerpvraag die we samen met ondernemers beantwoorden.
+### Augustus 2026: de assistent in een chatvenster
+
+Zes ondernemers probeerden de assistent uit met de energiebesparingsplicht als voorbeeld.
+
+- Vijf van de zes waren enthousiast en vonden de assistent betrouwbaar. Dat laatste hadden we niet verwacht.
+- Ze willen vooraf weten welke gegevens ze nodig hebben, of daar hulp bij krijgen.
+
+### November 2026: het prototype voor werkgevers
+
+Zes kleine ondernemers probeerden het prototype uit, van oriëntatie tot aanvraag.
+
+- MijnOverheid Zakelijk vinden ze een logische plek, maar niet de enige. Hun zoektocht begint vaak via Google of AI.
+- Ze willen eerst een overzicht van de regelingen.
+- De gevraagde gegevens hebben ze vaak nog niet bij de hand. De kandidaat willen ze erbij betrekken.
+- Na de aanvraag missen ze termijnen en bevestigingen.
+- De meesten zouden de dienst gebruiken als die morgen beschikbaar was.
+
+Het rapport over november verwachten we in januari 2027 te delen.
 
 ## Waarom gebruiken we RegelRecht?
 
-[RegelRecht](https://regelrecht.rijks.app/) maakt wetgeving uitvoerbaar als code, met een bijbehorende uitrekenmachine. Daarmee ondervangen we het grootste risico van generatieve AI bij de overheid: het taalmodel interpreteert de wet niet. Het taalmodel begrijpt de vraag van de ondernemer en voert het gesprek, de uitkomst komt van RegelRecht. Generatieve AI bepaalt dus niet of een ondernemer aan een verplichting moet voldoen, maar de regel zelf.
+[RegelRecht](https://regelrecht.rijks.app/) zet wetten om in regels die een computer kan uitvoeren. Een rekenprogramma past die regels toe op de gegevens van de ondernemer. Dat levert vier dingen op:
+
+- **Een herhaalbare uitkomst:** dezelfde gegevens en dezelfde regels leiden altijd tot dezelfde uitkomst.
+- **Eén plek voor wijzigingen:** verandert de wet, dan passen we de regel op één plek aan. Wie RegelRecht gebruikt, kan daarna de nieuwe versie overnemen.
+- **Een uitlegbaar antwoord:** bij elke uitkomst is te zien op welk wetsartikel die steunt.
+- **Hergebruik:** RegelRecht bestaat al en heeft een eigen team. We werken samen en bouwen geen eigen rekenprogramma.
+
+In het prototype gebeurt de berekening in de browser. De antwoorden van de werkgever hoeven daarvoor niet naar een server. Dat is belangrijk, want ze gaan vaak ook over een kandidaat.
+
+Een berekening is alleen goed als de regels erachter kloppen. Bij het omzetten van een wet moeten we soms keuzes maken, omdat de wet ruimte laat. Daarom lopen we de regels na met juristen, beleidsmakers en dienstverleners.
+
+## Waarom zetten we generatieve AI in?
+
+In de eerste versie voerde een taalmodel het gesprek. Het begreep een vraag in gewone taal en zocht daar de juiste bronnen bij. Dat helpt een ondernemer die de naam van een regeling niet kent.
+
+Er zijn ook nadelen. Een taalmodel antwoordt elke keer net iets anders, en klinkt ook overtuigend als het antwoord niet klopt. Het koos in de eerste versie bovendien welke wet erbij hoorde. Bij een verkeerde keuze klopt de berekening, maar beantwoordt die de verkeerde vraag.
+
+In het nieuwe prototype is de rol van AI daarom kleiner. RegelRecht rekent en laat zien waarom de uitkomst zo is. Een taalmodel kan die uitleg in gewone taal zetten, als de ondernemer daarom vraagt. Daarna controleren we automatisch of de bedragen, de percentages en het wetsartikel uit de berekening komen.
 
 ```mermaid
 ---
-title: Rolverdeling tussen taalmodel en RegelRecht
+title: Rolverdeling tussen RegelRecht en taalmodel
 ---
 graph LR
-  accTitle: Rolverdeling tussen taalmodel en RegelRecht
-  accDescr: De ondernemer stelt een vraag. Het taalmodel voert het gesprek en vertaalt de vraag naar een toets. RegelRecht rekent de regel uit en bepaalt de uitkomst. De ondernemer krijgt een antwoord met de bron en het wetsartikel erbij.
-  V@{ icon: "nldd:message-rectangle-text", label: "Vraag van de ondernemer" }
-  T@{ icon: "nldd:sparkles", label: "Taalmodel voert het gesprek" }
-  R@{ icon: "nldd:pipeline-machine-gear", label: "RegelRecht rekent de regel uit" }
-  A@{ icon: "nldd:file-text-badge-check-mark", label: "Antwoord met bron en artikel" }
+  accTitle: Rolverdeling tussen RegelRecht en taalmodel
+  accDescr: De ondernemer geeft antwoorden. RegelRecht rekent de regels uit. De ondernemer krijgt een uitkomst met het wetsartikel erbij. Alleen als de ondernemer daarom vraagt, zet een taalmodel de uitleg in gewone taal.
+  O@{ icon: "nldd:person", label: "Antwoorden van de ondernemer" }
+  R@{ icon: "nldd:pipeline-machine-gear", label: "RegelRecht rekent" }
+  U@{ icon: "nldd:file-text-badge-check-mark", label: "Uitkomst met wetsartikel" }
+  T@{ icon: "nldd:sparkles", label: "Taalmodel legt uit" }
 
-  V --> T --> R --> A
+  O --> R --> U
+  U -->|op verzoek| T
 
   classDef inzicht fill:var(--color-bg-light),stroke:var(--color-rijks-oranje),color:var(--color-text);
-  class A inzicht
+  class U inzicht
 ```
 
-Deze opzet levert vier dingen op:
+### We willen niet nog een chatvenster erbij
 
-* **Een herhaalbare uitkomst:** een taalmodel geeft op dezelfde vraag soms een net iets ander antwoord, een berekening niet. Dezelfde gegevens leiden altijd tot dezelfde uitkomst, en die uitkomst is te controleren.
-* **Eén plek voor wijzigingen:** verandert de wet, dan passen we de regel op één plek aan. Alle kanalen die RegelRecht gebruiken, rekenen daarna met de nieuwe regel.
-* **Een uitlegbaar antwoord:** RegelRecht geeft de wettelijke grondslag herleidbaar terug, zodat de assistent verwijst naar het artikel waar de uitkomst op steunt.
-* **Hergebruik in plaats van zelf bouwen:** RegelRecht bestaat al en heeft een eigen team. We sluiten aan en werken samen, in plaats van een eigen regelmotor te bouwen naast wat er al is.
+Een los chatvenster is weer een extra kanaal, terwijl er juist stappen moeten verdwijnen. Als elke organisatie er een maakt, moet een ondernemer alsnog uitzoeken waar die moet zijn. We zoeken daarom naar hulp die in de dienstverlening zelf zit. Of een gesprek later terugkomt, en in welke vorm, weten we nog niet.
 
-Dat de uitkomst uit een berekening komt, betekent niet dat die klopt. Een wet moet eerst worden omgezet naar een machine-uitvoerbare wet, en die omzetting moet gevalideerd worden. Daarom is validatie een van onze [vervolgstappen](#hoe-gaan-we-nu-verder).
+## Hoe gaan we nu verder?
 
-## Waarom deze technische opzet?
+- **Regels nalopen:** met RVO en het ministerie van Sociale Zaken en Werkgelegenheid (SZW) bespraken we 20 open normen. Dat zijn plekken waar de wet ruimte laat voor uitleg. Dit werk gaat door.
+- **Leren van de praktijk:** UWV en een gemeente lieten ons zien hoe zij werkgevers begeleiden en aanvragen behandelen. Die kennis gebruiken we om de koers te bepalen.
+- **Regelhulpen op RegelRecht:** met RVO willen we begin 2027 de regelhulp [Financieel CV](https://regelhulpenvoorbedrijven.nl/financieelcv/) vergelijken met een versie die met RegelRecht rekent.
+- **Een kleinere casus:** iemand aannemen is ingewikkeld en vraagt veel maatwerk. We zoeken daarom ook een kleiner stuk dienstverlening dat sneller iets oplevert. Met KVK keken we naar het inschrijven van een nieuwe vestiging en een check op jaarstukken.
+- **Besluiten door de tijd heen:** we onderzoeken of [chronolexografie](https://chronolexografie.nl/) helpt. Deze methode legt vast hoe een rechtstoestand in de tijd verandert.
 
-De assistent bestaat uit drie lagen die los van elkaar te vervangen zijn: een AI-host waarin het gesprek plaatsvindt (nu vlam-chat, in de toekomst wellicht GPT-NL), het [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) als koppelvlak, en de bronnen van de organisaties zelf.
+## Waar we begonnen
+
+Van januari tot en met april 2026 maakten we een eerste proefversie: een assistent waaraan een ondernemer in gewone taal een vraag stelt. De casus was de informatieplicht energiebesparing. De assistent haalde bedrijfsgegevens op uit de testomgeving van KVK en toetste met RegelRecht of de plicht gold. Daarna kon de ondernemer de rapportage indienen bij een nagebootste RVO.
 
 ```mermaid
 ---
-title: Raadpleging bronnen en tools door Digitale Assistent
+title: Bronnen van de eerste versie
 ---
 graph LR
-  accTitle: Raadpleging bronnen en tools door Digitale Assistent
-  accDescr: De ondernemer stelt een vraag aan de Digitale Assistent. Die raadpleegt via het MCP-protocol drie bronnen. KVK levert bedrijfsgegevens. RegelRecht toetst de regel en geeft de wettelijke grondslag terug. RVO is de bron waar de rapportage na bevestiging wordt ingediend.
+  accTitle: Bronnen van de eerste versie
+  accDescr: In de eerste versie stelde de ondernemer een vraag aan de Digitale Assistent. Die gebruikte drie bronnen. KVK leverde bedrijfsgegevens. RegelRecht toetste de regel. Bij een nagebootste RVO kon de ondernemer de rapportage indienen.
   O@{ icon: "nldd:person", label: "Ondernemer" }
   D@{ icon: "nldd:sparkles", label: "Digitale Assistent" }
   K@{ icon: "nldd:apartment-building", label: "KVK" }
@@ -126,38 +149,25 @@ graph LR
   D -->|indienen| V
 ```
 
-Die knip is een bewuste keuze:
+De assistent sprak met de bronnen via het [Model Context Protocol (MCP)](https://modelcontextprotocol.io/). Dat is een standaard om AI-systemen te koppelen aan gegevens en programma's. Elke bron bleef zo bij de eigenaar, en het taalmodel was te vervangen.
 
-* **De bron blijft bij de eigenaar.** De KVK levert de bedrijfsgegevens, RegelRecht toetst de regel en RVO ontvangt de rapportage. Er ontstaat geen centrale kopie van gegevens en geen nieuwe partij die namens anderen antwoord geeft. Dezelfde federatieve gedachte als bij het [Federatief Berichtenstelsel](/onderwerpen/berichten/fbs/).
-* **Eén koppelvlak in plaats van een koppeling per assistent.** Een organisatie sluit haar bron één keer aan via MCP en die aansluiting is daarna bruikbaar voor elke AI-host. Daarom werken we ook mee aan een MCP-standaard voor de overheid.
-* **Geen eigen assistent per organisatie.** Een assistent per organisatie levert dezelfde versnippering op als een portaal per organisatie: de ondernemer moet dan opnieuw uitzoeken bij wie hij moet zijn.
-* **Vervangbare onderdelen.** Het taalmodel bevat zelf geen kennis van wetten of bedrijfsgegevens. Een ander model of een andere host inzetten is daarmee een wissel en geen verbouwing.
-
-## Hoe gaan we nu verder?
-
-**Validatie**
-
-De POC werkt met wetten die zijn omgezet naar RegelRecht. De vraag die de demo's van de POC hebben opgeleverd is of die omzetting inhoudelijk klopt: *weerspiegelen de machine-uitvoerbare wetten daadwerkelijk wat de wet bedoelt en hoe uitvoeringsorganisaties die in de praktijk toepassen?* Zonder deze validatie is de betrouwbaarheid van de gehele keten onzeker. Als de machine-uitvoerbare wetten niet kloppen, kloppen de antwoorden aan de ondernemer ook niet. Dit raakt direct aan het vertrouwen in de standaard en aan de bruikbaarheid voor eventuele opschaling.
-
-**Ondernemer centraal**
-
-Daarnaast heeft de POC zich overwegend op de technische werking gefocust, maar of de interactie ook klopt vanuit het perspectief van de ondernemer is nog niet onderzocht. Daarom willen we in de aankomende periode een representatieve user flow uitwerken en toetsen met een kleine groep ondernemers: begrijpen zij wat er gebeurt, vertrouwen zij de uitkomst, en weten zij wat zij ermee moeten doen? Want we moeten ondernemers helpen en we weten nu niet zeker hoe de integratie van deze technologie daar het beste aan bijdraagt. Gebruikersonderzoek voorkomt dat aannames over gebruikersbegrip en vertrouwen ongetoetst blijven tot het te laat is om bij te sturen.
+De proefversie liet zien dat de techniek werkt. Ze maakte ook duidelijk dat we eerst zeker moeten weten dat de regels kloppen en dat de vorm past bij ondernemers.
 
 ## Doe mee en help ons met openstaande vraagstukken
 
-Wil je als overheidsorganisatie aansluiten op de Digitale Assistent, of bijdragen aan de doorontwikkeling van RegelRecht en de Digitale Assistent? We werken samen op het gebied van beleid, design, juridische kaders en techniek.
+We werken samen aan beleid, ontwerp, juridische kaders en techniek. Deze vragen staan nog open:
 
-Dit zijn nog openstaande punten:
+- Hoe zorgen we dat dienstverleners dezelfde regels ook gebruiken als ze een aanvraag beoordelen?
+- Welke vorm past bij de ondernemer: hulp in het portaal, een regelhulp, een gesprek, of een aansluiting op de eigen software?
+- Wie is verantwoordelijk als een uitkomst niet klopt, en hoe leggen we dat vast?
+- Welke gegevens mag je al gebruiken als een ondernemer zich alleen nog oriënteert?
+- Welke eisen stellen we aan een taalmodel, bijvoorbeeld voor privacy, afhankelijkheid van leveranciers en energieverbruik?
 
-* Hoe zorgen we dat RegelRecht niet alleen een bron van documenten is met bijbehorende uitrekenmachine voor de Digitale Assistent, maar ook de standaard uitvoering voert?
-* Welke vorm past bij de ondernemer: een gesprek, hulp binnen het portaal, of een aansluiting op de software die de ondernemer al gebruikt?
-* Wie is verantwoordelijk als de assistent een fout antwoord geeft, en hoe leggen we dat vast met de uitvoeringsorganisaties?
-* Welke eisen stellen we aan het taalmodel zelf, bijvoorbeeld op het gebied van privacy, leveranciersafhankelijkheid en energieverbruik?
-
-Heb je hier feedback op, of wil je ergens over meedenken? Dat kan altijd.
+Werk je bij een overheidsorganisatie en wil je meedenken of meedoen? Neem [contact](/contact/) met ons op.
 
 ## Meer info
 
 - [RegelRecht](https://regelrecht.rijks.app/)
-
-- [Van MCP naar CLI?](https://github.com/MinBZK/moza-poc/blob/feat/add_digitale_assistent/services/decisions/PDR-005-cli-vs-mcp-transport.md)
+- [Broncode van de Digitale Assistent](https://github.com/MinBZK/moza-poc-digitale-assistent)
+- [Ontwerpbeslissingen van de Digitale Assistent](https://github.com/MinBZK/moza-poc-digitale-assistent/tree/main/docs/decisions)
+- [Broncode van het prototype](https://github.com/MinBZK/moza-portaal)

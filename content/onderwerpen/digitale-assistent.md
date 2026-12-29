@@ -132,11 +132,13 @@ Een los chatvenster is weer een extra kanaal, terwijl er juist stappen moeten ve
 
 ## Hoe gaan we nu verder?
 
-- **Regels nalopen:** met RVO en het ministerie van Sociale Zaken en Werkgelegenheid (SZW) bespraken we 20 open normen. Dat zijn plekken waar de wet ruimte laat voor uitleg. Dit werk gaat door.
-- **Leren van de praktijk:** UWV en een gemeente lieten ons zien hoe zij werkgevers begeleiden en aanvragen behandelen. Die kennis gebruiken we om de koers te bepalen.
-- **Regelhulpen op RegelRecht:** met RVO willen we begin 2027 de regelhulp [Financieel CV](https://regelhulpenvoorbedrijven.nl/financieelcv/) vergelijken met een versie die met RegelRecht rekent.
-- **Een kleinere casus:** iemand aannemen is ingewikkeld en vraagt veel maatwerk. We zoeken daarom ook een kleiner stuk dienstverlening dat sneller iets oplevert. Met KVK keken we naar het inschrijven van een nieuwe vestiging en een check op jaarstukken.
-- **Besluiten door de tijd heen:** we onderzoeken of [chronolexografie](https://chronolexografie.nl/) helpt. Deze methode legt vast hoe een rechtstoestand in de tijd verandert.
+Op de [roadmap](/over-moza/roadmap/) staan twee verkenningen die bij elkaar horen: de Digitale Assistent en machine-uitvoerbare wetgeving. De komende periode richten we ons op drie dingen:
+
+- **Kloppende regels:** we lopen de regels na met de organisaties die ze maken en uitvoeren.
+- **Een vorm die past bij ondernemers:** we verbeteren het prototype met wat we leren uit gebruikersonderzoek en uit de praktijk van dienstverleners.
+- **Een eerste stap in de praktijk:** we zoeken een klein stuk dienstverlening dat snel iets oplevert voor ondernemers.
+
+Daarna bepalen we het vervolg. De planning staat op de roadmap. Wat we tussendoor doen en leren, lees je in de [weekly](/actueel/).
 
 ## Waar we begonnen
 

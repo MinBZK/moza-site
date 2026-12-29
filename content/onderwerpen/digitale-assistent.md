@@ -44,8 +44,8 @@ graph LR
   class R inzicht
 ```
 
-1. **Vragen beantwoorden:** de werkgever beantwoordt een paar vragen, bijvoorbeeld over het aantal uren en het loon.
-2. **Regelingen en bedragen zien:** het prototype laat zien welke regelingen kunnen gelden en geeft een voorbeeldberekening.
+1. **Vragen beantwoorden:** de werkgever beantwoordt een paar vragen, bijvoorbeeld over het aantal uren en het loon. Met die antwoorden maakt het prototype een voorbeeldberekening. Die gebruikt RegelRecht, zie [Waarom gebruiken we RegelRecht?](#waarom-gebruiken-we-regelrecht)
+2. **Regelingen en bedragen zien:** de voorbeeldberekening laat zien welke regelingen kunnen gelden en wat ze ongeveer opleveren.
 3. **Kandidaat kiezen:** de werkgever kiest voor wie de aanvraag is. De kandidaat geeft eerst toestemming om gegevens te gebruiken.
 4. **Controleren en versturen:** de werkgever controleert de gegevens per regeling en verstuurt de aanvraag. Bij de uitkomst staat waarom die zo is, met het wetsartikel erbij.
 

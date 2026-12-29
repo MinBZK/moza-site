@@ -87,6 +87,18 @@ In het prototype gebeurt de berekening in de browser. De antwoorden van de werkg
 
 Een berekening is alleen goed als de regels erachter kloppen. Bij het omzetten van een wet moeten we soms keuzes maken, omdat de wet ruimte laat. Daarom lopen we de regels na met juristen, beleidsmakers en dienstverleners.
 
+## Hoe willen we de formulieren maken?
+
+Een formulier staat nu vaak los van de regels waar het op steunt. Verandert de wet, dan moet iemand ook het formulier aanpassen. We willen een formulier daarom afleiden uit de wet zelf. In RegelRecht leggen we vast welke gegevens nodig zijn voor een besluit en welke organisatie dat besluit neemt. Dat is de basis voor het formulier:
+
+- **Alleen vragen wat nodig is:** elke vraag hoort bij een gegeven dat de wet of het beleid vraagt.
+- **Invullen wat al bekend is:** gegevens die de overheid al heeft, staan klaar, met de bron erbij. De ondernemer controleert ze en vult aan wat ontbreekt.
+- **Laten zien waarom we iets vragen:** bij een vraag is te vinden op welk wetsartikel die steunt.
+
+Niet alles volgt uit de wet. Een begrijpelijke vraag, een logische volgorde en een goede toelichting blijven mensenwerk. Die leggen we apart vast, met een verwijzing naar het wetsartikel. Zo blijft duidelijk wat uit de wet komt en wat we zelf hebben bedacht.
+
+Zover zijn we nog niet. De formulieren in ons prototype hebben we zelf ontworpen. RegelRecht heeft wel een [proef met invulhulpen](https://github.com/MinBZK/regelrecht/pull/2213), waarin de velden uit de regels komen. We onderzoeken hoe we daarop kunnen aansluiten.
+
 ## Waarom zetten we generatieve AI in?
 
 In de eerste versie voerde een taalmodel het gesprek. Het begreep een vraag in gewone taal en zocht daar de juiste bronnen bij. Dat helpt een ondernemer die de naam van een regeling niet kent.

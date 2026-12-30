@@ -1,0 +1,45 @@
+{{- /* Zo werkt FSC tussen twee peers. Eén bron voor twee doelen: inline in de pagina (zonder css)
+       en als los te downloaden bestand (met css). */ -}}
+<svg viewBox="0 -28 960 424" width="960" height="424" lang="nl"{{ with .css }} data-scheme="light"{{ end }} role="img" aria-labelledby="diagram-fsc-titel" aria-describedby="diagram-fsc-beschrijving" xmlns="http://www.w3.org/2000/svg">
+  <title id="diagram-fsc-titel">De onderdelen van FSC bij twee peers</title>
+  <desc id="diagram-fsc-beschrijving">Een kader stelt de groep Digikoppeling voor. Daarin staan de afnemer met twee procesapplicaties, en de aanbieder met twee services. Beide peers hebben een manager, een outway en een inway. Tussen de twee managers staat de directory.</desc>
+{{- with .css }}
+  {{- /* CDATA: geneste CSS bevat & en is anders geen geldige XML */}}
+  <style><![CDATA[{{ . | safeCSS }}]]></style>
+{{- end }}
+
+  <g aria-hidden="true">
+  <rect class="dg-zone" x="6" y="6" width="948" height="384" rx="16" />
+  <text class="dg-zone-label" x="480" y="36">Groep Digikoppeling</text>
+  <rect class="dg-block" x="14" y="52" width="358" height="324" rx="16" />
+  <rect class="dg-block" x="588" y="52" width="358" height="324" rx="16" />
+  <text class="dg-title" x="102" y="76">Peer</text>
+  <text class="dg-icon-label" x="102" y="95">afnemer</text>
+  <text class="dg-title" x="858" y="76">Peer</text>
+  <text class="dg-icon-label" x="858" y="95">aanbieder</text>
+  <rect class="dg-block" x="22" y="106" width="160" height="252" rx="14" />
+  <rect class="dg-node" x="26" y="172" width="152" height="48" rx="12" />
+  <text class="dg-title" x="102" y="201">Procesapplicatie 1</text>
+  <rect class="dg-node" x="26" y="244" width="152" height="48" rx="12" />
+  <text class="dg-title" x="102" y="273">Procesapplicatie 2</text>
+  <rect class="dg-block" x="778" y="106" width="160" height="252" rx="14" />
+  <rect class="dg-node" x="782" y="172" width="152" height="48" rx="12" />
+  <text class="dg-title" x="858" y="201">Service 1</text>
+  <rect class="dg-node" x="782" y="244" width="152" height="48" rx="12" />
+  <text class="dg-title" x="858" y="273">Service 2</text>
+  <rect class="dg-node accent" x="204" y="72" width="158" height="82" rx="12" />
+  <text class="dg-title" x="283" y="118">Manager</text>
+  <rect class="dg-node accent" x="204" y="174" width="158" height="82" rx="12" />
+  <text class="dg-title" x="283" y="220">Outway</text>
+  <rect class="dg-node accent" x="204" y="276" width="158" height="82" rx="12" />
+  <text class="dg-title" x="283" y="322">Inway</text>
+  <rect class="dg-node accent" x="598" y="72" width="158" height="82" rx="12" />
+  <text class="dg-title" x="677" y="118">Manager</text>
+  <rect class="dg-node accent" x="598" y="174" width="158" height="82" rx="12" />
+  <text class="dg-title" x="677" y="220">Outway</text>
+  <rect class="dg-node accent" x="598" y="276" width="158" height="82" rx="12" />
+  <text class="dg-title" x="677" y="322">Inway</text>
+  <rect class="dg-node" x="402" y="85" width="156" height="56" rx="12" />
+  <text class="dg-title" x="480" y="118">Directory</text>
+  </g>
+</svg>

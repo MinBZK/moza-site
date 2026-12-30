@@ -1,0 +1,52 @@
+{{- /* Klein plaatje bij een of twee stappen van FSC. Alle plaatjes delen dezelfde
+       maten, met de afnemer links en de aanbieder rechts. */ -}}
+{{- $titels := dict
+  "1" "Stap 1: beide managers melden zich aan bij de directory"
+  "2" "Stap 2: de managers van de afnemer en de aanbieder sluiten een contract"
+  "3-4" "Stap 3 en 4: de outway van de afnemer vraagt een token aan bij de manager van de aanbieder, en de manager geeft een token terug"
+  "5-6" "Stap 5 en 6: de outway van de afnemer stuurt het verzoek met het token naar de inway van de aanbieder, en de inway laat het verzoek door naar de service"
+-}}
+{{- $titel := index $titels .stap -}}
+{{- if not $titel }}{{ errorf "diagram-fsc-stap: onbekende stap %q, kies 1, 2, 3-4 of 5-6" .stap }}{{ end -}}
+{{- $id := printf "diagram-fsc-stap-%s" .stap -}}
+{{- $pijl := printf "url(#%s-pijl)" $id -}}
+<svg viewBox="0 0 960 100" width="960" height="100" lang="nl" role="img" aria-labelledby="{{ $id }}-titel" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-titel">{{ $titel }}</title>
+  <defs>
+    <marker id="{{ $id }}-pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-marker" d="M0 0 L10 5 L0 10 z" />
+    </marker>
+  </defs>
+  <g aria-hidden="true">
+  <rect class="dg-node accent" x="20" y="10" width="220" height="80" rx="12" />
+  <text class="dg-title" x="130" y="46">{{ if in (slice "1" "2") .stap }}Manager{{ else }}Outway{{ end }}</text>
+  <text class="dg-icon-label" x="130" y="69">afnemer</text>
+  <rect class="dg-node{{ if ne .stap "5-6" }} accent{{ end }}" x="720" y="10" width="220" height="80" rx="12" />
+  <text class="dg-title" x="830" y="46">{{ if eq .stap "5-6" }}Service{{ else }}Manager{{ end }}</text>
+  <text class="dg-icon-label" x="830" y="69">aanbieder</text>
+{{- if eq .stap "1" }}
+  <rect class="dg-node" x="390" y="10" width="180" height="80" rx="12" />
+  <text class="dg-title" x="480" y="56">Directory</text>
+  <path class="dg-arrow" d="M242 58 L388 58" marker-end="{{ $pijl }}" />
+  <path class="dg-arrow" d="M718 58 L572 58" marker-end="{{ $pijl }}" />
+  <text class="dg-icon-label" x="315" y="46">meldt zich aan</text>
+  <text class="dg-icon-label" x="645" y="46">meldt zich aan</text>
+{{- else if eq .stap "2" }}
+  <path class="dg-arrow" d="M242 58 L718 58" marker-start="{{ $pijl }}" marker-end="{{ $pijl }}" />
+  <text class="dg-icon-label" x="480" y="46">sluiten een contract</text>
+{{- else if eq .stap "3-4" }}
+  <path class="dg-arrow" d="M242 36 L718 36" marker-end="{{ $pijl }}" />
+  <text class="dg-icon-label" x="480" y="27">vraagt een token aan</text>
+  <path class="dg-arrow" d="M718 76 L242 76" marker-end="{{ $pijl }}" />
+  <text class="dg-icon-label" x="480" y="67">geeft een token</text>
+{{- else }}
+  <rect class="dg-node accent" x="390" y="10" width="180" height="80" rx="12" />
+  <text class="dg-title" x="480" y="46">Inway</text>
+  <text class="dg-icon-label" x="480" y="69">aanbieder</text>
+  <path class="dg-arrow" d="M242 58 L388 58" marker-end="{{ $pijl }}" />
+  <path class="dg-arrow" d="M572 58 L718 58" marker-end="{{ $pijl }}" />
+  <text class="dg-icon-label" x="315" y="46">verzoek met token</text>
+  <text class="dg-icon-label" x="645" y="46">laat verzoek door</text>
+{{- end }}
+  </g>
+</svg>

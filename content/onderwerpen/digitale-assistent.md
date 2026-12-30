@@ -53,28 +53,21 @@ Je kunt het prototype zelf bekijken in de [proeftuin](https://proef.mijnoverheid
 
 ## Wat leerden we van ondernemers?
 
-We legden twee versies voor aan ondernemers, in twee [gebruikersonderzoeken](/onderwerpen/gebruikersonderzoeken/).
+We legden twee versies voor aan ondernemers. De rapporten zijn nog niet openbaar. Zodra dat zo is, vind je ze bij onze [gebruikersonderzoeken](/onderwerpen/gebruikersonderzoeken/).
 
 ### Augustus 2026: de assistent in een chatvenster
 
-Zes ondernemers probeerden de assistent uit met de energiebesparingsplicht als voorbeeld.
+Zes ondernemers probeerden de assistent uit met de energiebesparingsplicht als voorbeeld. De meesten waren enthousiast en hadden veel vertrouwen in het antwoord. Toch kon niemand na afloop met zekerheid vertellen wat de volgende stap was. Ook had de helft hulp nodig om de taal te begrijpen.
 
-- De meesten waren enthousiast en hadden veel vertrouwen in het antwoord.
-- Toch kon niemand na afloop met zekerheid vertellen wat de volgende stap was.
-- De helft vond de taal begrijpelijk. De anderen hadden hulp nodig.
-- Sommigen wilden vooraf weten welke gegevens ze nodig hadden.
+> "Ik hoopte hier op een actielijstje met een deadline."
 
 ### November 2026: het prototype voor werkgevers
 
-Zes kleine ondernemers probeerden het prototype uit, van oriëntatie tot aanvraag.
+Zes kleine ondernemers probeerden het prototype uit, van oriëntatie tot aanvraag. Ze willen eerst een overzicht van de regelingen. De gevraagde gegevens hebben ze vaak nog niet bij de hand, en na de aanvraag missen ze termijnen en bevestigingen. De meesten zouden de dienst gebruiken als die morgen beschikbaar was.
 
-- MijnOverheid Zakelijk vinden ze een logische plek, maar niet de enige. Hun zoektocht begint vaak via Google of AI.
-- Ze willen eerst een overzicht van de regelingen.
-- De gevraagde gegevens hebben ze vaak nog niet bij de hand. De kandidaat willen ze erbij betrekken.
-- Na de aanvraag missen ze termijnen en bevestigingen.
-- De meesten zouden de dienst gebruiken als die morgen beschikbaar was.
+> "Alle regelingen bij elkaar, dat is wel praktisch."
 
-Het rapport over november verwachten we in januari 2027 te delen.
+De eerste bevindingen staan in de [MOZa Pulse van 19 november](/documenten/presentaties/moza-pulse-19-november/). Het rapport verwachten we in januari 2027 te delen.
 
 ## Waarom gebruiken we RegelRecht?
 

@@ -59,8 +59,10 @@ We legden twee versies voor aan ondernemers, in twee [gebruikersonderzoeken](/on
 
 Zes ondernemers probeerden de assistent uit met de energiebesparingsplicht als voorbeeld.
 
-- Vijf van de zes waren enthousiast en vonden de assistent betrouwbaar. Dat laatste hadden we niet verwacht.
-- Ze willen vooraf weten welke gegevens ze nodig hebben, of daar hulp bij krijgen.
+- De meesten waren enthousiast en hadden veel vertrouwen in het antwoord.
+- Toch kon niemand na afloop met zekerheid vertellen wat de volgende stap was.
+- De helft vond de taal begrijpelijk. De anderen hadden hulp nodig.
+- Sommigen wilden vooraf weten welke gegevens ze nodig hadden.
 
 ### November 2026: het prototype voor werkgevers
 

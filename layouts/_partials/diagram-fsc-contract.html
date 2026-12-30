@@ -1,0 +1,45 @@
+{{- /* Eén FSC-contract voor meerdere services van dezelfde peer. Eén bron voor twee
+       doelen: inline in de pagina (zonder css) en als los te downloaden bestand
+       (met css). */ -}}
+<svg viewBox="0 -28 960 354" width="960" height="354" lang="nl"{{ with .css }} data-scheme="light"{{ end }} role="img" aria-labelledby="diagram-fsc-contract-titel" aria-describedby="diagram-fsc-contract-beschrijving" xmlns="http://www.w3.org/2000/svg">
+  <title id="diagram-fsc-contract-titel">Eén contract voor meerdere services</title>
+  <desc id="diagram-fsc-contract-beschrijving">Links staat de afnemer, met twee procesapplicaties. Rechts staat de aanbieder, met drie services. In het midden staat één contract. Daarin staan service 1 en service 2. De afnemer mag dus die twee services gebruiken. Service 3 staat niet in het contract.</desc>
+{{- with .css }}
+  {{- /* CDATA: geneste CSS bevat & en is anders geen geldige XML */}}
+  <style><![CDATA[{{ . | safeCSS }}]]></style>
+{{- end }}
+
+  <defs>
+    <marker id="diagram-fsc-contract-pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-marker" d="M0 0 L10 5 L0 10 z" />
+    </marker>
+  </defs>
+
+  <g aria-hidden="true">
+  <rect class="dg-block" x="16" y="20" width="280" height="290" rx="16" />
+  <text class="dg-title" x="156" y="52">Peer</text>
+  <text class="dg-icon-label" x="156" y="73">afnemer</text>
+  <rect class="dg-node" x="56" y="127" width="200" height="52" rx="12" />
+  <text class="dg-title" x="156" y="159">Procesapplicatie 1</text>
+  <rect class="dg-node" x="56" y="197" width="200" height="52" rx="12" />
+  <text class="dg-title" x="156" y="229">Procesapplicatie 2</text>
+  <rect class="dg-block" x="664" y="20" width="280" height="290" rx="16" />
+  <text class="dg-title" x="804" y="52">Peer</text>
+  <text class="dg-icon-label" x="804" y="73">aanbieder</text>
+  <rect class="dg-node" x="704" y="92" width="200" height="52" rx="12" />
+  <text class="dg-title" x="804" y="124">Service 1</text>
+  <rect class="dg-node" x="704" y="162" width="200" height="52" rx="12" />
+  <text class="dg-title" x="804" y="194">Service 2</text>
+  <rect class="dg-node" x="704" y="232" width="200" height="52" rx="12" />
+  <text class="dg-title" x="804" y="264">Service 3</text>
+  <rect class="dg-node accent" x="380" y="84" width="200" height="138" rx="12" />
+  <text class="dg-title" x="480" y="118">Contract</text>
+  <path class="dg-glyph" d="M430 147 l4 5 l8 -10" />
+  <text class="dg-text" x="450" y="152">Service 1</text>
+  <path class="dg-glyph" d="M430 177 l4 5 l8 -10" />
+  <text class="dg-text" x="450" y="182">Service 2</text>
+  <path class="dg-arrow" d="M296 153 L378 153" marker-end="url(#diagram-fsc-contract-pijl)" />
+  <path class="dg-arrow" d="M580 118 L702 118" marker-end="url(#diagram-fsc-contract-pijl)" />
+  <path class="dg-arrow" d="M580 188 L702 188" marker-end="url(#diagram-fsc-contract-pijl)" />
+  </g>
+</svg>

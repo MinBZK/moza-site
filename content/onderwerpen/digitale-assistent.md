@@ -34,7 +34,7 @@ graph LR
   accTitle: Van oriëntatie tot aanvraag
   accDescr: De route van een werkgever in het prototype, in vier stappen. De werkgever beantwoordt eerst een paar vragen. RegelRecht rekent uit welke regelingen kunnen gelden en wat ze opleveren. Daarna kiest de werkgever de kandidaat. Tot slot controleert en verstuurt de werkgever de aanvraag.
   V@{ icon: "nldd:magnifier", label: "Vragen beantwoorden" }
-  R@{ icon: "nldd:pipeline-machine-gear", label: "Regelingen en bedragen zien" }
+  R@{ icon: "moza:weegschaal", label: "Regelingen en bedragen zien" }
   K@{ icon: "nldd:person", label: "Kandidaat kiezen" }
   A@{ icon: "nldd:paper-plane", label: "Controleren en versturen" }
 
@@ -115,7 +115,7 @@ graph LR
   accTitle: Rolverdeling tussen RegelRecht en taalmodel
   accDescr: De ondernemer geeft antwoorden. RegelRecht rekent de regels uit. De ondernemer krijgt een uitkomst met het wetsartikel erbij. Alleen als de ondernemer daarom vraagt, zet een taalmodel de uitleg in gewone taal.
   O@{ icon: "nldd:person", label: "Antwoorden van de ondernemer" }
-  R@{ icon: "nldd:pipeline-machine-gear", label: "RegelRecht rekent" }
+  R@{ icon: "moza:weegschaal", label: "RegelRecht rekent" }
   U@{ icon: "nldd:file-text-badge-check-mark", label: "Uitkomst met wetsartikel" }
   T@{ icon: "nldd:sparkles", label: "Taalmodel legt uit" }
 
@@ -154,7 +154,7 @@ graph LR
   O@{ icon: "nldd:person", label: "Ondernemer" }
   D@{ icon: "nldd:sparkles", label: "Digitale Assistent" }
   K@{ icon: "nldd:apartment-building", label: "KVK" }
-  R@{ icon: "nldd:pipeline-machine-gear", label: "RegelRecht" }
+  R@{ icon: "moza:weegschaal", label: "RegelRecht" }
   V@{ icon: "nldd:paper-plane", label: "RVO" }
 
   O <--> D

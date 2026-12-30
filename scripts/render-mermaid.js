@@ -308,7 +308,23 @@ async function loadNlddIconPack() {
   return { prefix: "nldd", data: { prefix: "nldd", icons, aliases: aliasEntries } };
 }
 
-const ICON_PACKS = [await loadNlddIconPack()];
+// Eigen iconen voor wat in de NLDD-set ontbreekt, in dezelfde stijl: raster van 96
+// en lijnen van 8. In een diagram: moza:<naam>.
+const MOZA_ICON_PACK = {
+  prefix: "moza",
+  data: {
+    prefix: "moza",
+    icons: {
+      weegschaal: {
+        body: '<path fill="none" stroke="currentColor" stroke-width="8" d="M48 8v76M28 84h40M16 20h64M24 20 12 56M24 20l12 36M72 20 60 56M72 20l12 36"/><path fill="currentColor" d="M8 54h32a16 16 0 0 1-32 0M56 54h32a16 16 0 0 1-32 0"/>',
+        width: 96,
+        height: 96,
+      },
+    },
+  },
+};
+
+const ICON_PACKS = [await loadNlddIconPack(), MOZA_ICON_PACK];
 
 async function renderDiagram(browser, definition, { backgroundColor, mermaidConfig, iconPacks = ICON_PACKS }) {
   const page = await browser.newPage();
